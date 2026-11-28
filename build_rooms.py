@@ -838,6 +838,15 @@ def build_sitemap(rooms: list[dict]) -> str:
     # 2026-11-25: 비치 소품 — 룸 탭 전환형 단일 페이지(/props)
     if (ROOT / "props.html").exists():
         urls.append(("/props", "monthly", "0.6", _source_lastmod(ROOT / "props.html")))
+    # 2026-11-29: 검색 유입용 안내 페이지 — seo_pages.json 이 정본, build_seo_pages.py 가 생성.
+    seo_data = ROOT / "seo_pages.json"
+    if seo_data.exists():
+        pages = json.loads(seo_data.read_text(encoding="utf-8")).get("pages") or []
+        for item in pages:
+            slug = (item.get("slug") or "").strip()
+            page_path = ROOT / f"{slug}.html"
+            if slug and page_path.exists():
+                urls.append((f"/{slug}", "monthly", "0.7", _source_lastmod(page_path)))
     body = "\n".join(
         f"  <url><loc>{SITE}{loc}</loc><lastmod>{lastmod}</lastmod>"
         f"<changefreq>{cf}</changefreq><priority>{pr}</priority></url>"

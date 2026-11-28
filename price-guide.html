@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이용 요금·소품·예약 방법 — 시간당 40,000원부터 | 누비 스튜디오</title>
+<meta name="description" content="평일 시간당 40,000원, 주말·공휴일 45,000원, 최소 2시간·4인 기준. 유료 장비는 세 가지뿐이고 소품·조명은 무료입니다. 예약 방법과 취소 규정까지 정리했습니다.">
+<link rel="canonical" href="https://www.nuviestudio.com/price-guide">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="누비 스튜디오 NUVIE STUDIO">
+<meta property="og:title" content="이용 요금과 예약 방법 — 누비 스튜디오">
+<meta property="og:description" content="평일 시간당 40,000원, 주말·공휴일 45,000원, 최소 2시간·4인 기준. 유료 장비는 세 가지뿐이고 소품·조명은 무료입니다. 예약 방법과 취소 규정까지 정리했습니다.">
+<meta property="og:url" content="https://www.nuviestudio.com/price-guide">
+<meta property="og:image" content="https://www.nuviestudio.com/img/props-fabric.jpg">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/styles.css">
+<script>
+(function(){
+  var internal = false;
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.has('nvdev')) {
+      if (q.get('nvdev') === '0') localStorage.removeItem('nv_internal');
+      else localStorage.setItem('nv_internal', '1');
+    }
+    // 캐시 우회 파라미터는 우리가 배포 확인할 때만 쓴다 — 일반 방문자 URL 에는 붙지 않는다.
+    var probe = q.has('v') || q.has('nocache') || q.has('nvdev');
+    internal = probe || localStorage.getItem('nv_internal') === '1';
+  } catch (e) { internal = false; }   // localStorage 차단 환경 → 정상 계측(기본값 안전)
+  window.__nvInternal = internal;
+
+  if (internal) {
+    // 호출부는 전부 `if (window.gtag)` 식으로 감싸져 있다 → no-op 스텁이면 조용히 지나간다.
+    window.gtag = function(){}; window.clarity = function(){}; window.fbq = function(){};
+    return;
+  }
+
+  // ── GA4 ──
+  var s = document.createElement('script'); s.async = 1;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=G-53WEQ1DGXG';
+  document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){ dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', 'G-53WEQ1DGXG');
+
+  // ── Microsoft Clarity (활성 2026-07-07) ──
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "xirlm057uy");
+
+  // ── Meta Pixel (활성 2026-07-07) ──
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1062603212821765');
+  fbq('track', 'PageView');
+})();
+</script>
+<style>
+.gd-wrap{padding:56px 0 24px}
+.gd-crumb{font-size:12.5px;color:var(--faint);display:flex;gap:8px;flex-wrap:wrap}
+.gd-crumb a{color:var(--dim);text-decoration:none}
+.gd-h1{font-size:clamp(28px,4.2vw,44px);line-height:1.24;margin:18px 0 12px;letter-spacing:-.01em}
+.gd-answer{font-size:17px;line-height:1.75;color:var(--ink);margin:0 0 22px;max-width:60ch}
+.gd-cta{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 44px}
+.gd-facts{width:100%;border-collapse:collapse;margin:0 0 44px;font-size:14.5px}
+.gd-facts th,.gd-facts td{border-top:1px solid var(--line);padding:12px 10px;text-align:left;vertical-align:top}
+.gd-facts th{width:132px;color:var(--dim);font-weight:600;white-space:nowrap}
+.gd-sec{margin:0 0 40px;max-width:70ch}
+.gd-sec h2{font-size:20px;margin:0 0 12px}
+.gd-sec p{font-size:15.5px;line-height:1.85;color:var(--dim);margin:0 0 12px}
+.gd-faq{margin:0 0 40px;max-width:70ch}
+.gd-faq h2{font-size:20px;margin:0 0 12px}
+.gd-faq details{border-top:1px solid var(--line);padding:14px 0}
+.gd-faq summary{cursor:pointer;font-size:15.5px;font-weight:600}
+.gd-faq p{font-size:15px;line-height:1.8;color:var(--dim);margin:10px 0 0}
+.gd-rel{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 48px}
+.gd-rel a{font-size:14px;color:var(--dim);text-decoration:none;border:1px solid var(--line);border-radius:3px;padding:10px 14px}
+</style>
+</head>
+<body data-theme="dark" data-room="a">
+<div id="root">
+
+  <aside class="side">
+    <div class="sidetop" style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
+      <a href="/" style="text-decoration:none;display:block">
+        <div style="font-family:var(--label-font);font-weight:700;font-size:25px;letter-spacing:.16em;color:var(--ink);line-height:1">NUVIE</div>
+        <div class="brandsub" style="font-size:12px;letter-spacing:.02em;color:var(--accent);margin-top:6px;white-space:nowrap">누비 스튜디오</div>
+      </a>
+      <button id="themeBtn" aria-label="테마 전환" style="width:34px;height:34px;flex:none;border:1px solid var(--line);background:transparent;color:var(--dim);border-radius:3px;cursor:pointer;font-size:15px;display:inline-flex;align-items:center;justify-content:center">☾</button>
+    </div>
+    <div class="sidetag" style="color:var(--dim);font-size:12.5px;margin-top:14px;line-height:1.7">공간 안내<br>서울 강서구 · 까치산</div>
+    <div class="siderule" style="height:1px;background:var(--line);margin:24px 0"></div>
+    <nav class="sidenav" style="display:flex;flex-direction:column;gap:1px">
+      <a href="/#rooms" class="nav"><span class="no">01</span> 룸 · 요금</a>
+      <a href="/#availability" class="nav"><span class="no">02</span> 빈 시간</a>
+      <a href="/a" class="nav"><span class="no">03</span> A룸 상세</a>
+      <a href="/b" class="nav"><span class="no">04</span> B룸 상세</a>
+      <a href="/props" class="nav"><span class="no">05</span> 비치 소품</a>
+    </nav>
+    <div class="book" style="margin-top:24px;display:flex;flex-direction:column;gap:9px">
+      <a class="btn" href="https://www.hourplace.co.kr/place/61823" style="width:100%">예약하기</a>
+      <a class="book2 btn line" href="/#rooms" style="width:100%">룸 · 요금</a>
+    </div>
+  </aside>
+
+  <main>
+    <section class="sec gd-wrap">
+      <div class="inner">
+        <nav class="gd-crumb" aria-label="위치">
+          <a href="/">누비 스튜디오</a><span>›</span><span>공간 안내</span><span>›</span><span>이용 요금과 예약 방법</span>
+        </nav>
+        <h1 class="gd-h1">이용 요금과 예약 방법</h1>
+        <p class="gd-answer">평일 시간당 40,000원, 주말·공휴일 45,000원이고 최소 2시간부터, 기준 4인입니다.</p>
+        <div class="gd-cta">
+          <a class="btn" href="https://www.hourplace.co.kr/place/61823">예약하기</a>
+          <a class="btn line" href="/a">A룸 상세 보기</a>
+        </div>
+        <table class="gd-facts">
+          <tbody>
+            <tr><th>평일</th><td>시간당 40,000원</td></tr>
+            <tr><th>주말·공휴일</th><td>시간당 45,000원 (토·일·공휴일)</td></tr>
+            <tr><th>최소</th><td>2시간 · 기준 4인</td></tr>
+            <tr><th>인원 추가</th><td>5인째부터 시간당 5,500원</td></tr>
+            <tr><th>유료 장비</th><td>FC-60B 10,000원 · 파보튜브 15C 10,000원 · 브이플랫 5,000원</td></tr>
+            <tr><th>올데이권</th><td>12시간, 평일 600,000원 / 주말·공휴일 750,000원 (전화 문의)</td></tr>
+          </tbody>
+        </table>
+        <section class="gd-sec">
+          <h2>무료로 쓰는 것</h2>
+            <p>소품·천·가구는 전부 무료로 배치합니다. A룸은 지속광 3대, 순간광 2대, 모디파이어 7종, 스탠드 7대, 붐암, 스모그머신까지 기본 비치입니다.</p>
+            <p>B룸은 지속광 1대, 순간광 2대, 사각·팔각 소프트박스, 스탠드 5대가 비치되어 있습니다.</p>
+        </section>
+        <section class="gd-sec">
+          <h2>예약과 결제</h2>
+            <p>예약과 결제는 아워플레이스에서 합니다. A룸과 B룸은 각각 따로 예약하고, 실제 결제 금액과 가능 시간은 예약 페이지에서 확인합니다.</p>
+            <p>올데이권은 아워플레이스 상품이 아니라 전화(070-8211-1103, 10:00~19:00)로 문의합니다.</p>
+        </section>
+        <section class="gd-sec">
+          <h2>취소와 환불</h2>
+            <p>이용 4일 전까지 전액 환불되고, 3일 이내에는 환불되지 않습니다. 자세한 조건은 아워플레이스 예약 페이지를 따릅니다.</p>
+        </section>
+        <section class="gd-faq">
+          <h2>자주 묻는 질문</h2>
+          <details><summary>2시간이면 충분한가요?</summary><p>설치와 철거 시간이 예약 시간 안에 들어가므로, 촬영 시간은 그보다 짧습니다. 컷이 많으면 3시간을 권합니다.</p></details>
+          <details><summary>5명이면 얼마인가요?</summary><p>기준 4인이라 5인째부터 시간당 5,500원이 추가됩니다.</p></details>
+          <details><summary>유료 장비는 무엇인가요?</summary><p>FC-60B 세트 10,000원, 파보튜브 15C 10,000원, 브이플랫 5,000원입니다. 나머지 조명과 소품은 무료입니다.</p></details>
+          <details><summary>주차할 수 있나요?</summary><p>건물 주차장은 없고, 도보 5분 거리 공영주차장을 이용합니다. 엘리베이터 없는 4층입니다.</p></details>
+        </section>
+        <nav class="gd-rel" aria-label="관련 안내">
+          <a href="/cosplay-studio">서울 코스프레 스튜디오</a>
+          <a href="/black-horizon">블랙 호리존 스튜디오</a>
+          <a href="/white-cafe-studio">화이트 카페 스튜디오</a>
+        </nav>
+      </div>
+    </section>
+
+    <footer class="sec" style="padding-top:40px;padding-bottom:48px;border-top:1px solid var(--line)">
+      <div class="inner" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--faint);font-size:12.5px;line-height:1.9">
+        <div>📍 서울 강서구 까치산역 도보 10분<br>예약: 아워플레이스<br>문의: 전화 070-8211-1103(10:00~19:00) · 아워플레이스 메시지</div>
+        <div style="display:flex;gap:16px;flex-wrap:wrap">
+          <a class="nv-privacy" href="/" style="color:var(--dim);text-decoration:none">누비 스튜디오 홈</a>
+          <a class="nv-privacy" href="/privacy" style="color:var(--dim);text-decoration:none">개인정보처리방침</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+</div>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://www.nuviestudio.com/price-guide#page",
+      "url": "https://www.nuviestudio.com/price-guide",
+      "name": "이용 요금·소품·예약 방법 — 시간당 40,000원부터 | 누비 스튜디오",
+      "description": "평일 시간당 40,000원, 주말·공휴일 45,000원, 최소 2시간·4인 기준. 유료 장비는 세 가지뿐이고 소품·조명은 무료입니다. 예약 방법과 취소 규정까지 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "isPartOf": {
+        "@id": "https://www.nuviestudio.com/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "누비 스튜디오",
+          "item": "https://www.nuviestudio.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "공간 안내",
+          "item": "https://www.nuviestudio.com/props"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "이용 요금과 예약 방법",
+          "item": "https://www.nuviestudio.com/price-guide"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "2시간이면 충분한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "설치와 철거 시간이 예약 시간 안에 들어가므로, 촬영 시간은 그보다 짧습니다. 컷이 많으면 3시간을 권합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "5명이면 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "기준 4인이라 5인째부터 시간당 5,500원이 추가됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "유료 장비는 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "FC-60B 세트 10,000원, 파보튜브 15C 10,000원, 브이플랫 5,000원입니다. 나머지 조명과 소품은 무료입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "주차할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "건물 주차장은 없고, 도보 5분 거리 공영주차장을 이용합니다. 엘리베이터 없는 4층입니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script>
+(function () {
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  function setTheme(t) {
+    document.body.setAttribute('data-theme', t);
+    btn.textContent = (t === 'dark' ? '☀' : '☾');
+    btn.setAttribute('aria-label', t === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환');
+  }
+  setTheme(document.body.getAttribute('data-theme') || 'dark');
+  btn.addEventListener('click', function () {
+    setTheme(document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+})();
+</script>
+</body>
+</html>

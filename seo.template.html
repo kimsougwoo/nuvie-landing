@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESC}}">
+<link rel="canonical" href="{{CANONICAL}}">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="누비 스튜디오 NUVIE STUDIO">
+<meta property="og:title" content="{{H1}} — 누비 스튜디오">
+<meta property="og:description" content="{{DESC}}">
+<meta property="og:url" content="{{CANONICAL}}">
+<meta property="og:image" content="https://www.nuviestudio.com{{OG_IMAGE}}">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/styles.css">
+{{ANALYTICS}}
+<style>
+.gd-wrap{padding:56px 0 24px}
+.gd-crumb{font-size:12.5px;color:var(--faint);display:flex;gap:8px;flex-wrap:wrap}
+.gd-crumb a{color:var(--dim);text-decoration:none}
+.gd-h1{font-size:clamp(28px,4.2vw,44px);line-height:1.24;margin:18px 0 12px;letter-spacing:-.01em}
+.gd-answer{font-size:17px;line-height:1.75;color:var(--ink);margin:0 0 22px;max-width:60ch}
+.gd-cta{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 44px}
+.gd-facts{width:100%;border-collapse:collapse;margin:0 0 44px;font-size:14.5px}
+.gd-facts th,.gd-facts td{border-top:1px solid var(--line);padding:12px 10px;text-align:left;vertical-align:top}
+.gd-facts th{width:132px;color:var(--dim);font-weight:600;white-space:nowrap}
+.gd-sec{margin:0 0 40px;max-width:70ch}
+.gd-sec h2{font-size:20px;margin:0 0 12px}
+.gd-sec p{font-size:15.5px;line-height:1.85;color:var(--dim);margin:0 0 12px}
+.gd-faq{margin:0 0 40px;max-width:70ch}
+.gd-faq h2{font-size:20px;margin:0 0 12px}
+.gd-faq details{border-top:1px solid var(--line);padding:14px 0}
+.gd-faq summary{cursor:pointer;font-size:15.5px;font-weight:600}
+.gd-faq p{font-size:15px;line-height:1.8;color:var(--dim);margin:10px 0 0}
+.gd-rel{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 48px}
+.gd-rel a{font-size:14px;color:var(--dim);text-decoration:none;border:1px solid var(--line);border-radius:3px;padding:10px 14px}
+</style>
+</head>
+<body data-theme="dark" data-room="{{ROOM}}">
+<div id="root">
+
+  <aside class="side">
+    <div class="sidetop" style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
+      <a href="/" style="text-decoration:none;display:block">
+        <div style="font-family:var(--label-font);font-weight:700;font-size:25px;letter-spacing:.16em;color:var(--ink);line-height:1">NUVIE</div>
+        <div class="brandsub" style="font-size:12px;letter-spacing:.02em;color:var(--accent);margin-top:6px;white-space:nowrap">누비 스튜디오</div>
+      </a>
+      <button id="themeBtn" aria-label="테마 전환" style="width:34px;height:34px;flex:none;border:1px solid var(--line);background:transparent;color:var(--dim);border-radius:3px;cursor:pointer;font-size:15px;display:inline-flex;align-items:center;justify-content:center">☾</button>
+    </div>
+    <div class="sidetag" style="color:var(--dim);font-size:12.5px;margin-top:14px;line-height:1.7">공간 안내<br>서울 강서구 · 까치산</div>
+    <div class="siderule" style="height:1px;background:var(--line);margin:24px 0"></div>
+    <nav class="sidenav" style="display:flex;flex-direction:column;gap:1px">
+      <a href="/#rooms" class="nav"><span class="no">01</span> 룸 · 요금</a>
+      <a href="/#availability" class="nav"><span class="no">02</span> 빈 시간</a>
+      <a href="/a" class="nav"><span class="no">03</span> A룸 상세</a>
+      <a href="/b" class="nav"><span class="no">04</span> B룸 상세</a>
+      <a href="/props" class="nav"><span class="no">05</span> 비치 소품</a>
+    </nav>
+    <div class="book" style="margin-top:24px;display:flex;flex-direction:column;gap:9px">
+      <a class="btn" href="{{BOOKING}}" style="width:100%">예약하기</a>
+      <a class="book2 btn line" href="/#rooms" style="width:100%">룸 · 요금</a>
+    </div>
+  </aside>
+
+  <main>
+    <section class="sec gd-wrap">
+      <div class="inner">
+        <nav class="gd-crumb" aria-label="위치">
+          <a href="/">누비 스튜디오</a><span>›</span><span>공간 안내</span><span>›</span><span>{{H1}}</span>
+        </nav>
+        <h1 class="gd-h1">{{H1}}</h1>
+        <p class="gd-answer">{{ANSWER}}</p>
+        <div class="gd-cta">
+          <a class="btn" href="{{BOOKING}}">예약하기</a>
+          <a class="btn line" href="{{ROOM_LINK}}">{{ROOM_LABEL}} 상세 보기</a>
+        </div>
+        <table class="gd-facts">
+          <tbody>
+{{FACTS}}
+          </tbody>
+        </table>
+{{BLOCKS}}
+        <section class="gd-faq">
+          <h2>자주 묻는 질문</h2>
+{{FAQ}}
+        </section>
+        <nav class="gd-rel" aria-label="관련 안내">
+{{RELATED}}
+        </nav>
+      </div>
+    </section>
+
+    <footer class="sec" style="padding-top:40px;padding-bottom:48px;border-top:1px solid var(--line)">
+      <div class="inner" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--faint);font-size:12.5px;line-height:1.9">
+        <div>📍 서울 강서구 까치산역 도보 10분<br>예약: 아워플레이스<br>문의: 전화 070-8211-1103(10:00~19:00) · 아워플레이스 메시지</div>
+        <div style="display:flex;gap:16px;flex-wrap:wrap">
+          <a class="nv-privacy" href="/" style="color:var(--dim);text-decoration:none">누비 스튜디오 홈</a>
+          <a class="nv-privacy" href="/privacy" style="color:var(--dim);text-decoration:none">개인정보처리방침</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+</div>
+<script type="application/ld+json">
+{{JSONLD}}
+</script>
+<script>
+(function () {
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  function setTheme(t) {
+    document.body.setAttribute('data-theme', t);
+    btn.textContent = (t === 'dark' ? '☀' : '☾');
+    btn.setAttribute('aria-label', t === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환');
+  }
+  setTheme(document.body.getAttribute('data-theme') || 'dark');
+  btn.addEventListener('click', function () {
+    setTheme(document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+})();
+</script>
+</body>
+</html>
