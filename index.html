@@ -865,7 +865,8 @@
   function afterPaint(el, fn){ var A=window.NUVIE_ATTRIBUTION; if(A&&A.afterPaint) A.afterPaint(el, fn); else fn(); }
   function trackBook(room){return function(ev){ afterPaint(ev&&ev.currentTarget, function(){
     clarityTag('event','book_click'); clarityTag('room',room); clarityTag('page','hub');
-    try{if(window.gtag)gtag('event','book_click',{room:room,transport_type:'beacon',page:'hub'});if(window.fbq)fbq('track','Lead',{room:room});}catch(e){}
+    var _utmC = (window.NUVIE_ATTRIBUTION && window.NUVIE_ATTRIBUTION.utmParams) ? (window.NUVIE_ATTRIBUTION.utmParams().utm_content || 'none') : 'none';
+    try{if(window.gtag)gtag('event','book_click',{room:room,transport_type:'beacon',page:'hub',utm_content:_utmC});if(window.fbq)fbq('track','Lead',{room:room});}catch(e){}
     try{
       var fbc=readCookie('_fbc'), fbp=readCookie('_fbp');
       if((fbc||fbp)&&window.gtag)gtag('event','ad_capture',{fbc:fbc,fbp:fbp,room:room,transport_type:'beacon'});

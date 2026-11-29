@@ -83,8 +83,10 @@
       clarityTag('event', 'book_click');
       clarityTag('room', room);
       clarityTag('page', PAGE_ORIGIN);
+      var utmC = (window.NUVIE_ATTRIBUTION && window.NUVIE_ATTRIBUTION.utmParams)
+        ? (window.NUVIE_ATTRIBUTION.utmParams().utm_content || 'none') : 'none';
       try {
-        if (window.gtag) gtag('event', 'book_click', { room: room, transport_type: 'beacon', page: PAGE_ORIGIN });
+        if (window.gtag) gtag('event', 'book_click', { room: room, transport_type: 'beacon', page: PAGE_ORIGIN, utm_content: utmC });
         if (window.fbq) fbq('track', 'Lead', { room: room });
       } catch (e) {}
       try {

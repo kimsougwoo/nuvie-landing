@@ -39,7 +39,7 @@ def test_calendar_cta_now_fires_meta_lead():
 
 def test_book_click_definition_is_untouched():
     """⛔ 광고 파일럿 판독 지표는 불변 — 이름·파라미터를 그대로 유지한다."""
-    assert "gtag('event','book_click',{room:room,transport_type:'beacon',page:'hub'})" in HUB
+    assert "gtag('event','book_click',{room:room,transport_type:'beacon',page:'hub',utm_content:_utmC})" in HUB
     assert "fbq('track','Lead',{room:room})" in HUB
 
 
@@ -71,7 +71,7 @@ def test_every_hourplace_bound_button_is_covered():
         assert btn in HUB, f"{btn} 버튼이 사라졌다"
     # 두 배선 함수 모두 통일 이벤트를 호출해야 한다
     for fn in ["function trackBook", "function trackAvail"]:
-        block = HUB[HUB.index(fn):HUB.index(fn) + 700]
+        block = HUB[HUB.index(fn):HUB.index(fn) + 1400]
         assert "hourplaceClick" in block, f"{fn} 이 통일 이벤트를 안 부른다"
 
 

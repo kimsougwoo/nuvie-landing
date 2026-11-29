@@ -255,7 +255,7 @@ def test_localStorage_차단시_정상계측으로_폴백():
 def test_이벤트_정의는_불변이다():
     """광고 파일럿 판독 지표 — 게이트를 넣으면서 건드리면 안 된다."""
     hub = (_ROOT / "index.html").read_text(encoding="utf-8")
-    assert "'book_click',{room:room,transport_type:'beacon',page:'hub'}" in hub
+    assert "'book_click',{room:room,transport_type:'beacon',page:'hub',utm_content:_utmC}" in hub
     assert "fbq('track','Lead',{room:room})" in hub
     assert "fbq('init', '1062603212821765')" in hub
     assert "gtag('config', 'G-53WEQ1DGXG')" in hub

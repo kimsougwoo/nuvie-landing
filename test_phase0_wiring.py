@@ -35,8 +35,8 @@ def test_attribution_script_is_loaded_without_putting_contact_fields_in_analytic
 def test_existing_booking_metric_definitions_remain_present():
     index = read("index.html")
     site = read("site.js")
-    assert "gtag('event','book_click',{room:room,transport_type:'beacon',page:'hub'})" in index
-    assert "gtag('event', 'book_click', { room: room, transport_type: 'beacon', page: PAGE_ORIGIN })" in site
+    assert "gtag('event','book_click',{room:room,transport_type:'beacon',page:'hub',utm_content:_utmC})" in index
+    assert "gtag('event', 'book_click', { room: room, transport_type: 'beacon', page: PAGE_ORIGIN, utm_content: utmC })" in site
     assert "ad_capture" in index and "ad_capture" in site
 
 

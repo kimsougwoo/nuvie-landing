@@ -66,7 +66,7 @@ def test_room_page_hourplace_click_is_gated_on_external_booking():
 
 def test_site_js_book_click_still_frozen():
     """⛔ 광고 파일럿 사전등록 지표 — 이름·파라미터 불변(추가만 허용)."""
-    assert "gtag('event', 'book_click', { room: room, transport_type: 'beacon', page: PAGE_ORIGIN })" in SITE, (
+    assert "gtag('event', 'book_click', { room: room, transport_type: 'beacon', page: PAGE_ORIGIN, utm_content: utmC })" in SITE, (
         "site.js 의 book_click 정의가 바뀌었다 — 7월 파일럿과의 비교선이 끊긴다"
     )
     assert "fbq('track', 'Lead', { room: room })" in SITE, "site.js 의 Meta Lead 가 사라졌다"
