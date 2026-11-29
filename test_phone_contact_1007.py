@@ -131,14 +131,17 @@ def test_a_room_and_llms_txt_publish_the_canonical_contact_copy():
     assert tel not in llms
 
     # B remains on its existing copy and receives none of A's new phone-only content.
-    assert b.get("inquiryLine") == "문의는 아워플레이스 메시지"
-    assert b.get("footerLines") == ["예약·문의: 아워플레이스"]
+    # 2026-11-30 대표 승인: /b 에도 070 안내 노출(표면 누락 해소).
+    assert b.get("inquiryLine") == "문의는 전화(10:00~19:00) 또는 아워플레이스 메시지"
+    # 2026-11-30 대표 승인: /b 푸터도 A룸과 동일 표기(전화 포함).
+    assert b.get("footerLines") == ["예약: 아워플레이스",
+                                     "문의: 전화 {business.tel}(10:00~19:00) · 아워플레이스 메시지"]
     assert b["inquiryLine"] in b_html
-    assert all(line in b_html for line in b["footerLines"])
-    assert tel not in b_html and display not in b_html
+    rendered_b_footer = b["footerLines"][1].replace("{business.tel}", display)
+    assert rendered_b_footer in b_html
+    # 2026-11-30 대표 승인: /b 에도 070 노출. (구 «B 전화 없음» 단언은 이 결정으로 대체)
+    assert display in b_html
     assert "문자는 받지 않아요" not in b_html
-    assert "전화(10:00~19:00)" not in b_html
-    assert "문의: 전화" not in b_html
 
 
 def test_hourplace_booking_anchors_do_not_contain_phone_details():
