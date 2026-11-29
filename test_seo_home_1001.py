@@ -9,7 +9,7 @@ ROOT = Path(__file__).parent
 HUB = (ROOT / "index.html").read_text(encoding="utf-8")
 LLMS = (ROOT / "llms.txt").read_text(encoding="utf-8")
 TITLE = "누비 스튜디오 | 배경을 바꿀 수 있는 코스프레 스튜디오 · 까치산"
-DESC = "소품과 천, 가구로 원하는 장면에 맞춰 배경을 바꿀 수 있는 무인 코스프레 스튜디오예요. 동양풍·블랙 호리존 A룸, 화이트 자연광 B룸. 까치산역 도보 10분."
+DESC = "소품·천·가구로 배경을 바꾸는 무인 코스프레 스튜디오. 동양풍·블랙 호리존 A룸, 화이트 자연광 B룸. 까치산역 도보 10분."
 OG_DESC = "원하는 장면에 맞춰 배경을 바꿀 수 있는 누비 스튜디오."
 
 
