@@ -148,6 +148,24 @@
     window.addEventListener('pagehide', onLeave, true);
   }
 
+  // 2026-11-29: Clarity «데드 클릭»은 집계만 주고 «어느 요소»인지는 재생에서만 보인다.
+  //   우리 쪽에서도 같은 신호를 남긴다 — 클릭했는데 a/button/입력이 아닌 요소 = 반응 없는 클릭 후보.
+  //   다음 주간보고에서 요소(tag·class·문구)별로 세어 실제 원인을 찾는다.
+  document.addEventListener('click', function (e) {
+    try {
+      var el = e.target;
+      if (!el || !el.closest) return;
+      if (el.closest('a,button,input,select,textarea,label,[role=button],[onclick]')) return;
+      var txt = (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+      event('dead_click_self', {
+        page: location.pathname,
+        tag: el.tagName,
+        cls: (el.className || '').toString().slice(0, 40),
+        txt: txt
+      });
+    } catch (err) {}
+  }, true);
+
   window.NUVIE_ATTRIBUTION = { get: snapshot, event: event, tag: clarityTag, utmParams: utmParams, afterPaint: afterPaint };
 
   /* 실사용자 INP 수집 (2026-09-30) — GA4 이벤트 web_vitals.
