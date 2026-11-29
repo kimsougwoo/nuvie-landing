@@ -126,6 +126,12 @@ def generate() -> dict[str, str]:
             "{{ANSWER}}": esc(page["answer"]),
             "{{ROOM}}": esc(room_key),
             "{{BOOKING}}": esc(page.get("booking") or "https://www.hourplace.co.kr/place/61823"),
+            # 2026-11-29: 두 룸을 소개하는 페이지는 B룸 예약 버튼을 함께 둔다(대표 지시).
+            "{{BOOKING_LABEL}}": esc("A룸 예약" if page.get("booking_b") else "예약하기"),
+            "{{BOOKING_B}}": (
+                f'          <a class="btn line" href="{esc(page["booking_b"])}">B룸 예약</a>'
+                if page.get("booking_b") else ""
+            ),
             "{{ROOM_LINK}}": esc(room_link),
             "{{ROOM_LABEL}}": esc(room_label),
             "{{FACTS}}": render_facts(page.get("facts") or []),
