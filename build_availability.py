@@ -29,7 +29,7 @@ GIT = shutil.which("git") or r"C:\Program Files\Git\cmd\git.exe"
 # ⚠️ 2026-07-29(과거 예약 누적): 아워플레이스 iCal은 과거 예약을 보존하지 않는다(실측 오늘 이전
 # VEVENT 0건) → 폴링 스냅샷을 안 남기면 지나간 예약은 영구 소실된다. 표시 여부는 아직 미정이라
 # 공개 레포(availability.json)에는 절대 안 넣고, repo 밖 로컬 파일에만 append-only로 쌓는다.
-HISTORY_PATH = r"C:\Users\kgr96\nuvie_morning\data\availability_history.json"
+HISTORY_PATH = r"D:\nuvie_morning\data\availability_history.json"
 
 def load_env(path):
     d = {}
