@@ -159,7 +159,7 @@ def scrape_live() -> dict:
         # (11-08 드라이브 분할 후 D:\nuvie_morning junction = 로그·데이터 전용)가
         # 네임스페이스 패키지 그림자가 되어 hourplace_reviews_scrape 가 «실종» 처리된다
         # (11-15 05:03 실측 No module named, 11-09부터 주간마다 반복). 엔진 루트 = 진짜 패키지.
-        cwd=r"C:\Users\kgr96\nuvie-engine-runtime",
+        cwd=r"D:\nuvie-engine-runtime",
     )
     if proc.returncode != 0 or not (proc.stdout or "").strip():
         raise SystemExit(f"[sync_reviews] 스크래이프 실패 rc={proc.returncode}: {(proc.stderr or '')[:300]}")

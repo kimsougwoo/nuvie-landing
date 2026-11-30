@@ -6,9 +6,9 @@ import datetime
 import build_availability as BA
 
 
-LANDING = Path(r"C:\Users\kgr96\Projects\nuvie-landing")
+LANDING = Path(r"D:\Projects\nuvie-landing")
 # 11-08 드라이브 분할: 코드 정본 = 엔진 런타임 (홈의 nuvie_morning 은 D:\nuvie_morning 데이터 junction으로 대체됨)
-RUNNER = Path(r"C:\Users\kgr96\nuvie-engine-runtime\nuvie_morning\run_cs_watch.bat")
+RUNNER = Path(r"D:\nuvie-engine-runtime\nuvie_morning\run_cs_watch.bat")
 
 
 def test_cs_watch_points_to_the_actual_landing_repo_and_log():
