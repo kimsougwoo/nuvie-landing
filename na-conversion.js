@@ -1,0 +1,73 @@
+/* 네이버 광고 전환 추적 (wcs.trans) — 2026-12-03
+ *
+ * 원칙
+ *  - 키(window.NUVIE_NA_KEY)가 없으면 **아무 것도 하지 않는다**. 승인·키 발급 전 배포해도 무해.
+ *  - 네이버 전환 스크립트는 사이트당 1종만. 여기서는 신 스크립트(trans)만 쓴다.
+ *  - 같은 행동은 세션당 1회만 전송(새로고침 중복 집계 방지).
+ *  - 예약 «완료»는 아워플레이스에서 일어나므로 여기서 보내지 않는다.
+ *    우리가 측정하는 것은 «예약 버튼 클릭·전화·길찾기·문의·콘텐츠 열람»까지다.
+ */
+(function () {
+  'use strict';
+  var KEY = window.NUVIE_NA_KEY || '';
+  if (!KEY) return;
+
+  var sent = {};
+  function once(name) {
+    if (sent[name]) return false;
+    sent[name] = true;
+    try {
+      var k = 'na_conv_' + name;
+      if (sessionStorage.getItem(k)) return false;
+      sessionStorage.setItem(k, '1');
+    } catch (e) { /* storage 차단 시 메모리 기준 */ }
+    return true;
+  }
+
+  function send(type, extra) {
+    if (!window.wcs || typeof window.wcs.trans !== 'function') return;
+    if (!once(type + ':' + ((extra && extra.id) || ''))) return;
+    var conv = { type: type };
+    if (extra && extra.id) conv.id = String(extra.id);
+    if (extra && extra.value) conv.value = Number(extra.value);
+    try { window.wcs.trans(conv); } catch (e) { /* 계측 실패가 페이지를 막지 않는다 */ }
+  }
+
+  function boot() {
+    if (!window.wcs) return;
+    if (!window.wcs_add) window.wcs_add = {};
+    window.wcs_add.wa = KEY;
+    try { window.wcs.inflow(location.hostname); } catch (e) {}
+    try { window.wcs_do(); } catch (e) {}
+    bind();
+    var p = location.pathname.replace(/\/+$/, '') || '/';
+    if (p !== '/' && p !== '/privacy' && p !== '/props' && p !== '/price-guide') {
+      send('view_content', { id: p });
+    }
+  }
+
+  function bind() {
+    document.addEventListener('click', function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a,button') : null;
+      if (!a) return;
+      var href = (a.getAttribute('href') || '').toLowerCase();
+      var id = a.getAttribute('data-book') || a.id || '';
+      if (href.indexOf('hourplace') > -1 || a.hasAttribute('data-book') || a.id === 'book-side') {
+        send('reserve_click', { id: id || 'booking' });
+      } else if (href.indexOf('tel:') === 0) {
+        send('call', { id: 'tel' });
+      } else if (href.indexOf('map.naver') > -1 || href.indexOf('naver.me') > -1 || href.indexOf('maps.app') > -1) {
+        send('location', { id: 'map' });
+      } else if (href.indexOf('kakao') > -1 || href.indexOf('pf.kakao') > -1) {
+        send('inquiry', { id: 'kakao' });
+      }
+    }, { capture: true, passive: true });
+  }
+
+  var s = document.createElement('script');
+  s.src = '//wcs.naver.net/wcslog.js';
+  s.async = true;
+  s.onload = boot;
+  s.onerror = function () { /* 광고 차단·네트워크 실패 시 조용히 넘어간다 */ };
+  document.head.appendChild(s);
+})();
