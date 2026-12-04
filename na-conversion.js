@@ -1,7 +1,8 @@
 /* 네이버 광고 전환 추적 (wcs.trans) — 2026-12-03
  *
  * 원칙
- *  - 키(window.NUVIE_NA_KEY)가 없으면 **아무 것도 하지 않는다**. 승인·키 발급 전 배포해도 무해.
+ *  - 키(네이버공통키 s_1fb7c6daf93, 2026-12-04 광고센터 도구>전환 추적 관리에서 확인)를 기본값으로 둔다.
+ *    window.NUVIE_NA_KEY 가 있으면 그 값이 우선. 클라이언트 추적 키라 공개 JS에 두는 것이 정상이다.
  *  - 네이버 전환 스크립트는 사이트당 1종만. 여기서는 신 스크립트(trans)만 쓴다.
  *  - 같은 행동은 세션당 1회만 전송(새로고침 중복 집계 방지).
  *  - 예약 «완료»는 아워플레이스에서 일어나므로 여기서 보내지 않는다.
@@ -9,7 +10,7 @@
  */
 (function () {
   'use strict';
-  var KEY = window.NUVIE_NA_KEY || '';
+  var KEY = window.NUVIE_NA_KEY || 's_1fb7c6daf93';
   if (!KEY) return;
 
   var sent = {};
