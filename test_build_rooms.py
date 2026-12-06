@@ -253,10 +253,10 @@ def test_jsonld_render_emits_one_object_per_script():
     blocks = _jsonld_blocks(out)
     assert len(blocks) == 2
     assert all(isinstance(b, dict) and b.get("@context") == "https://schema.org" for b in blocks)
-    assert {b["@type"] for b in blocks} == {"Product", "BreadcrumbList"}
+    assert {b["@type"] for b in blocks} == {"Service", "BreadcrumbList"}
 
 
-def test_jsonld_parses_and_product_in_stock():
+def test_jsonld_parses_and_service_offer_available():
     reviews_by_place = {
         doc["place_id"]: doc
         for doc in (json.loads(_read("reviews.json")), json.loads(_read("reviews_b.json")))
@@ -265,11 +265,12 @@ def test_jsonld_parses_and_product_in_stock():
         html_text = _read(f"{slug}.html")
         data = _extract_jsonld(html_text)
         assert isinstance(data, list) and len(data) >= 1
-        product = next(x for x in data if x.get("@type") == "Product")
-        assert product["offers"]["availability"] == "https://schema.org/InStock"
-        assert product["offers"]["seller"]["@id"] == "https://www.nuviestudio.com/#business"
+        service = next(x for x in data if x.get("@type") == "Service")
+        assert service["offers"]["availability"] == "https://schema.org/InStock"
+        assert service["offers"]["seller"]["@id"] == "https://www.nuviestudio.com/#business"
+        assert service["provider"]["@id"] == "https://www.nuviestudio.com/#business"
         place_id = next(r for r in _load_spec()["rooms"] if r["slug"] == slug)["external"]["placeId"]
-        assert product["dateModified"] == reviews_by_place[place_id]["updated"]
+        assert service["dateModified"] == reviews_by_place[place_id]["updated"]
 
 
 def test_jsonld_breadcrumb_present():

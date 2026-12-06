@@ -493,16 +493,19 @@ def render_jsonld(room: dict, other: dict, catalog: dict, reviews_doc: dict) -> 
         "availability": "https://schema.org/InStock",
         "priceSpecification": [unit_price(p["weekday"]), unit_price(p["weekend"])],
     }
+    # 2026-12-06: GSC «상품 스니펫» 경고(aggregateRating·review 누락)가 /a·/b 에 계속 떴다.
+    #   우리는 서비스(공간 대관)이고 후기는 정책상 별점 재료로 쓸 수 없다 → Product 를 Service 로 바꾼다.
+    #   (Product 로 두면 평가가 없어 «항목 표시 개선» 경고가 영구히 남는다.)
     product = {
         "@context": "https://schema.org",
-        "@type": "Product",
+        "@type": "Service",
         "name": f"{room['label']} — {room['name']} · 누비 스튜디오",
-        "sku": room["sku"],
+        "serviceType": "코스프레 스튜디오 대관",
         "description": room["seo"]["description"],
         "url": url,
         "image": [SITE + g["src"] for g in room["gallery"] if not g.get("video")][:4],
-        "brand": {"@type": "Brand", "name": "누비 스튜디오 NUVIE STUDIO"},
-        "category": "코스프레 스튜디오 대관",
+        "provider": {"@type": "Organization", "@id": BUSINESS_ID, "name": "누비 스튜디오 NUVIE STUDIO", "url": "https://www.nuviestudio.com/"},
+        "areaServed": "서울",
         "offers": offer,
     }
     if room.get("blackCyc"):
