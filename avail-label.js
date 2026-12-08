@@ -10,7 +10,7 @@
    - HORIZON_DAYS 14: well inside the 120 days build_availability.py fetches; beyond it the default label stays.
    No free slot, bad data or no data -> the original label (never claim a slot we cannot see). hrefs/ids/tracking untouched. */
 (function(w){
-  var DAY_START = 9, LAST_START = 21, MIN_H = 2, HORIZON_DAYS = 14, STALE_H = 6;
+  var DAY_START = 9, LAST_START = 21, MIN_H = 2, HORIZON_DAYS = 14, STALE_H = 24;
   var DOW = ['일', '월', '화', '수', '목', '금', '토'];
 
   w.nvAvailFresh = function(checkedIso, nowMs){

@@ -140,12 +140,15 @@ def _js(expr):
     return json.loads(out.stdout)
 
 
-def test_fresh_within_6h():
-    assert _js('window.nvAvailFresh("2026-10-02T09:00", Date.parse("2026-10-02T14:59:00+09:00"))') is True
+def test_fresh_within_24h():
+    """2026-12-09: 배포는 «예약 데이터가 바뀔 때만» 일어난다 → 확인 시각 창을 24시간으로 넓혔다.
+
+    데이터 자체는 바뀔 때마다 배포되므로 «안 바뀐 채 오래된 것»은 곧 «바뀐 게 없다»이다."""
+    assert _js('window.nvAvailFresh("2026-10-02T09:00", Date.parse("2026-10-03T08:59:00+09:00"))') is True
 
 
-def test_stale_after_6h():
-    assert _js('window.nvAvailFresh("2026-10-02T09:00", Date.parse("2026-10-02T15:01:00+09:00"))') is False
+def test_stale_after_24h():
+    assert _js('window.nvAvailFresh("2026-10-02T09:00", Date.parse("2026-10-03T09:01:00+09:00"))') is False
 
 
 def test_missing_or_bad_checked_is_stale():
@@ -154,7 +157,7 @@ def test_missing_or_bad_checked_is_stale():
 
 
 def test_stale_hours_constant():
-    assert re.search(r"STALE_H\s*=\s*6\b", JS)
+    assert re.search(r"STALE_H\s*=\s*24\b", JS)
 
 
 def test_room_pages_check_freshness_before_labels():
