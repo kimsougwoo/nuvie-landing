@@ -38,7 +38,9 @@
     if (!window.wcs) return;
     if (!window.wcs_add) window.wcs_add = {};
     window.wcs_add.wa = KEY;
-    try { window.wcs.inflow(location.hostname); } catch (e) {}
+    // 네이버 가이드(2.2 (3)): 쿠키 도메인은 «최상위 도메인»을 넣는다. hostname 을 넣으면
+    // www 전용 쿠키가 되어 다른 하위 호스트로 넘어갈 때 유입정보가 끊긴다.
+    try { window.wcs.inflow('nuviestudio.com'); } catch (e) {}
     try { window.wcs_do(); } catch (e) {}
     bind();
     var p = location.pathname.replace(/\/+$/, '') || '/';
@@ -54,7 +56,10 @@
       var href = (a.getAttribute('href') || '').toLowerCase();
       var id = a.getAttribute('data-book') || a.id || '';
       if (href.indexOf('hourplace') > -1 || a.hasAttribute('data-book') || a.id === 'book-side') {
-        send('reserve_click', { id: id || 'booking' });
+        // 2026-12-08: 네이버 전환 이벤트 타입은 정해진 24종 + custom001~010 만 유효하다.
+        //   종전 'reserve_click' 은 정의에 없는 이름이라 보고서에 잡히지 않는다(전환 검수도 통과 불가).
+        //   예약 «완료»는 아워플레이스에서 일어나므로 schedule 을 쓰지 않고, 버튼 클릭은 custom001 로 보낸다.
+        send('custom001', { id: id || 'reserve_button' });
       } else if (href.indexOf('tel:') === 0) {
         send('call', { id: 'tel' });
       } else if (href.indexOf('map.naver') > -1 || href.indexOf('naver.me') > -1 || href.indexOf('maps.app') > -1) {
