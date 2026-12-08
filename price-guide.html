@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<script src="/analytics-guard.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이용 요금·소품·예약 방법 — 시간당 40,000원부터 | 누비 스튜디오</title>
@@ -19,7 +20,8 @@
 <link rel="stylesheet" href="/styles.css">
 <script>
 (function(){
-  var internal = false;
+  var localHost = (location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.hostname === '0.0.0.0' || location.protocol === 'file:');
+  var internal = localHost;
   try {
     var q = new URLSearchParams(location.search);
     if (q.has('nvdev')) {
@@ -28,7 +30,7 @@
     }
     // 캐시 우회 파라미터는 우리가 배포 확인할 때만 쓴다 — 일반 방문자 URL 에는 붙지 않는다.
     var probe = q.has('v') || q.has('nocache') || q.has('nvdev');
-    internal = probe || localStorage.getItem('nv_internal') === '1';
+    internal = localHost || probe || localStorage.getItem('nv_internal') === '1';
   } catch (e) { internal = false; }   // localStorage 차단 환경 → 정상 계측(기본값 안전)
   window.__nvInternal = internal;
 

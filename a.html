@@ -3,6 +3,7 @@
      값은 rooms.json, 틀은 이 파일, 생성은 `python build_rooms.py`. -->
 <html lang="ko">
 <head>
+<script src="/analytics-guard.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- 계측 3태그 (GA4 · Clarity · Meta Pixel) — 내부 트래픽 게이트를 통과할 때만 로드한다.
@@ -17,7 +18,8 @@
      사용법: 내 기기에서 한 번 `?nvdev=1` 로 열면 이후 계속 제외된다. 해제는 `?nvdev=0`. -->
 <script>
 (function(){
-  var internal = false;
+  var localHost = (location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.hostname === '0.0.0.0' || location.protocol === 'file:');
+  var internal = localHost;
   try {
     var q = new URLSearchParams(location.search);
     if (q.has('nvdev')) {
@@ -26,7 +28,7 @@
     }
     // 캐시 우회 파라미터는 우리가 배포 확인할 때만 쓴다 — 일반 방문자 URL 에는 붙지 않는다.
     var probe = q.has('v') || q.has('nocache') || q.has('nvdev');
-    internal = probe || localStorage.getItem('nv_internal') === '1';
+    internal = localHost || probe || localStorage.getItem('nv_internal') === '1';
   } catch (e) { internal = false; }   // localStorage 차단 환경 → 정상 계측(기본값 안전)
   window.__nvInternal = internal;
 

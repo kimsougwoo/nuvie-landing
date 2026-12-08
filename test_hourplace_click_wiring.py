@@ -114,7 +114,7 @@ def test_internal_traffic_gate_still_first():
 def test_hub_and_room_template_gate_stay_identical():
     """허브·룸템플릿 게이트 동기화 — 기존 규약을 깨지 않았는지."""
     def gate(src):
-        s = src.index("var internal = false;")
+        s = src.index("var localHost =")
         return re.sub(r"\s+", " ", src[s:src.index("})();", s)])
     assert gate(HUB) == gate(TPL)
 
