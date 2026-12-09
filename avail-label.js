@@ -124,8 +124,11 @@
       })
     ]).then(function(data){
       var availability = data[0], checked = data[1] && data[1].checked;
+      // 2026-12-09: 배포는 «예약 데이터가 바뀔 때만» 일어난다 → 기준 시각은 마지막 «데이터 변경»
+      //   (availability.updated). 확인 시각은 더 이상 주기 갱신되지 않으므로 신선도 판정에 쓰지 않는다.
+      var basis = (availability && typeof availability.updated === 'string') ? availability.updated : checked;
       if (availability && Array.isArray(availability.events) &&
-          typeof w.nvAvailFresh === 'function' && w.nvAvailFresh(checked, Date.now())){
+          typeof w.nvAvailFresh === 'function' && w.nvAvailFresh(basis, Date.now())){
         w.nvApplyFreeLabels(availability.events);
       } else {
         w.nvResetFreeLabels();
