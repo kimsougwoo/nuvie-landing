@@ -59,7 +59,10 @@
         // 2026-12-08: 네이버 전환 이벤트 타입은 정해진 24종 + custom001~010 만 유효하다.
         //   종전 'reserve_click' 은 정의에 없는 이름이라 보고서에 잡히지 않는다(전환 검수도 통과 불가).
         //   예약 «완료»는 아워플레이스에서 일어나므로 schedule 을 쓰지 않고, 버튼 클릭은 custom001 로 보낸다.
-        send('custom001', { id: id || 'reserve_button' });
+        // 2026-12-10 실측: 버튼마다 id 를 다르게 보내면 같은 세션에서 두 번째 클릭이 네이버에서
+        //   `duplicate_custom001` 로 강등돼 집계되지 않는다(전송 payload 실측). 의도는 «예약 의사 1회»이므로
+        //   id 를 고정해 세션당 한 번만 보낸다.
+        send('custom001', { id: 'reserve' });
       } else if (href.indexOf('tel:') === 0) {
         send('call', { id: 'tel' });
       } else if (href.indexOf('map.naver') > -1 || href.indexOf('naver.me') > -1 || href.indexOf('maps.app') > -1) {
