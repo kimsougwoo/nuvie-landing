@@ -30,6 +30,10 @@
     var el = ev.target;
     if (!el || el.nodeType !== 1) return;
     if (el.closest && el.closest(INTERACTIVE)) return;
+    // 2026-12-10 실측: 달력 셀(#calGrid .cell)은 위임 핸들러로 «날짜 상세»가 열리는데
+    //   태그가 DIV 라 여기서 죽은 클릭으로 잡혔다(GA4 12/1~10 «/» 14건 = 대부분 이것).
+    //   실제로는 반응하는 클릭이므로 계측에서 뺀다 — 죽은 클릭 수치가 부풀면 우선순위를 흐린다.
+    if (el.closest && (el.closest('#calGrid') || el.closest('[data-datekey]') || el.closest('[data-cont]'))) return;
     var k = key(el);
     if (sent[k]) return;
     sent[k] = 1;
