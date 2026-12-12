@@ -3,6 +3,12 @@
   "_source": "api2.hourplace.co.kr /place/{id}/feedback",
   "reviews": [
     {
+      "feedback_id": 210544,
+      "date": "2026-12-10",
+      "rating": 5.0,
+      "text": "동양풍 스튜디오로 최고에요!\n사장님께서 너무 친절하셔서 이것저것 많이 도와주시고 배경도 너무 예쁘고 소품도 많아서 여러 느낌으로 촬영하기 좋았습니다!"
+    },
+    {
       "feedback_id": 208860,
       "date": "2026-11-21",
       "rating": 5.0,

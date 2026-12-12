@@ -1,11 +1,21 @@
 {
-  "updated": "2026-11-21",
+  "updated": "2026-12-10",
   "source": "아워플레이스 A룸 후기 (자동)",
   "place_id": 61823,
   "rating": 5.0,
-  "count": 27,
+  "count": 28,
   "auto": "hourplace_reviews_scrape (2026-08-25 대표 지시로 완전 자동·수동 큐레이션 폐기)",
   "reviews": [
+    {
+      "name": "ye***",
+      "date": "2026-12-10",
+      "rating": 5,
+      "text": "동양풍 스튜디오로 최고에요!\n사장님께서 너무 친절하셔서 이것저것 많이 도와주시고 배경도 너무 예쁘고 소품도 많아서 여러 느낌으로 촬영하기 좋았습니다!",
+      "photos": [
+        "https://img.hourplace.co.kr/feedback/user/227325/2026/12/10/75487072-2a8b-4433-9851-54b846773c4f",
+        "https://img.hourplace.co.kr/feedback/user/227325/2026/12/10/4f0b3ee2-8993-40c3-ad9f-5f1b261575cb"
+      ]
+    },
     {
       "name": "jo***",
       "date": "2026-11-21",
