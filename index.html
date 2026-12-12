@@ -1210,7 +1210,8 @@
     var d=value instanceof Date?value:new Date(raw);
     if(isNaN(d.getTime()))return '';
     var kst=new Date(d.getTime()+9*60*60*1000);
-    return pad(kst.getUTCMonth()+1)+'-'+pad(kst.getUTCDate())+' '+pad(kst.getUTCHours())+':'+pad(kst.getUTCMinutes());
+    // 2026-12-12 대표: 시·분은 게스트에게 의미가 없다 — 날짜만 보여준다.
+    return pad(kst.getUTCMonth()+1)+'-'+pad(kst.getUTCDate());
   }
   function setCheckedStatus(basis,fresh){
     if(!calLastUpdatedEl)return;
