@@ -455,6 +455,20 @@
   show(location.hash.replace('#', '') || 'a', false);
 })();
 </script>
+<script>
+(function () {
+  // 2026-12-12 대표: 상단 A/B룸 탭이 스크롤해도 따라오게 한다.
+  // 상단 바(.side)는 sticky top:0 이고 높이가 화면 폭에 따라 달라진다 → 실제 높이를 CSS 변수로 넘긴다.
+  var side = document.querySelector('.side');
+  function syncSideHeight() {
+    if (!side) return;
+    document.documentElement.style.setProperty('--sideh', side.offsetHeight + 'px');
+  }
+  syncSideHeight();
+  window.addEventListener('resize', syncSideHeight);
+  window.addEventListener('load', syncSideHeight);
+})();
+</script>
 <script src="/na-conversion.js" defer></script>
 <script src="/deadclick.js" defer></script>
 <script src="/lightbox.js" defer></script>
