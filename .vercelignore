@@ -12,6 +12,7 @@ __pycache__/
 followup-audit-report-*.html
 phase0-e2e-report-*.html
 room.template.html
+seo.template.html
 refresh_log.txt
 props_text.txt
 # 빌드 입력 데이터(사이트는 reviews_all.json 만 읽는다)
