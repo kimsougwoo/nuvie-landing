@@ -266,8 +266,8 @@ def test_jsonld_parses_and_service_offer_available():
         data = _extract_jsonld(html_text)
         assert isinstance(data, list) and len(data) >= 1
         service = next(x for x in data if x.get("@type") == "Service")
-        assert service["offers"]["availability"] == "https://schema.org/InStock"
-        assert service["offers"]["seller"]["@id"] == "https://www.nuviestudio.com/#business"
+        # 2026-12-13: 상품 스니펫 경고(aggregateRating/review 누락) 근본 제거 — Offer 를 내보내지 않는다.
+        assert "offers" not in service
         assert service["provider"]["@id"] == "https://www.nuviestudio.com/#business"
         place_id = next(r for r in _load_spec()["rooms"] if r["slug"] == slug)["external"]["placeId"]
         assert service["dateModified"] == reviews_by_place[place_id]["updated"]
