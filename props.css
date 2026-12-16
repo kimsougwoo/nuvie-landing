@@ -94,9 +94,9 @@ ul.items .tag.paid{color:var(--accent)}
 .setup-ask h3{margin:0 0 6px;font-size:19px;line-height:1.35;letter-spacing:-.02em;color:var(--ink);font-weight:600}
 .setup-ask p{margin:0 0 8px;max-width:60ch;font-size:14px;line-height:1.75;color:var(--dim)}
 .setup-ask p:last-child{margin-bottom:0}
-.setup-ask .setup-format{margin:12px 0 6px;padding:10px 12px;max-width:none;background:var(--bg);border:1px solid var(--line);border-radius:2px;color:var(--ink);font-size:13px;line-height:1.65}
-.setup-format b{display:block;margin-bottom:3px;font-family:var(--label-font);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
-.setup-ask .setup-example{font-size:12.5px;line-height:1.65;color:var(--dim)}
+.setup-ask .setup-format{margin:12px 0 6px;padding:10px 12px;max-width:none;background:var(--bg);border:1px solid var(--line);border-radius:2px;color:var(--ink);font-size:15.5px;line-height:1.65}
+.setup-format b{display:block;margin-bottom:3px;font-family:var(--label-font);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.setup-ask .setup-example{font-size:13.5px;line-height:1.65;color:var(--dim)}
 .setup-ask .btn{flex:none}
 .setup-help{margin:20px 0 0;font-size:13px;line-height:1.7;color:var(--dim)}
 @media(max-width:1000px){
