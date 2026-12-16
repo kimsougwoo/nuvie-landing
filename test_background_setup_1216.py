@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""배경 세팅 템플릿 페이지 — 블랙호리존 6종·동양풍존 1종, 원본 비율별(3:4/3:2) 카드 레이아웃."""
+"""배경 세팅 템플릿 페이지 — 블랙호리존 6종·동양풍존 2종, 원본 비율별(3:4/3:2) 카드 레이아웃."""
 import json
 import re
 from pathlib import Path
@@ -14,6 +14,7 @@ EXPECTED = [
     ("A-BH-05", "portrait", "/img/setup/pastel-fan.jpg", "연두·분홍 천과 부채, 연꽃·갈대를 배치한 세팅"),
     ("A-BH-06", "portrait", "/img/aset-1001-3.jpg", "붉은 천과 해골 소품을 더한 할로윈 세팅"),
     ("A-DY-01", "landscape", "/img/galA-1001-7-wide.jpg", "푸른 원창과 붉은 천, 해골 소품으로 꾸민 세팅"),
+    ("A-DY-02", "landscape", "/img/setup/dongyang-01.jpg", "원형 원창과 서예 천, 검 소품을 배치한 동양풍 세팅"),
 ]
 
 
@@ -35,7 +36,7 @@ def test_props_page_has_only_a_and_b_room_tabs():
     assert "/background-setup" in html  # 상단 내비게이션에서 독립 페이지로 이동
 
 
-def test_background_setup_has_two_zone_sections_and_seven_templates():
+def test_background_setup_has_two_zone_sections_and_eight_templates():
     html = _read("background-setup.html")
     assert '<link rel="canonical" href="https://www.nuviestudio.com/background-setup">' in html
     assert '<script src="/analytics-guard.js"></script>' in html
@@ -44,14 +45,14 @@ def test_background_setup_has_two_zone_sections_and_seven_templates():
     assert [sid for sid, _ in sections] == ["setup-black-horizon", "setup-dongyang"]
     bh, dy = sections[0][1], sections[1][1]
     assert "<h2>블랙호리존</h2>" in bh and "템플릿 6종" in bh
-    assert "<h2>동양풍존</h2>" in dy and "템플릿 1종" in dy
+    assert "<h2>동양풍존</h2>" in dy and "템플릿 2종" in dy
     assert 'class="setup-grid"' in bh
-    assert 'class="setup-grid single"' in dy
+    assert 'class="setup-grid pair"' in dy
 
     cards = _cards(html)
-    assert len(cards) == 7
+    assert len(cards) == 8
     assert len(_cards(bh)) == 6
-    assert len(_cards(dy)) == 1
+    assert len(_cards(dy)) == 2
     for (tag, orientation, src, caption), (cls, actual_tag, body) in zip(EXPECTED, cards):
         assert actual_tag == tag
         assert cls == ("setup-card landscape" if orientation == "landscape" else "setup-card")
@@ -63,12 +64,14 @@ def test_background_setup_has_two_zone_sections_and_seven_templates():
         for banned in ("사이클로라마", "유일", "가성비", "프라이빗"):
             assert banned not in img.group(2) and banned not in body
 
-    # cherry 사진은 블랙호리존 A-BH-01에만 표시, 동양풍존 A-DY-01은 원창 세팅 사진
+    # cherry 사진은 블랙호리존 A-BH-01에만, 동양풍존 A-DY-01·02는 원창 세팅 사진
     assert [src for _, _, src, _ in EXPECTED].count("/img/setup/cherry.jpg") == 1
     assert [src for _, _, src, _ in EXPECTED].count("/img/galA-1001-7-wide.jpg") == 1
-    assert [tag for tag, o, _, _ in EXPECTED if o == "landscape"] == ["A-BH-01", "A-DY-01"]
+    assert [src for _, _, src, _ in EXPECTED].count("/img/setup/dongyang-01.jpg") == 1
+    assert [tag for tag, o, _, _ in EXPECTED if o == "landscape"] == ["A-BH-01", "A-DY-01", "A-DY-02"]
     assert sum(1 for _, _, body in cards if 'src="/img/setup/cherry.jpg"' in body) == 1
     assert sum(1 for _, _, body in cards if 'src="/img/galA-1001-7-wide.jpg"' in body) == 1
+    assert sum(1 for _, _, body in cards if 'src="/img/setup/dongyang-01.jpg"' in body) == 1
 
 
 def test_setup_ask_card_is_inside_black_horizon_grid():
@@ -120,7 +123,7 @@ def test_setup_zones_data_matches_page():
     doc = json.loads(_read("props.json"))
     zones = doc["setupZones"]
     assert [z["title"] for z in zones] == ["블랙호리존", "동양풍존"]
-    assert [len(z["items"]) for z in zones] == [6, 1]
+    assert [len(z["items"]) for z in zones] == [6, 2]
     items = [i for z in zones for i in z["items"]]
     assert [(i["tag"], i["orientation"], i["src"]) for i in items] == [
         (tag, orientation, src) for tag, orientation, src, _ in EXPECTED

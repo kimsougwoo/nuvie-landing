@@ -67,7 +67,11 @@ def render_zones(zones):
     for idx, z in enumerate(zones):
         items = z.get("items") or []
         total += len(items)
-        grid_cls = "setup-grid single" if len(items) == 1 else "setup-grid"
+        grid_cls = "setup-grid"
+        if len(items) == 1:
+            grid_cls += " single"
+        elif items and all(it.get("orientation") == "landscape" for it in items):
+            grid_cls += " pair"
         cards = render_cards(items)
         if idx == 0:
             cards += "\n" + ASK_CARD
