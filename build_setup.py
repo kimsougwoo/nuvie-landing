@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """배경 세팅 페이지 — 2026-12-16 대표 지시(최상단 탭 독립 페이지).
 
-/background-setup 한 장. 대표 선택 예시 사진(setupExamples)만 보여준다.
+/background-setup 한 장. 대표 선택 템플릿(setupZones)을 블랙호리존·동양풍존 두 섹션으로 보여준다.
 상단 내비게이션(비치 소품 옆 06)에서 바로 들어오며, 비치 소품 탭 안에는 두지 않는다.
+템플릿 태그 제안: A-BH-01~06(블랙호리존) / A-DY-01(동양풍존) = 방(A/B)-존(BH/DY)-순번.
 데이터 = props.json / 사진 = img/setup/ + 기존 랜딩 이미지
 """
 import html as _html
@@ -33,17 +34,53 @@ def esc(s):
 def render_cards(items):
     cards = []
     for it in items:
-        cls = "setup-card wide" if it.get("wide") else "setup-card"
         dims = ""
         if it.get("width") and it.get("height"):
             dims = ' width="%d" height="%d"' % (int(it["width"]), int(it["height"]))
+        cls = "setup-card landscape" if it.get("orientation") == "landscape" else "setup-card"
         cards.append(
-            '          <figure class="%s">\n'
-            '            <img src="%s" alt="%s" loading="lazy"%s>\n'
-            '            <figcaption>%s</figcaption>\n'
-            '          </figure>' % (cls, esc(it["src"]), esc(it["alt"]), dims, esc(it["caption"]))
+            '            <figure class="%s" data-template="%s">\n'
+            '              <div class="setup-thumb"><img src="%s" alt="%s" loading="lazy"%s></div>\n'
+            '              <figcaption><span class="setup-tag">템플릿 %s</span><span class="setup-desc">%s</span></figcaption>\n'
+            '            </figure>' % (cls, esc(it.get("tag")), esc(it["src"]), esc(it["alt"]), dims,
+                                       esc(it.get("tag")), esc(it["caption"]))
         )
     return "\n".join(cards)
+
+
+ASK_CARD = (
+    '            <div class="setup-ask">\n'
+    '              <div>\n'
+    '                <h3>원하는 배경이 있나요?</h3>\n'
+    '                <p>촬영 컨셉과 원하는 분위기를 아워플레이스 메시지로 알려 주시면, 예약 전에 세팅 가능 여부를 확인해 드립니다.</p>\n'
+    '              </div>\n'
+    '              <a class="btn line" href="/#availability">빈 시간 보기 &rarr;</a>\n'
+    '            </div>'
+)
+
+
+def render_zones(zones):
+    sections = []
+    total = 0
+    for idx, z in enumerate(zones):
+        items = z.get("items") or []
+        total += len(items)
+        grid_cls = "setup-grid single" if len(items) == 1 else "setup-grid"
+        cards = render_cards(items)
+        if idx == 0:
+            cards += "\n" + ASK_CARD
+        sections.append(
+            '        <section class="cat" id="%s">\n'
+            '          <div class="cathead">\n'
+            '            <h2>%s</h2>\n'
+            '            <div class="c">템플릿 %d종 · A룸</div>\n'
+            '          </div>\n'
+            '          <div class="%s">\n'
+            '%s\n'
+            '          </div>\n'
+            '        </section>' % (esc(z.get("id")), esc(z.get("title")), len(items), grid_cls, cards)
+        )
+    return "\n".join(sections), total
 
 
 HEAD = """<!DOCTYPE html>
@@ -52,14 +89,14 @@ HEAD = """<!DOCTYPE html>
 <script src="/analytics-guard.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>배경 세팅 · A룸 연출 예시 — 누비 스튜디오</title>
-<meta name="description" content="A룸에서 소품과 천, 가구를 옮겨 꾸민 배경 세팅 예시 7컷. 원하는 분위기는 예약 전에 아워플레이스 메시지로 확인하세요.">
+<title>배경 세팅 · A룸 연출 템플릿 — 누비 스튜디오</title>
+<meta name="description" content="A룸의 블랙호리존 6종·동양풍존 1종 배경 세팅 템플릿. 원하는 템플릿은 예약 전에 아워플레이스 메시지로 확인하세요.">
 <link rel="canonical" href="https://www.nuviestudio.com/background-setup">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="누비 스튜디오 NUVIE STUDIO">
 <meta property="og:title" content="배경 세팅 — 누비 스튜디오">
-<meta property="og:description" content="A룸에서 소품과 천, 가구를 옮겨 꾸민 배경 세팅 예시 7컷.">
+<meta property="og:description" content="A룸의 블랙호리존 6종·동양풍존 1종 배경 세팅 템플릿.">
 <meta property="og:url" content="https://www.nuviestudio.com/background-setup">
 <meta property="og:image" content="https://www.nuviestudio.com/img/setup/cherry.jpg">
 <meta property="og:locale" content="ko_KR">
@@ -98,39 +135,29 @@ HEAD = """<!DOCTYPE html>
 
   <main>
     <header class="banner">
-      <img src="/img/setup/cherry.jpg" width="1500" height="1001" alt="분홍 꽃 가지와 푸른빛 천, 바위로 꾸민 A룸 배경 세팅" fetchpriority="high">
+      <img src="/img/setup/cherry.jpg" width="1500" height="1001" alt="분홍 꽃 가지와 푸른빛 천, 바위 소품을 배치한 A룸 배경 세팅" fetchpriority="high">
       <div class="sc"></div>
       <div class="in">
         <p class="crumb"><a href="/">누비 스튜디오</a> &nbsp;›&nbsp; 배경 세팅</p>
         <h1>배경 세팅</h1>
-        <p class="lead">소품과 천, 가구를 옮겨 장면에 맞게 꾸민 A룸 배경 세팅 예시입니다. 같은 공간에서도 어떤 배경을 고르느냐에 따라 분위기가 달라집니다.</p>
-        <p class="staticnote">A룸에서 소품과 천을 바꿔 연출한 배경 세팅 예시입니다.</p>
+        <p class="lead">소품과 천, 가구를 옮겨 장면에 맞게 꾸민 A룸 배경 세팅 템플릿입니다. 블랙호리존과 동양풍존에서 연출을 골라 보세요.</p>
+        <p class="staticnote">A룸의 블랙호리존·동양풍존에서 소품과 천, 가구를 바꿔 연출한 배경 세팅 템플릿입니다.</p>
         <p class="caveat"><b>연출 예시는 참고용이며, 실제 세팅은 촬영 컨셉과 현장 상황에 따라 달라질 수 있어요.</b> 원하는 컨셉은 예약 전에 아워플레이스 메시지로 확인해 주세요.</p>
       </div>
     </header>
 
     <div class="layout">
       <div>
-        <section class="cat" id="setup-examples">
-          <div class="cathead">
-            <h2>배경 세팅 예시</h2>
-            <div class="c">사진 __COUNT__컷 · A룸</div>
-          </div>
-          <p class="note">소품과 천, 가구를 옮겨 꾸민 배경 세팅 예시입니다. 같은 A룸에서도 배경 구성에 따라 분위기가 달라집니다.</p>
-          <div class="setup-grid">
-__CARDS__
-          <article class="setup-note-card">
-            <h3>원하는 배경이 있나요?</h3>
-            <p>촬영 컨셉과 원하는 분위기를 아워플레이스 메시지로 알려 주시면, 예약 전에 세팅 가능 여부를 확인해 드립니다.</p>
-            <a class="btn line" href="/#availability">빈 시간 보기 &rarr;</a>
-          </article>
-          </div>
-          <p class="setup-help">연출 예시는 참고용이며, 실제 세팅은 촬영 컨셉과 현장 상황에 따라 달라질 수 있습니다. 원하는 컨셉은 예약 전에 아워플레이스 메시지로 확인해 주세요.</p>
-        </section>
+        <div id="setup-examples">
+          <p class="setup-note">A룸의 블랙호리존·동양풍존에서 소품과 천, 가구를 바꿔 연출한 배경 세팅 템플릿입니다. 원하는 템플릿은 예약 전에 아워플레이스 메시지로 확인해 주세요.</p>
+__ZONES__
+        </div>
+        <p class="setup-help">연출 예시는 참고용이며, 실제 세팅은 촬영 컨셉과 현장 상황에 따라 달라질 수 있습니다. 원하는 컨셉은 예약 전에 아워플레이스 메시지로 확인해 주세요.</p>
       </div>
       <aside class="rail" aria-label="바로가기">
         <div class="grp"><div class="k">This page</div>
-          <a href="#setup-examples">배경 세팅 예시</a>
+          <a href="#setup-black-horizon">블랙호리존</a>
+          <a href="#setup-dongyang">동양풍존</a>
         </div>
         <div class="grp"><div class="k">Rooms</div>
           <a href="/props">비치 소품 &rarr;</a>
@@ -199,12 +226,13 @@ __CARDS__
 def main():
     with io.open(DATA, encoding="utf-8") as f:
         doc = json.load(f)
-    items = doc.get("setupExamples") or []
+    zones = doc.get("setupZones") or []
+    sections, total = render_zones(zones)
     html = HEAD.replace("{{ANALYTICS}}", analytics_block())
-    html = html.replace("__COUNT__", str(len(items))).replace("__CARDS__", render_cards(items))
+    html = html.replace("__COUNT__", str(total)).replace("__ZONES__", sections)
     with io.open(os.path.join(HERE, "background-setup.html"), "w", encoding="utf-8", newline="") as f:
         f.write(html)
-    print("[build_setup] background-setup.html · examples %d" % len(items))
+    print("[build_setup] background-setup.html · zones %d · examples %d" % (len(zones), total))
 
 
 if __name__ == "__main__":
