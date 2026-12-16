@@ -1,5 +1,7 @@
 /* Bottom booking bar "fastest free slot" label (2026-09-30 owner decision, relayed by 9a).
-   Free-slot labels require a check timestamp no older than 6 hours (owner decision, 2026-10-02).
+   Free-slot labels require a fresh check timestamp. Since 2026-12-16 the basis is
+   availability_checked.json.checked (published at least once a day), with a 26-hour window
+   so the daily publish cadence does not flag a false stale state.
    Used by the hub (index.html: #book-mobile A, #book-mobile-b B) and room pages (.sticky-book a[data-book], /a and /b).
    Same data as the calendar: /availability.json events (booking and block both count as busy).
    - DAY_START 9: no dawn starts. Policy (ops v1.3 sec 0/2, price v6 sec 5) allows 24h booking with no hour limit, so the
@@ -10,7 +12,7 @@
    - HORIZON_DAYS 14: well inside the 120 days build_availability.py fetches; beyond it the default label stays.
    No free slot, bad data or no data -> the original label (never claim a slot we cannot see). hrefs/ids/tracking untouched. */
 (function(w){
-  var DAY_START = 9, LAST_START = 21, MIN_H = 2, HORIZON_DAYS = 14, STALE_H = 24;
+  var DAY_START = 9, LAST_START = 21, MIN_H = 2, HORIZON_DAYS = 14, STALE_H = 26;
   var DOW = ['일', '월', '화', '수', '목', '금', '토'];
 
   w.nvAvailFresh = function(checkedIso, nowMs){
@@ -124,9 +126,9 @@
       })
     ]).then(function(data){
       var availability = data[0], checked = data[1] && data[1].checked;
-      // 2026-12-09: 배포는 «예약 데이터가 바뀔 때만» 일어난다 → 기준 시각은 마지막 «데이터 변경»
-      //   (availability.updated). 확인 시각은 더 이상 주기 갱신되지 않으므로 신선도 판정에 쓰지 않는다.
-      var basis = (availability && typeof availability.updated === 'string') ? availability.updated : checked;
+      // 2026-12-16: 신선도 판정은 마지막 성공 확인 시각(checked) 기준. updated(마지막 데이터 변경)는
+      //   변동 없는 날 하루 넘게 지나면 정상 데이터를 낡은 것으로 오탐했다.
+      var basis = (typeof checked === 'string' && checked) ? checked : null;
       if (availability && Array.isArray(availability.events) &&
           typeof w.nvAvailFresh === 'function' && w.nvAvailFresh(basis, Date.now())){
         w.nvApplyFreeLabels(availability.events);

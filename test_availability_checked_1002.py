@@ -1,11 +1,12 @@
 # -*- coding: utf-8 -*-
-"""예약 달력 «확인 시각» 분리와 오래됨 경고 — 2026-10-02 폴백 점검 우선순위 1 의 8번(총괄 결정).
+"""예약 달력 «확인 시각» 분리와 오래됨 경고 — 2026-12-16 루트 수리.
 
-문제: 페이지는 availability.json 의 «마지막 변경 시각»만 보여 줬다. 예약이 안 바뀌면 크론이 정상이어도
-      시각이 멈춰 보이고, 반대로 크론이 멈춰도 손님은 알 수 없었다. «오늘 N시 빈 시간» 라벨도 데이터 나이를 안 봤다.
-결정(총괄 10-02): 확인 시각은 별도 파일 availability_checked.json. 예약이 바뀌면 지금처럼 그때 함께 push,
-      안 바뀌어도 3시간마다 확인 시각만 push(하루 최대 8번 — 매 회차 쓰면 dirty 스톨 사고(07-23)와 배포 폭증).
-      화면은 확인 시각이 6시간을 넘기면 빈 시간 라벨을 끄고 달력에 오래됨 경고. «마지막 변경» → «마지막 확인».
+문제: 페이지가 availability.json.updated(마지막 데이터 변경 시각)로 신선도를 판정해,
+      예약 변동이 없는 날 하루만 지나도 정상 데이터에 «하루 넘게 그대로입니다» 오탐 경고가 떴다.
+결정(2026-12-16): 확인 시각은 availability_checked.json.checked. Operations 가 데이터 변경 시 함께,
+      변동이 없어도 최소 하루 1회 확인 시각을 발행한다. 화면과 룸 페이지 빈 시간 라벨의 기준일·신선도는
+      모두 checked 로 판정한다. 일일 발행 간격(24h)과 배포 지연을 흡수하도록 신선도 창은 26시간.
+      손님 문구는 «예약현황 기준» (검증하지 않은 «확인» 표현 금지).
 ⚠️ 실 네트워크·git push 금지.
 """
 import datetime
@@ -140,15 +141,13 @@ def _js(expr):
     return json.loads(out.stdout)
 
 
-def test_fresh_within_24h():
-    """2026-12-09: 배포는 «예약 데이터가 바뀔 때만» 일어난다 → 확인 시각 창을 24시간으로 넓혔다.
-
-    데이터 자체는 바뀔 때마다 배포되므로 «안 바뀐 채 오래된 것»은 곧 «바뀐 게 없다»이다."""
-    assert _js('window.nvAvailFresh("2026-10-02T09:00", Date.parse("2026-10-03T08:59:00+09:00"))') is True
+def test_fresh_within_26h():
+    """일일 checked 발행(24h) + 배포 지연을 흡수하는 26시간 창."""
+    assert _js('window.nvAvailFresh("2026-10-02T09:00", Date.parse("2026-10-03T10:59:00+09:00"))') is True
 
 
-def test_stale_after_24h():
-    assert _js('window.nvAvailFresh("2026-10-02T09:00", Date.parse("2026-10-03T09:01:00+09:00"))') is False
+def test_stale_after_26h():
+    assert _js('window.nvAvailFresh("2026-10-02T09:00", Date.parse("2026-10-03T11:01:00+09:00"))') is False
 
 
 def test_missing_or_bad_checked_is_stale():
@@ -157,11 +156,13 @@ def test_missing_or_bad_checked_is_stale():
 
 
 def test_stale_hours_constant():
-    assert re.search(r"STALE_H\s*=\s*24\b", JS)
+    assert re.search(r"STALE_H\s*=\s*26\b", JS)
 
 
 def test_room_pages_check_freshness_before_labels():
     assert "availability_checked.json" in JS and "nvAvailFresh" in JS
+    assert "var basis = (typeof checked === 'string' && checked) ? checked : null;" in JS
+    assert "availability.updated" not in JS
 
 
 HUB = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -171,10 +172,12 @@ def test_hub_reads_checked_file_and_gates_labels():
     seg = HUB[HUB.index("function loadAvailability"):HUB.index("renderCal();              // 즉시 빈 달력")]
     assert "availability_checked.json" in seg
     assert "nvAvailFresh" in seg and "nvResetFreeLabels" in seg
+    assert "var basis=(typeof checked==='string'&&checked)?checked:null;" in seg
+    assert "d.updated" not in seg
 
 
 def test_hub_label_says_availability_basis_not_check():
-    """12-09: 배포가 데이터 변경 시에만 일어나므로 화면 값은 «마지막 변경» — «확인»이라고 쓰지 않는다."""
+    """12-16: 기준일·신선도는 checked 를 쓰되, 손님 문구는 단순 «예약현황 기준» 유지."""
     assert "'마지막 변경 '" not in HUB
     assert "'마지막 확인 '" not in HUB
     assert "예약현황 기준" in HUB

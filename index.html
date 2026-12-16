@@ -1241,9 +1241,10 @@
         if(d&&Array.isArray(d.events)){
           EVENTS=d.events;
           renderCal();
-          // 2026-12-09: 배포는 «예약 데이터가 바뀔 때만» → 기준 시각은 마지막 데이터 변경(updated).
-          //   확인 시각(checked)은 주기 갱신을 멈췄으므로 화면에 «확인»이라고 쓰지 않는다(정직한 표기).
-          var basis=(d&&typeof d.updated==='string')?d.updated:checked;
+          // 2026-12-16: 신선도·기준일은 마지막 성공 확인 시각(availability_checked.json.checked)으로 판정한다.
+          //   updated 는 «예약 데이터가 바뀐 시각»이라 변동 없는 날 하루 넘게 지나면 오탐 경고가 났다.
+          //   확인 시각은 이제 최소 하루 1회 갱신되며, 없거나 오래되면 빈 시간 라벨을 끄고 경고한다.
+          var basis=(typeof checked==='string'&&checked)?checked:null;
           var fresh=isAvailabilityFresh(basis);
           if(fresh){
             setCheckedStatus(basis,true);
