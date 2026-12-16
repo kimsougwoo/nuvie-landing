@@ -831,6 +831,10 @@ def build_sitemap(rooms: list[dict]) -> str:
     # 2026-11-25: 비치 소품 — 룸 탭 전환형 단일 페이지(/props)
     if (ROOT / "props.html").exists():
         urls.append(("/props", "monthly", "0.6", _source_lastmod(ROOT / "props.html")))
+    # 2026-12-16: 배경 세팅 — 대표 선택 예시 페이지(/background-setup)
+    if (ROOT / "background-setup.html").exists():
+        urls.append(("/background-setup", "monthly", "0.6",
+                     _source_lastmod(ROOT / "background-setup.html", ROOT / "build_setup.py")))
     # 2026-11-29: 검색 유입용 안내 페이지 — seo_pages.json 이 정본, build_seo_pages.py 가 생성.
     seo_data = ROOT / "seo_pages.json"
     if seo_data.exists():

@@ -3,7 +3,7 @@
 @media(max-width:760px){.inner{padding:0 16px}}
 
 /* 룸 탭 */
-.roomtabs{position:sticky;top:var(--sideh,70px);z-index:30;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--bg);border-bottom:1px solid var(--line)}
+.roomtabs{position:sticky;top:var(--sideh,70px);z-index:30;display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-bottom:1px solid var(--line)}
 .roomtabs .rt{text-decoration:none;appearance:none;border:0;background:transparent;text-align:left;cursor:pointer;padding:15px 26px;color:var(--dim);font-family:inherit;border-bottom:2px solid transparent;line-height:1.35}
 .roomtabs .rt + .rt{border-left:1px solid var(--line)}
 .roomtabs .rt b{font-family:var(--label-font);font-weight:700;font-size:12px;margin-left:6px;color:var(--dim)}

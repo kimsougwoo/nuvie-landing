@@ -1,0 +1,211 @@
+# -*- coding: utf-8 -*-
+"""배경 세팅 페이지 — 2026-12-16 대표 지시(최상단 탭 독립 페이지).
+
+/background-setup 한 장. 대표 선택 예시 사진(setupExamples)만 보여준다.
+상단 내비게이션(비치 소품 옆 06)에서 바로 들어오며, 비치 소품 탭 안에는 두지 않는다.
+데이터 = props.json / 사진 = img/setup/ + 기존 랜딩 이미지
+"""
+import html as _html
+import io
+import json
+import os
+import re
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(HERE, "props.json")
+ANALYTICS_SOURCE = os.path.join(HERE, "props.html")
+
+
+def analytics_block():
+    """props.html 의 계측 <script> 블록을 그대로 가져온다(사본을 손으로 늘리지 않는다)."""
+    with io.open(ANALYTICS_SOURCE, encoding="utf-8") as f:
+        source = f.read()
+    m = re.search(r"<script>\s*\(function\(\)\{[\s\S]*?</script>", source)
+    if not m:
+        raise SystemExit("[build_setup] props.html 에서 계측 스크립트 블록을 찾지 못했다")
+    return m.group(0)
+
+
+def esc(s):
+    return _html.escape(s or "", quote=True)
+
+
+def render_cards(items):
+    cards = []
+    for it in items:
+        cls = "setup-card wide" if it.get("wide") else "setup-card"
+        dims = ""
+        if it.get("width") and it.get("height"):
+            dims = ' width="%d" height="%d"' % (int(it["width"]), int(it["height"]))
+        cards.append(
+            '          <figure class="%s">\n'
+            '            <img src="%s" alt="%s" loading="lazy"%s>\n'
+            '            <figcaption>%s</figcaption>\n'
+            '          </figure>' % (cls, esc(it["src"]), esc(it["alt"]), dims, esc(it["caption"]))
+        )
+    return "\n".join(cards)
+
+
+HEAD = """<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script src="/analytics-guard.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>배경 세팅 · A룸 연출 예시 — 누비 스튜디오</title>
+<meta name="description" content="A룸에서 소품과 천, 가구를 옮겨 꾸민 배경 세팅 예시 7컷. 원하는 분위기는 예약 전에 아워플레이스 메시지로 확인하세요.">
+<link rel="canonical" href="https://www.nuviestudio.com/background-setup">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="누비 스튜디오 NUVIE STUDIO">
+<meta property="og:title" content="배경 세팅 — 누비 스튜디오">
+<meta property="og:description" content="A룸에서 소품과 천, 가구를 옮겨 꾸민 배경 세팅 예시 7컷.">
+<meta property="og:url" content="https://www.nuviestudio.com/background-setup">
+<meta property="og:image" content="https://www.nuviestudio.com/img/setup/cherry.jpg">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/props.css">
+{{ANALYTICS}}
+</head>
+<body data-theme="dark" data-room="setup">
+<div id="root">
+
+  <aside class="side">
+    <div class="sidetop" style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
+      <a href="/" style="text-decoration:none;display:block">
+        <div style="font-family:var(--label-font);font-weight:700;font-size:25px;letter-spacing:.16em;color:var(--ink);line-height:1">NUVIE</div>
+        <div class="brandsub" style="font-size:12px;letter-spacing:.02em;color:var(--accent);margin-top:6px;white-space:nowrap">누비 스튜디오</div>
+      </a>
+      <button id="themeBtn" aria-label="테마 전환" style="width:34px;height:34px;flex:none;border:1px solid var(--line);background:transparent;color:var(--dim);border-radius:3px;cursor:pointer;font-size:15px;display:inline-flex;align-items:center;justify-content:center">☾</button>
+    </div>
+    <div class="sidetag" style="color:var(--dim);font-size:12.5px;margin-top:14px;line-height:1.7">배경 세팅 · 연출 예시<br>서울 강서구 · 까치산</div>
+    <div class="siderule" style="height:1px;background:var(--line);margin:24px 0"></div>
+    <nav class="sidenav" style="display:flex;flex-direction:column;gap:1px">
+      <a href="/#rooms" class="nav"><span class="no">01</span> 룸 · 요금</a>
+      <a href="/#availability" class="nav"><span class="no">02</span> 빈 시간</a>
+      <a href="/a" class="nav"><span class="no">03</span> A룸 상세</a>
+      <a href="/b" class="nav"><span class="no">04</span> B룸 상세</a>
+      <a href="/props" class="nav"><span class="no">05</span> 비치 소품</a>
+      <a href="/background-setup" class="nav active"><span class="no">06</span> 배경 세팅</a>
+    </nav>
+    <div class="book" style="margin-top:24px;display:flex;flex-direction:column;gap:9px">
+      <a class="btn" href="/#availability" style="width:100%">빈 시간 보기</a>
+      <a class="book2 btn line" href="/#rooms" style="width:100%">룸 · 요금</a>
+    </div>
+  </aside>
+
+  <main>
+    <header class="banner">
+      <img src="/img/setup/cherry.jpg" width="1500" height="1001" alt="분홍 꽃 가지와 푸른빛 천, 바위로 꾸민 A룸 배경 세팅" fetchpriority="high">
+      <div class="sc"></div>
+      <div class="in">
+        <p class="crumb"><a href="/">누비 스튜디오</a> &nbsp;›&nbsp; 배경 세팅</p>
+        <h1>배경 세팅</h1>
+        <p class="lead">소품과 천, 가구를 옮겨 장면에 맞게 꾸민 A룸 배경 세팅 예시입니다. 같은 공간에서도 어떤 배경을 고르느냐에 따라 분위기가 달라집니다.</p>
+        <p class="staticnote">A룸에서 소품과 천을 바꿔 연출한 배경 세팅 예시입니다.</p>
+        <p class="caveat"><b>연출 예시는 참고용이며, 실제 세팅은 촬영 컨셉과 현장 상황에 따라 달라질 수 있어요.</b> 원하는 컨셉은 예약 전에 아워플레이스 메시지로 확인해 주세요.</p>
+      </div>
+    </header>
+
+    <div class="layout">
+      <div>
+        <section class="cat" id="setup-examples">
+          <div class="cathead">
+            <h2>배경 세팅 예시</h2>
+            <div class="c">사진 __COUNT__컷 · A룸</div>
+          </div>
+          <p class="note">소품과 천, 가구를 옮겨 꾸민 배경 세팅 예시입니다. 같은 A룸에서도 배경 구성에 따라 분위기가 달라집니다.</p>
+          <div class="setup-grid">
+__CARDS__
+          <article class="setup-note-card">
+            <h3>원하는 배경이 있나요?</h3>
+            <p>촬영 컨셉과 원하는 분위기를 아워플레이스 메시지로 알려 주시면, 예약 전에 세팅 가능 여부를 확인해 드립니다.</p>
+            <a class="btn line" href="/#availability">빈 시간 보기 &rarr;</a>
+          </article>
+          </div>
+          <p class="setup-help">연출 예시는 참고용이며, 실제 세팅은 촬영 컨셉과 현장 상황에 따라 달라질 수 있습니다. 원하는 컨셉은 예약 전에 아워플레이스 메시지로 확인해 주세요.</p>
+        </section>
+      </div>
+      <aside class="rail" aria-label="바로가기">
+        <div class="grp"><div class="k">This page</div>
+          <a href="#setup-examples">배경 세팅 예시</a>
+        </div>
+        <div class="grp"><div class="k">Rooms</div>
+          <a href="/props">비치 소품 &rarr;</a>
+          <a href="/a">A룸 상세 &rarr;</a>
+          <a href="/b">B룸 상세 &rarr;</a>
+        </div>
+        <div class="grp"><div class="k">Booking</div>
+          <a href="/#availability">빈 시간 보기</a>
+          <a href="/#rooms">룸 · 요금</a>
+        </div>
+      </aside>
+    </div>
+
+    <div class="cta">
+      <div class="in">
+        <div class="t">원하는 배경이 정해졌다면 빈 시간을 확인하세요</div>
+        <div class="acts">
+          <a class="btn" href="/#availability" style="padding:13px 26px;font-size:14.5px">빈 시간 보기</a>
+          <a class="btn line" href="/props" style="padding:13px 26px;font-size:14.5px">비치 소품 &rarr;</a>
+          <a class="btn line" href="/a" style="padding:13px 26px;font-size:14.5px">A룸 상세 &rarr;</a>
+        </div>
+      </div>
+    </div>
+
+    <footer class="sec" style="padding-top:40px;padding-bottom:48px;border-top:1px solid var(--line)">
+      <div class="inner" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--faint);font-size:12.5px;line-height:1.9">
+        <div>📍 서울 강서구 까치산역 도보 10분<br>예약: 아워플레이스<br>문의: 전화 070-8211-1103(10:00~19:00) · 아워플레이스 메시지</div>
+        <div style="display:flex;gap:16px;flex-wrap:wrap">
+          <a class="nv-privacy" href="/dongyang-studio" style="color:var(--dim);text-decoration:none">동양풍</a>
+          <a class="nv-privacy" href="/black-horizon" style="color:var(--dim);text-decoration:none">블랙 호리존</a>
+          <a class="nv-privacy" href="/cosplay-room" style="color:var(--dim);text-decoration:none">코스프레룸</a>
+          <a class="nv-privacy" href="/cosplay-studio" style="color:var(--dim);text-decoration:none">코스프레 스튜디오</a>
+          <a class="nv-privacy" href="/white-cafe-studio" style="color:var(--dim);text-decoration:none">화이트 카페</a>
+          <a class="nv-privacy" href="/price-guide" style="color:var(--dim);text-decoration:none">요금·예약</a>
+          <a class="nv-privacy" href="/" style="color:var(--dim);text-decoration:none">누비 스튜디오 홈</a>
+          <a class="nv-privacy" href="/privacy" style="color:var(--dim);text-decoration:none">개인정보처리방침</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+</div>
+<script>
+(function () {
+  var btn = document.getElementById('themeBtn');
+  if (btn) {
+    function setTheme(t) {
+      document.body.setAttribute('data-theme', t);
+      btn.textContent = (t === 'dark' ? '☀' : '☾');
+      btn.setAttribute('aria-label', t === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환');
+    }
+    setTheme(document.body.getAttribute('data-theme') || 'dark');
+    btn.addEventListener('click', function () {
+      setTheme(document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+  }
+})();
+</script>
+<script src="/na-conversion.js" defer></script>
+<script src="/deadclick.js" defer></script>
+<script src="/lightbox.js" defer></script>
+</body>
+</html>
+"""
+
+
+def main():
+    with io.open(DATA, encoding="utf-8") as f:
+        doc = json.load(f)
+    items = doc.get("setupExamples") or []
+    html = HEAD.replace("{{ANALYTICS}}", analytics_block())
+    html = html.replace("__COUNT__", str(len(items))).replace("__CARDS__", render_cards(items))
+    with io.open(os.path.join(HERE, "background-setup.html"), "w", encoding="utf-8", newline="") as f:
+        f.write(html)
+    print("[build_setup] background-setup.html · examples %d" % len(items))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,12 +1,11 @@
 # -*- coding: utf-8 -*-
 """비치 소품 페이지 — 2026-11-25 (허브 제거 · 룸 탭 전환형).
 
-/props 한 장. 탭으로 A룸 ↔ B룸 ↔ 배경 세팅을 바꾸며 **한 번에 한 탭만** 보인다(섞임 0).
+/props 한 장. 탭으로 A룸 ↔ B룸을 바꾸며 **한 번에 한 룸만** 보인다(섞임 0).
   · A룸 탭 = 장비(A) + A 소품 + 원단(A 전용, 재질별)
   · B룸 탭 = 장비(B) + B 소품
-  · 배경 세팅 탭 = 대표 선택 예시 사진(setupExamples)
-  · 딥링크 /props#a · /props#b · /props#setup
-데이터 = props.json / 사진 = img/props/<id>.jpg (없으면 임시 칩) · img/setup/
+  · 딥링크 /props#a · /props#b
+데이터 = props.json / 사진 = img/props/<id>.jpg (없으면 임시 칩)
 """
 import html as _html
 import io
@@ -23,14 +22,14 @@ HEAD = """<!DOCTYPE html>
 <script src="/analytics-guard.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>비치 소품·배경 세팅 · 조명·가구·원단 — 누비 스튜디오</title>
-<meta name="description" content="A룸(동양풍·블랙 호리존)과 B룸(화이트 티타임 카페)에 비치된 조명·가구·소품·원단 목록과 배경 세팅 예시. 탭을 골라 확인하세요.">
+<title>비치 소품 · 조명·가구·원단 — 누비 스튜디오</title>
+<meta name="description" content="A룸(동양풍·블랙 호리존)과 B룸(화이트 티타임 카페)에 비치된 조명·가구·소품·원단 목록. 룸을 골라 그 룸의 소품만 확인하세요.">
 <link rel="canonical" href="https://www.nuviestudio.com/props">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="누비 스튜디오 NUVIE STUDIO">
-<meta property="og:title" content="비치 소품·배경 세팅 — 누비 스튜디오">
-<meta property="og:description" content="A룸·B룸에 비치된 조명·가구·소품·원단 목록과 배경 세팅 예시. 탭별로 확인하세요.">
+<meta property="og:title" content="비치 소품 — 누비 스튜디오">
+<meta property="og:description" content="A룸·B룸에 비치된 조명·가구·소품·원단 목록. 룸별로 확인하세요.">
 <meta property="og:url" content="https://www.nuviestudio.com/props">
 <meta property="og:image" content="https://www.nuviestudio.com/img/props-fabric.jpg">
 <meta property="og:locale" content="ko_KR">
@@ -119,6 +118,7 @@ HEAD = """<!DOCTYPE html>
       <a href="/a" class="nav"><span class="no">03</span> A룸 상세</a>
       <a href="/b" class="nav"><span class="no">04</span> B룸 상세</a>
       <a href="/props" class="nav active"><span class="no">05</span> 비치 소품</a>
+      <a href="/background-setup" class="nav"><span class="no">06</span> 배경 세팅</a>
     </nav>
     <div class="book" style="margin-top:24px;display:flex;flex-direction:column;gap:9px">
       <a class="btn" href="/#availability" style="width:100%">빈 시간 보기</a>
@@ -134,9 +134,6 @@ HEAD = """<!DOCTYPE html>
       </a>
       <a class="rt" role="tab" id="tab-b" aria-controls="panel-b" aria-selected="false" href="#b" data-room="b">
         B룸 소품 <b>20</b><span>화이트 티타임 카페</span>
-      </a>
-      <a class="rt" role="tab" id="tab-setup" aria-controls="panel-setup" aria-selected="false" href="#setup" data-room="setup">
-        배경 세팅 <b>__SETUP_COUNT__</b><span>A룸 연출 예시</span>
       </a>
     </nav>
 
@@ -204,13 +201,9 @@ FOOT = """    <div class="cta">
          note: NOTE_AB, caveat: CAVEAT_AB },
     b: { img: '/img/galB-1003-1.jpg', alt: 'B룸 화이트 티타임 카페',
          title: 'B룸 소품', lead: '어떻게 입고 꾸밀지 고민하는 시간이 줄도록, 배경과 소품을 미리 갖춰 두었습니다. 화이트 티타임 카페에서 쓰는 소품과 장비만 모았습니다.',
-         note: NOTE_AB, caveat: CAVEAT_AB },
-    setup: { img: '/img/setup/cherry.jpg', alt: '분홍 꽃 가지와 푸른빛 천, 바위로 꾸민 A룸 배경 세팅',
-         title: '배경 세팅', lead: '소품과 천, 가구를 옮겨 장면에 맞게 꾸민 A룸 배경 세팅 예시입니다. 같은 공간에서도 어떤 배경을 고르느냐에 따라 분위기가 달라집니다.',
-         note: 'A룸에서 소품과 천을 바꿔 연출한 배경 세팅 예시입니다.',
-         caveat: '<b>연출 예시는 참고용이며, 실제 세팅은 촬영 컨셉과 현장 상황에 따라 달라질 수 있어요.</b> 원하는 컨셉은 예약 전에 아워플레이스 메시지로 확인해 주세요.' }
+         note: NOTE_AB, caveat: CAVEAT_AB }
   };
-  var ROOM_ORDER = ['a', 'b', 'setup'];
+  var ROOM_ORDER = ['a', 'b'];
 
   function show(room, push) {
     if (!ROOM[room]) room = 'a';
@@ -477,68 +470,13 @@ def panel(doc, room, hidden):
     return "\n".join(parts).replace("__PSUM__", psum)
 
 
-def setup_panel(doc, hidden=True):
-    items = doc.get("setupExamples") or []
-    cards = []
-    for it in items:
-        cls = "setup-card wide" if it.get("wide") else "setup-card"
-        dims = ""
-        if it.get("width") and it.get("height"):
-            dims = ' width="%d" height="%d"' % (int(it["width"]), int(it["height"]))
-        cards.append(
-            '          <figure class="%s">\n'
-            '            <img src="%s" alt="%s" loading="lazy"%s>\n'
-            '            <figcaption>%s</figcaption>\n'
-            '          </figure>' % (cls, esc(it["src"]), esc(it["alt"]), dims, esc(it["caption"]))
-        )
-    note_card = (
-        '          <article class="setup-note-card">\n'
-        '            <h3>원하는 배경이 있나요?</h3>\n'
-        '            <p>촬영 컨셉과 원하는 분위기를 아워플레이스 메시지로 알려 주시면, 예약 전에 세팅 가능 여부를 확인해 드립니다.</p>\n'
-        '            <a class="btn line" href="/#availability">빈 시간 보기 &rarr;</a>\n'
-        '          </article>'
-    )
-    return """    <section id="panel-setup" class="panel" role="tabpanel" aria-labelledby="tab-setup"%s>
-      <div class="layout">
-        <div>
-          <section class="cat" id="setup-examples">
-            <div class="cathead">
-              <h2>배경 세팅 예시</h2>
-              <div class="c">사진 %d컷 · A룸</div>
-            </div>
-            <p class="note">소품과 천, 가구를 옮겨 꾸민 배경 세팅 예시입니다. 같은 A룸에서도 배경 구성에 따라 분위기가 달라집니다.</p>
-            <div class="setup-grid">
-%s
-%s
-            </div>
-            <p class="setup-help">연출 예시는 참고용이며, 실제 세팅은 촬영 컨셉과 현장 상황에 따라 달라질 수 있습니다. 원하는 컨셉은 예약 전에 아워플레이스 메시지로 확인해 주세요.</p>
-          </section>
-        </div>
-        <aside class="rail" aria-label="바로가기">
-          <div class="grp"><div class="k">This tab</div>
-            <a href="#setup-examples">배경 세팅 예시</a>
-          </div>
-          <div class="grp"><div class="k">Rooms</div>
-            <a href="#a">A룸 소품 &rarr;</a>
-            <a href="#b">B룸 소품 &rarr;</a>
-          </div>
-          <div class="grp"><div class="k">Booking</div>
-            <a href="/#availability">빈 시간 보기</a>
-            <a href="/a">A룸 상세</a>
-          </div>
-        </aside>
-      </div>
-    </section>""" % (" hidden" if hidden else "", len(items), "\n".join(cards), note_card)
-
-
 def main():
     doc = load()
     body = [HEAD]
     body.append(panel(doc, "a", hidden=False))
     body.append(panel(doc, "b", hidden=True))
-    body.append(setup_panel(doc, hidden=True))
     body.append(FOOT)
-    html = "\n".join(body).replace("__SETUP_COUNT__", str(len(doc.get("setupExamples") or [])))
+    html = "\n".join(body)
 
     with io.open(os.path.join(HERE, "props.html"), "w", encoding="utf-8", newline="") as f:
         f.write(html)
