@@ -13,7 +13,7 @@ EXPECTED = [
     ("A-BH-04", "portrait", "/img/setup/white-bamboo.jpg", "흰 천과 대나무, 원목 의자로 꾸민 세팅"),
     ("A-BH-05", "portrait", "/img/setup/pastel-fan.jpg", "연두·분홍 천과 부채, 연꽃·갈대를 배치한 세팅"),
     ("A-BH-06", "portrait", "/img/aset-1001-3.jpg", "붉은 천과 해골 소품을 더한 할로윈 세팅"),
-    ("A-DY-01", "landscape", "/img/setup/cherry.jpg", "분홍 꽃 가지와 푸른빛 천, 바위 소품을 배치한 세팅"),
+    ("A-DY-01", "landscape", "/img/galA-1001-7-wide.jpg", "푸른 원창과 붉은 천, 해골 소품으로 꾸민 세팅"),
 ]
 
 
@@ -63,14 +63,12 @@ def test_background_setup_has_two_zone_sections_and_seven_templates():
         for banned in ("사이클로라마", "유일", "가성비", "프라이빗"):
             assert banned not in img.group(2) and banned not in body
 
-    # cherry 사진은 블랙호리존·동양풍존에 각 1회씩 landscape(3:2)로 표시
-    assert [src for _, _, src, _ in EXPECTED].count("/img/setup/cherry.jpg") == 2
+    # cherry 사진은 블랙호리존 A-BH-01에만 표시, 동양풍존 A-DY-01은 원창 세팅 사진
+    assert [src for _, _, src, _ in EXPECTED].count("/img/setup/cherry.jpg") == 1
+    assert [src for _, _, src, _ in EXPECTED].count("/img/galA-1001-7-wide.jpg") == 1
     assert [tag for tag, o, _, _ in EXPECTED if o == "landscape"] == ["A-BH-01", "A-DY-01"]
-    assert sum(1 for _, _, body in cards if 'src="/img/setup/cherry.jpg"' in body) == 2
-
-    # galA-1001-7-wide 카드 제외(이미지 파일 자체는 보존)
-    assert "galA-1001-7-wide.jpg" not in html
-    assert (ROOT / "img" / "galA-1001-7-wide.jpg").exists()
+    assert sum(1 for _, _, body in cards if 'src="/img/setup/cherry.jpg"' in body) == 1
+    assert sum(1 for _, _, body in cards if 'src="/img/galA-1001-7-wide.jpg"' in body) == 1
 
 
 def test_setup_ask_card_is_inside_black_horizon_grid():
