@@ -86,10 +86,11 @@ ul.items .tag.paid{color:var(--accent)}
 .setup-hero h1{margin:0;font-size:clamp(46px,6.6vw,94px);line-height:.94;letter-spacing:-.045em;font-weight:700;color:var(--ink)}
 .setup-lead{margin:clamp(18px,2.4vw,28px) 0 0;max-width:34ch;font-size:clamp(16px,1.35vw,19px);line-height:1.7;color:var(--ink)}
 .setup-free{margin:14px 0 0;max-width:40ch;font-size:13.5px;line-height:1.7;color:var(--dim)}
-.setup-jump{display:flex;gap:24px;flex-wrap:wrap;margin-top:clamp(22px,3vw,36px);padding-top:16px;border-top:1px solid var(--line)}
-.setup-jump a{display:inline-flex;align-items:baseline;gap:8px;color:var(--ink);text-decoration:none;font-size:14.5px;font-weight:500}
+.setup-notice{margin:10px 0 0;max-width:40ch;font-size:15.5px;line-height:1.65;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.setup-jump{display:flex;gap:14px 32px;flex-wrap:wrap;margin-top:clamp(22px,3vw,36px);padding-top:16px;border-top:1px solid var(--line)}
+.setup-jump a{display:inline-flex;align-items:baseline;gap:8px;flex-wrap:wrap;color:var(--ink);text-decoration:none;font-size:18px;font-weight:600;line-height:1.4}
 .setup-jump a:hover .setup-jump-name{text-decoration:underline;text-underline-offset:4px}
-.setup-jump-count{font-family:var(--label-font);font-size:12px;letter-spacing:.02em;color:var(--dim);font-variant-numeric:tabular-nums}
+.setup-jump-count{font-family:var(--label-font);font-size:14px;letter-spacing:.02em;color:var(--dim);font-variant-numeric:tabular-nums;font-weight:400}
 .setup-hero-photo{margin:0}
 .setup-hero-photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
 .setup-main{display:block}
@@ -115,7 +116,8 @@ ul.items .tag.paid{color:var(--accent)}
 .setup-guide{margin-top:clamp(64px,8vw,120px);border-top:1px solid var(--line);padding:clamp(48px,6vw,88px) 0}
 .setup-guide-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:start}
 .setup-guide-copy h2{margin:0 0 clamp(18px,2vw,26px);font-size:clamp(28px,3.6vw,46px);line-height:1.12;letter-spacing:-.03em;font-weight:700;color:var(--ink)}
-.setup-guide-copy p{margin:0 0 14px;max-width:52ch;font-size:15px;line-height:1.85;color:var(--dim)}
+.setup-guide-copy p{margin:0 0 12px;max-width:52ch;font-size:15px;line-height:1.85;color:var(--dim)}
+.setup-guide-copy .setup-install{margin:0 0 0;color:var(--ink);font-weight:600}
 .setup-guide-copy .setup-help{margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line);max-width:52ch;font-size:13.5px;line-height:1.75;color:var(--dim)}
 .setup-guide-spec{border-top:1px solid var(--line);padding-top:clamp(18px,2vw,24px)}
 .setup-format{margin:0;font-size:clamp(17px,1.5vw,20px);line-height:1.65;color:var(--ink);font-weight:500;letter-spacing:-.01em}

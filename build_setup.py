@@ -89,7 +89,9 @@ GUIDE = (
     '        <div class="setup-wrap setup-guide-grid">\n'
     '          <div class="setup-guide-copy">\n'
     '            <h2 id="setup-guide-title">원하는 배경이 있나요?</h2>\n'
-    '            <p>문의해 주신 내용을 바탕으로 보유 중인 소품으로 시안을 준비해 보내드립니다. 보내드린 시안을 확인해 주신 뒤 추가로 원하시는 사항이 없으시면, 예약 당일 이용 시간 안에 설치와 철거까지 진행해 드립니다. 설치·철거 시간도 예약 시간에 포함됩니다.</p>\n'
+    '            <p>문의해 주신 내용을 바탕으로 보유 중인 소품으로 시안을 준비해 보내드립니다.</p>\n'
+    '            <p>보내드린 시안을 확인해 주신 뒤 추가로 원하시는 사항이 없으시면, 예약 당일 이용 시간 안에 설치와 철거까지 진행해 드립니다.</p>\n'
+    '            <p class="setup-install">설치·철거 시간도 예약 시간에 포함됩니다.</p>\n'
     '            <p class="setup-help">연출 예시는 참고용이며, 실제 세팅은 촬영 컨셉과 현장 상황에 따라 달라질 수 있습니다. 원하는 컨셉은 예약 전에 아워플레이스 메시지로 확인해 주세요.</p>\n'
     '          </div>\n'
     '          <div class="setup-guide-spec">\n'
@@ -148,7 +150,7 @@ def build_jsonld(zones):
             "@id": url + "#service",
             "name": "A룸 배경 세팅 템플릿 · 누비 스튜디오",
             "serviceType": "코스프레 스튜디오 배경 세팅",
-            "description": "A룸의 블랙호리존·동양풍존 배경 세팅 템플릿. 문의해 주신 내용을 바탕으로 보유 중인 소품으로 시안을 준비해 보내드리며, 현재는 무료로 진행 중입니다.",
+            "description": "A룸의 블랙호리존·동양풍존 배경 세팅 템플릿. 문의해 주신 내용을 바탕으로 보유 중인 소품으로 시안을 준비해 보내드리며, 현재 12월을 마지막으로 무료로 진행 중입니다. 1월부터는 유료로 전환됩니다.",
             "url": url,
             "image": ["https://www.nuviestudio.com/img/setup/cherry.jpg",
                       "https://www.nuviestudio.com/img/galA-1001-7-wide.jpg",
@@ -191,20 +193,20 @@ HEAD = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>배경 세팅 · A룸 연출 템플릿 — 누비 스튜디오</title>
-<meta name="description" content="A룸의 블랙호리존·동양풍존 배경 세팅 템플릿. 문의해 주신 내용을 바탕으로 보유 중인 소품으로 시안을 준비해 보내드리며, 현재는 무료로 진행 중입니다.">
+<meta name="description" content="A룸의 블랙호리존·동양풍존 배경 세팅 템플릿. 문의해 주신 내용을 바탕으로 보유 중인 소품으로 시안을 준비해 보내드리며, 현재 12월을 마지막으로 무료로 진행 중입니다. 1월부터는 유료로 전환됩니다.">
 <link rel="canonical" href="https://www.nuviestudio.com/background-setup">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="누비 스튜디오 NUVIE STUDIO">
 <meta property="og:title" content="배경 세팅 — 누비 스튜디오">
-<meta property="og:description" content="문의해 주신 내용을 바탕으로 보유 중인 소품으로 시안을 준비해 보내드립니다. 현재는 무료로 진행 중입니다.">
+<meta property="og:description" content="문의해 주신 내용을 바탕으로 보유 중인 소품으로 시안을 준비해 보내드립니다. 현재 12월을 마지막으로 무료로 진행 중이며, 1월부터는 유료로 전환됩니다.">
 <meta property="og:url" content="https://www.nuviestudio.com/background-setup">
 <meta property="og:image" content="https://www.nuviestudio.com/img/setup/cherry.jpg">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@nuvie_studio">
 <meta name="twitter:title" content="배경 세팅 — 누비 스튜디오">
-<meta name="twitter:description" content="문의해 주신 내용을 바탕으로 보유 중인 소품으로 시안을 준비해 보내드립니다. 현재는 무료로 진행 중입니다.">
+<meta name="twitter:description" content="문의해 주신 내용을 바탕으로 보유 중인 소품으로 시안을 준비해 보내드립니다. 현재 12월을 마지막으로 무료로 진행 중이며, 1월부터는 유료로 전환됩니다.">
 <meta name="twitter:image" content="https://www.nuviestudio.com/img/setup/cherry.jpg">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="stylesheet" href="/fonts.css">
@@ -248,6 +250,7 @@ HEAD = """<!DOCTYPE html>
           <h1>배경 세팅</h1>
           <p class="setup-lead">소품과 천, 가구를 옮겨 장면에 맞게 꾸민 A룸 배경 세팅입니다. 블랙호리존과 동양풍존에서 연출을 골라 보세요.</p>
           <p class="setup-free">현재는 무료로 진행 중이며, 문의해 주신 내용을 바탕으로 보유 중인 소품으로 시안을 준비해 보내드립니다.</p>
+          <p class="setup-notice">현재 12월을 마지막으로 무료로 진행 중이며, 1월부터는 유료로 전환됩니다.</p>
           <nav class="setup-jump" aria-label="존 바로가기">
 {{JUMPS}}
           </nav>

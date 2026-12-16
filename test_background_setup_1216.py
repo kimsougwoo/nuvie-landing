@@ -146,14 +146,16 @@ def test_background_setup_copy_and_layout_css():
     html = _read("background-setup.html")
     assert "소품과 천, 가구를 옮겨 장면에 맞게 꾸민 A룸 배경 세팅입니다." in html
     assert "블랙호리존과 동양풍존에서 연출을 골라 보세요." in html
-    assert "현재는 무료로 진행 중이며, 문의해 주신 내용을 바탕으로 보유 중인 소품으로 시안을 준비해 보내드립니다." in html
-    assert "보내드린 시안을 확인해 주신 뒤 추가로 원하시는 사항이 없으시면" in html
-    assert "예약 당일 이용 시간 안에 설치와 철거까지 진행해 드립니다. 설치·철거 시간도 예약 시간에 포함됩니다." in html
+    assert '<p class="setup-free">현재는 무료로 진행 중이며, 문의해 주신 내용을 바탕으로 보유 중인 소품으로 시안을 준비해 보내드립니다.</p>' in html
+    assert '<p class="setup-notice">현재 12월을 마지막으로 무료로 진행 중이며, 1월부터는 유료로 전환됩니다.</p>' in html
+    assert "<p>문의해 주신 내용을 바탕으로 보유 중인 소품으로 시안을 준비해 보내드립니다.</p>" in html
+    assert "보내드린 시안을 확인해 주신 뒤 추가로 원하시는 사항이 없으시면, 예약 당일 이용 시간 안에 설치와 철거까지 진행해 드립니다." in html
+    assert '<p class="setup-install">설치·철거 시간도 예약 시간에 포함됩니다.</p>' in html
     assert "캐릭터명(버전/이미지 첨부) / A룸 / 동양풍존·블랙호리존 중 선택" in html
     assert "예: 000 캐릭터 00버전 (이미지 첨부) / A룸 / 동양풍존 선택" in html
     assert "기존에 세팅했던 컨셉 사진을 순차적으로 업로드하고 있습니다." in html
     assert "연출 예시는 참고용이며" in html
-    for forbidden in ("1월부터", "자사몰", "프리미엄", "사이클로라마", "유일", "가성비", "프라이빗"):
+    for forbidden in ("자사몰", "프리미엄", "사이클로라마", "유일", "가성비", "프라이빗"):
         assert forbidden not in html, forbidden
     assert 'class="setup-note-card"' not in html
     assert 'class="setup-card wide' not in html
@@ -174,6 +176,17 @@ def test_background_setup_copy_and_layout_css():
     # 태그 12px 내외 + tabular
     tag = re.search(r'\.setup-tag\{[^}]*\}', setup).group(0)
     assert "font-size:12px" in tag and "font-variant-numeric:tabular-nums" in tag and "color:var(--dim)" in tag
+    # 히어로 무료 전환 안내 강조 + 설치·철거 별도 줄 강조 (색·바·그림자 없이 타이포)
+    notice = re.search(r'\.setup-notice\{[^}]*\}', setup).group(0)
+    assert "color:var(--ink)" in notice and "font-weight:600" in notice
+    assert "background" not in notice and "border-left" not in notice and "box-shadow" not in notice
+    install = re.search(r'\.setup-guide-copy \.setup-install\{[^}]*\}', setup).group(0)
+    assert "color:var(--ink)" in install and "font-weight:600" in install
+    # 존 점프 라벨 확대: 존 이름 18px, 템플릿 N종 14px
+    jump_a = re.search(r'\.setup-jump a\{[^}]*\}', setup).group(0)
+    jump_c = re.search(r'\.setup-jump-count\{[^}]*\}', setup).group(0)
+    assert "font-size:18px" in jump_a and "flex-wrap:wrap" in jump_a
+    assert "font-size:14px" in jump_c
     # 카드 상자·그림자·중첩 금지 + 문의 형식 글자 크기 15.5px 이상 유지
     assert "box-shadow" not in setup
     assert "border-radius" not in setup
@@ -227,6 +240,17 @@ def test_background_setup_structured_data_and_llms():
         assert image.startswith("https://www.nuviestudio.com/")
         assert (ROOT / image.split("nuviestudio.com/", 1)[1]).exists(), image
     assert '<meta name="twitter:card" content="summary_large_image">' in html
+    fresh = "현재 12월을 마지막으로 무료로 진행 중"
+    assert fresh in html and "1월부터는 유료로 전환됩니다." in html
+    for pat in (r'<meta name="description" content="([^"]+)"', r'<meta property="og:description" content="([^"]+)"',
+                r'<meta name="twitter:description" content="([^"]+)"'):
+        desc = re.search(pat, html).group(1)
+        assert "12월을 마지막으로 무료" in desc and "1월부터는 유료로 전환" in desc, desc
+    assert "12월을 마지막으로 무료" in service["description"] and "1월부터는 유료로 전환" in service["description"]
     llms = _read("llms.txt")
     assert "[배경 세팅](https://www.nuviestudio.com/background-setup)" in llms
     assert "문의 형식: 캐릭터명(버전/이미지 첨부) / A룸 / 동양풍존·블랙호리존 중 선택." in llms
+    bg = llms[llms.index("## 배경 세팅"):llms.index("## 자주 묻는 질문")]
+    assert "12월을 마지막으로 무료로 진행 중이며, 1월부터는 유료로 전환됩니다." in bg
+    for forbidden in ("자사몰", "프리미엄", "사이클로라마", "유일", "가성비", "프라이빗"):
+        assert forbidden not in html and forbidden not in bg, forbidden
