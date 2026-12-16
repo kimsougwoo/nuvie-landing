@@ -31,60 +31,94 @@ def esc(s):
     return _html.escape(s or "", quote=True)
 
 
-def render_cards(items):
+def item_class(it):
+    return "setup-item setup-item--land" if it.get("orientation") == "landscape" else "setup-item setup-item--port"
+
+
+def render_cards(items, indent="            "):
     cards = []
     for it in items:
         dims = ""
         if it.get("width") and it.get("height"):
             dims = ' width="%d" height="%d"' % (int(it["width"]), int(it["height"]))
-        cls = "setup-card landscape" if it.get("orientation") == "landscape" else "setup-card"
+        cls = item_class(it)
+        pad = indent
         cards.append(
-            '            <figure class="%s" data-template="%s">\n'
-            '              <div class="setup-thumb"><img src="%s" alt="%s" loading="lazy"%s></div>\n'
-            '              <figcaption><span class="setup-tag">템플릿 %s</span><span class="setup-desc">%s</span></figcaption>\n'
-            '            </figure>' % (cls, esc(it.get("tag")), esc(it["src"]), esc(it["alt"]), dims,
-                                       esc(it.get("tag")), esc(it["caption"]))
+            '%s<figure class="%s" data-template="%s">\n'
+            '%s  <div class="setup-frame"><img src="%s" alt="%s" loading="lazy"%s></div>\n'
+            '%s  <figcaption><span class="setup-tag">%s</span><span class="setup-desc">%s</span></figcaption>\n'
+            '%s</figure>' % (pad, cls, esc(it.get("tag")), pad, esc(it["src"]), esc(it["alt"]), dims,
+                             pad, esc(it.get("tag")), esc(it["caption"]), pad)
         )
     return "\n".join(cards)
 
 
-ASK_CARD = (
-    '            <div class="setup-ask">\n'
-    '              <div>\n'
-    '                <h3>원하는 배경이 있나요?</h3>\n'
-    '                <p>문의해 주신 내용을 바탕으로 보유 중인 소품으로 시안을 준비해 보내드립니다. 보내드린 시안을 확인해 주신 뒤 추가로 원하시는 사항이 없으시면, 예약 당일 이용 시간 안에 설치와 철거까지 진행해 드립니다. 설치·철거 시간도 예약 시간에 포함됩니다.</p>\n'
-    '                <p class="setup-format"><b>문의 형식</b> 캐릭터명(버전/이미지 첨부) / A룸 / 동양풍존·블랙호리존 중 선택</p>\n'
-    '                <p class="setup-example">예: 000 캐릭터 00버전 (이미지 첨부) / A룸 / 동양풍존 선택</p>\n'
-    '              </div>\n'
-    '              <a class="btn line" href="/#availability">빈 시간 보기 &rarr;</a>\n'
-    '            </div>'
+def render_rows(items):
+    """행 래퍼 — 1행 2:1(lead, gap 제외 후 정확히 2:1 → 3:2·3:4 높이 동일), 2행 4열, 가로 2장은 2열."""
+    if not items:
+        return ""
+    if len(items) >= 2 and items[0].get("orientation") == "landscape" and items[1].get("orientation") != "landscape":
+        rows = [("setup-row setup-row--lead", items[:2])]
+        if len(items) > 2:
+            rows.append(("setup-row setup-row--grid", items[2:]))
+    elif all(it.get("orientation") == "landscape" for it in items):
+        rows = [("setup-row setup-row--pair", items)]
+    else:
+        rows = [("setup-row setup-row--grid", items)]
+    out = []
+    for cls, row_items in rows:
+        out.append(
+            '            <div class="%s">\n%s\n            </div>' % (cls, render_cards(row_items, "              "))
+        )
+    return "\n".join(out)
+
+
+def render_jumps(zones):
+    links = []
+    for z in zones:
+        links.append(
+            '            <a href="#%s"><span class="setup-jump-name">%s</span>'
+            '<span class="setup-jump-count">템플릿 %d종</span></a>'
+            % (esc(z.get("id")), esc(z.get("title")), len(z.get("items") or []))
+        )
+    return "\n".join(links)
+
+
+GUIDE = (
+    '      <section class="setup-guide" id="setup-inquiry" aria-labelledby="setup-guide-title">\n'
+    '        <div class="setup-wrap setup-guide-grid">\n'
+    '          <div class="setup-guide-copy">\n'
+    '            <h2 id="setup-guide-title">원하는 배경이 있나요?</h2>\n'
+    '            <p>문의해 주신 내용을 바탕으로 보유 중인 소품으로 시안을 준비해 보내드립니다. 보내드린 시안을 확인해 주신 뒤 추가로 원하시는 사항이 없으시면, 예약 당일 이용 시간 안에 설치와 철거까지 진행해 드립니다. 설치·철거 시간도 예약 시간에 포함됩니다.</p>\n'
+    '            <p class="setup-help">연출 예시는 참고용이며, 실제 세팅은 촬영 컨셉과 현장 상황에 따라 달라질 수 있습니다. 원하는 컨셉은 예약 전에 아워플레이스 메시지로 확인해 주세요.</p>\n'
+    '          </div>\n'
+    '          <div class="setup-guide-spec">\n'
+    '            <p class="setup-format"><b>문의 형식</b> 캐릭터명(버전/이미지 첨부) / A룸 / 동양풍존·블랙호리존 중 선택</p>\n'
+    '            <p class="setup-example">예: 000 캐릭터 00버전 (이미지 첨부) / A룸 / 동양풍존 선택</p>\n'
+    '            <a class="btn setup-cta" href="/#availability">빈 시간 보기 &rarr;</a>\n'
+    '          </div>\n'
+    '        </div>\n'
+    '      </section>'
 )
 
 
 def render_zones(zones):
     sections = []
     total = 0
-    for idx, z in enumerate(zones):
+    for z in zones:
         items = z.get("items") or []
         total += len(items)
-        grid_cls = "setup-grid"
-        if len(items) == 1:
-            grid_cls += " single"
-        elif items and all(it.get("orientation") == "landscape" for it in items):
-            grid_cls += " pair"
-        cards = render_cards(items)
-        if idx == 0:
-            cards += "\n" + ASK_CARD
+        rows = render_rows(items)
         sections.append(
-            '        <section class="cat" id="%s">\n'
-            '          <div class="cathead">\n'
+            '        <section class="setup-zone" id="%s">\n'
+            '          <div class="setup-zonehead">\n'
             '            <h2>%s</h2>\n'
-            '            <div class="c">템플릿 %d종 · A룸</div>\n'
+            '            <p class="setup-count">템플릿 %d종 · A룸</p>\n'
             '          </div>\n'
-            '          <div class="%s">\n'
+            '          <div class="setup-index">\n'
             '%s\n'
             '          </div>\n'
-            '        </section>' % (esc(z.get("id")), esc(z.get("title")), len(items), grid_cls, cards)
+            '        </section>' % (esc(z.get("id")), esc(z.get("title")), len(items), rows)
         )
     return "\n".join(sections), total
 
@@ -206,58 +240,37 @@ HEAD = """<!DOCTYPE html>
     </div>
   </aside>
 
-  <main>
-    <header class="banner">
-      <img src="/img/setup/cherry.jpg" width="1500" height="1001" alt="분홍 꽃 가지와 푸른빛 천, 바위 소품을 배치한 A룸 배경 세팅" fetchpriority="high">
-      <div class="sc"></div>
-      <div class="in">
-        <p class="crumb"><a href="/">누비 스튜디오</a> &nbsp;›&nbsp; 배경 세팅</p>
-        <h1>배경 세팅</h1>
-        <p class="lead">소품과 천, 가구를 옮겨 장면에 맞게 꾸민 A룸 배경 세팅입니다. 블랙호리존과 동양풍존에서 연출을 골라 보세요.</p>
-        <p class="staticnote">현재는 무료로 진행 중이며, 문의해 주신 내용을 바탕으로 보유 중인 소품으로 시안을 준비해 보내드립니다.</p>
-        <p class="caveat"><b>연출 예시는 참고용이며, 실제 세팅은 촬영 컨셉과 현장 상황에 따라 달라질 수 있어요.</b> 원하는 컨셉은 예약 전에 아워플레이스 메시지로 확인해 주세요.</p>
+  <main class="setup-main">
+    <header class="setup-hero">
+      <div class="setup-wrap setup-hero-grid">
+        <div class="setup-hero-copy">
+          <p class="setup-crumb"><a href="/">누비 스튜디오</a><span aria-hidden="true">/</span>배경 세팅</p>
+          <h1>배경 세팅</h1>
+          <p class="setup-lead">소품과 천, 가구를 옮겨 장면에 맞게 꾸민 A룸 배경 세팅입니다. 블랙호리존과 동양풍존에서 연출을 골라 보세요.</p>
+          <p class="setup-free">현재는 무료로 진행 중이며, 문의해 주신 내용을 바탕으로 보유 중인 소품으로 시안을 준비해 보내드립니다.</p>
+          <nav class="setup-jump" aria-label="존 바로가기">
+{{JUMPS}}
+          </nav>
+        </div>
+        <figure class="setup-hero-photo">
+          <img src="/img/setup/cherry.jpg" width="1500" height="1001" alt="분홍 꽃 가지와 푸른빛 천, 바위 소품을 배치한 A룸 배경 세팅" fetchpriority="high">
+        </figure>
       </div>
     </header>
 
-    <div class="layout">
-      <div>
-        <div id="setup-examples">
-          <p class="setup-note">A룸의 블랙호리존·동양풍존에서 소품과 천, 가구를 바꿔 연출한 배경 세팅입니다. 기존에 세팅했던 컨셉 사진을 순차적으로 업로드하고 있습니다.</p>
-__ZONES__
-        </div>
-        <p class="setup-help">연출 예시는 참고용이며, 실제 세팅은 촬영 컨셉과 현장 상황에 따라 달라질 수 있습니다. 원하는 컨셉은 예약 전에 아워플레이스 메시지로 확인해 주세요.</p>
-      </div>
-      <aside class="rail" aria-label="바로가기">
-        <div class="grp"><div class="k">This page</div>
-          <a href="#setup-black-horizon">블랙호리존</a>
-          <a href="#setup-dongyang">동양풍존</a>
-        </div>
-        <div class="grp"><div class="k">Rooms</div>
-          <a href="/props">비치 소품 &rarr;</a>
-          <a href="/a">A룸 상세 &rarr;</a>
-          <a href="/b">B룸 상세 &rarr;</a>
-        </div>
-        <div class="grp"><div class="k">Booking</div>
-          <a href="/#availability">빈 시간 보기</a>
-          <a href="/#rooms">룸 · 요금</a>
-        </div>
-      </aside>
+    <div class="setup-wrap">
+      <p class="setup-note">A룸의 블랙호리존·동양풍존에서 소품과 천, 가구를 바꿔 연출한 배경 세팅입니다. 기존에 세팅했던 컨셉 사진을 순차적으로 업로드하고 있습니다.</p>
     </div>
 
-    <div class="cta">
-      <div class="in">
-        <div class="t">원하는 배경이 정해졌다면 빈 시간을 확인하세요</div>
-        <div class="acts">
-          <a class="btn" href="/#availability" style="padding:13px 26px;font-size:14.5px">빈 시간 보기</a>
-          <a class="btn line" href="/props" style="padding:13px 26px;font-size:14.5px">비치 소품 &rarr;</a>
-          <a class="btn line" href="/a" style="padding:13px 26px;font-size:14.5px">A룸 상세 &rarr;</a>
-        </div>
-      </div>
+    <div class="setup-wrap setup-zones" id="setup-examples">
+__ZONES__
     </div>
+
+__GUIDE__
 
     <footer class="sec" style="padding-top:40px;padding-bottom:48px;border-top:1px solid var(--line)">
-      <div class="inner" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--faint);font-size:12.5px;line-height:1.9">
-        <div>📍 서울 강서구 까치산역 도보 10분<br>예약: 아워플레이스<br>문의: 전화 070-8211-1103(10:00~19:00) · 아워플레이스 메시지</div>
+      <div class="setup-wrap" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--faint);font-size:12.5px;line-height:1.9">
+        <div>서울 강서구 까치산역 도보 10분<br>예약: 아워플레이스<br>문의: 전화 070-8211-1103(10:00~19:00) · 아워플레이스 메시지</div>
         <div style="display:flex;gap:16px;flex-wrap:wrap">
           <a class="nv-privacy" href="/dongyang-studio" style="color:var(--dim);text-decoration:none">동양풍</a>
           <a class="nv-privacy" href="/black-horizon" style="color:var(--dim);text-decoration:none">블랙 호리존</a>
@@ -304,6 +317,7 @@ def main():
     html = HEAD.replace("{{ANALYTICS}}", analytics_block())
     html = html.replace("{{JSONLD}}", build_jsonld(zones))
     html = html.replace("__COUNT__", str(total)).replace("__ZONES__", sections)
+    html = html.replace("__GUIDE__", GUIDE).replace("{{JUMPS}}", render_jumps(zones))
     with io.open(os.path.join(HERE, "background-setup.html"), "w", encoding="utf-8", newline="") as f:
         f.write(html)
     print("[build_setup] background-setup.html · zones %d · examples %d" % (len(zones), total))

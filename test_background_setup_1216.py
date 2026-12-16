@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""배경 세팅 템플릿 페이지 — 블랙호리존 6종·동양풍존 2종, 원본 비율별(3:4/3:2) 카드 레이아웃."""
+"""배경 세팅 템플릿 페이지 — 블랙호리존 6종·동양풍존 2종, 스튜디오 플레이트 인덱스(3:4/3:2) 레이아웃."""
 import json
 import re
 from pathlib import Path
@@ -17,6 +17,17 @@ EXPECTED = [
     ("A-DY-02", "landscape", "/img/setup/dongyang-01.jpg", "원형 원창과 서예 천, 검 소품을 배치한 동양풍 세팅"),
 ]
 
+EXPECTED_CLASS = [
+    "setup-item setup-item--land",
+    "setup-item setup-item--port",
+    "setup-item setup-item--port",
+    "setup-item setup-item--port",
+    "setup-item setup-item--port",
+    "setup-item setup-item--port",
+    "setup-item setup-item--land",
+    "setup-item setup-item--land",
+]
+
 
 def _read(name):
     return (ROOT / name).read_text(encoding="utf-8")
@@ -24,8 +35,15 @@ def _read(name):
 
 def _cards(html):
     return re.findall(
-        r'<figure class="(setup-card(?: landscape)?)" data-template="([^"]+)">(.*?)</figure>',
+        r'<figure class="(setup-item[^"]*)" data-template="([^"]+)">(.*?)</figure>',
         html, re.S)
+
+
+def _setup_css():
+    css = _read("props.css")
+    start = css.index("/* 배경 세팅 — 스튜디오 플레이트 인덱스")
+    end = css.index(".fgroup{", start)
+    return css[start:end]
 
 
 def test_props_page_has_only_a_and_b_room_tabs():
@@ -41,22 +59,31 @@ def test_background_setup_has_two_zone_sections_and_eight_templates():
     assert '<link rel="canonical" href="https://www.nuviestudio.com/background-setup">' in html
     assert '<script src="/analytics-guard.js"></script>' in html
 
-    sections = re.findall(r'<section class="cat" id="([^"]+)">(.*?)</section>', html, re.S)
+    sections = re.findall(r'<section class="setup-zone" id="([^"]+)">(.*?)</section>', html, re.S)
     assert [sid for sid, _ in sections] == ["setup-black-horizon", "setup-dongyang"]
     bh, dy = sections[0][1], sections[1][1]
     assert "<h2>블랙호리존</h2>" in bh and "템플릿 6종" in bh
     assert "<h2>동양풍존</h2>" in dy and "템플릿 2종" in dy
-    assert 'class="setup-grid"' in bh
-    assert 'class="setup-grid pair"' in dy
+    assert 'class="setup-index"' in bh and 'class="setup-index"' in dy
+
+    # 행 래퍼 구조: BH 1행 lead(가로+세로 2:1) + 2행 grid(세로 4장), DY pair(가로 2장)
+    row_re = r'<div class="(setup-row[^"]*)">\n(.*?)\n            </div>'
+    bh_rows = re.findall(row_re, bh, re.S)
+    assert [c for c, _ in bh_rows] == ["setup-row setup-row--lead", "setup-row setup-row--grid"]
+    assert len(_cards(bh_rows[0][1])) == 2 and len(_cards(bh_rows[1][1])) == 4
+    dy_rows = re.findall(row_re, dy, re.S)
+    assert [c for c, _ in dy_rows] == ["setup-row setup-row--pair"]
+    assert len(_cards(dy_rows[0][1])) == 2
 
     cards = _cards(html)
     assert len(cards) == 8
     assert len(_cards(bh)) == 6
     assert len(_cards(dy)) == 2
-    for (tag, orientation, src, caption), (cls, actual_tag, body) in zip(EXPECTED, cards):
+    for (tag, orientation, src, caption), (cls, actual_tag, body), expected_cls in zip(
+            EXPECTED, cards, EXPECTED_CLASS):
         assert actual_tag == tag
-        assert cls == ("setup-card landscape" if orientation == "landscape" else "setup-card")
-        assert f'<span class="setup-tag">템플릿 {tag}</span>' in body
+        assert cls == expected_cls
+        assert f'<span class="setup-tag">{tag}</span>' in body
         assert f'<span class="setup-desc">{caption}</span>' in body
         img = re.search(r'<img src="([^"]+)"[^>]*alt="([^"]*)"', body)
         assert img.group(1) == src and (ROOT / src.lstrip("/")).exists(), src
@@ -74,13 +101,45 @@ def test_background_setup_has_two_zone_sections_and_eight_templates():
     assert sum(1 for _, _, body in cards if 'src="/img/setup/dongyang-01.jpg"' in body) == 1
 
 
-def test_setup_ask_card_is_inside_black_horizon_grid():
+def test_setup_gallery_is_editorial_index_without_cards_or_rail():
     html = _read("background-setup.html")
-    assert html.count('class="setup-ask"') == 1
+    # 카드 박스·중첩 카드·우측 레일·하단 중복 CTA 밴드 제거
+    assert 'class="rail"' not in html
+    assert 'class="cta"' not in html
+    assert 'class="layout"' not in html
+    assert 'class="banner"' not in html
+    assert 'class="setup-card' not in html
+    assert 'class="setup-ask"' not in html
+    assert 'class="setup-thumb"' not in html
+    assert html.count('class="setup-format"') == 1
+    assert html.count('class="setup-example"') == 1
+    assert 'class="setup-format"><b>문의 형식</b>' in html
+    assert html.count('class="setup-hero"') == 1
+    assert html.count('class="setup-hero-photo"') == 1
+    assert "📍" not in html
+
+    # 문의 안내는 갤러리 아래 별도 에디토리얼 가이드 밴드(그리드 안 중첩 카드 아님)
+    guide_at = html.index('class="setup-guide"')
+    assert guide_at > html.index('id="setup-dongyang"')
+    guide = html[html.index('<section class="setup-guide"'):]
+    guide = guide[:guide.index("</section>") + len("</section>")]
+    assert 'class="setup-format"' in guide
+    assert 'class="setup-example"' in guide
+    assert 'href="/#availability"' in guide
+    assert "<h2 id=\"setup-guide-title\">원하는 배경이 있나요?</h2>" in guide
     grid = re.search(
-        r'<section class="cat" id="setup-black-horizon">.*?<div class="setup-grid">(.*?)</div>\s*</section>',
+        r'<section class="setup-zone" id="setup-black-horizon">.*?<div class="setup-index">(.*?)</div>\s*</section>',
         html, re.S).group(1)
-    assert 'class="setup-ask"' in grid
+    assert 'class="setup-guide"' not in grid and 'class="setup-format"' not in grid
+
+    # 히어로 점프 라벨은 props.json 개수에서 동적으로 생성(하드코딩 06/02 금지)
+    zones = json.loads(_read("props.json"))["setupZones"]
+    jump = re.search(r'<nav class="setup-jump"[^>]*>(.*?)</nav>', html, re.S).group(1)
+    assert "setup-jump-no" not in html
+    for z in zones:
+        assert f'<a href="#{z["id"]}"><span class="setup-jump-name">{z["title"]}</span>' \
+               f'<span class="setup-jump-count">템플릿 {len(z["items"])}종</span></a>' in jump
+    assert jump.count("<a href=") == len(zones)
 
 
 def test_background_setup_copy_and_layout_css():
@@ -98,25 +157,33 @@ def test_background_setup_copy_and_layout_css():
         assert forbidden not in html, forbidden
     assert 'class="setup-note-card"' not in html
     assert 'class="setup-card wide' not in html
-    css = _read("props.css")
-    assert ".setup-ask .setup-format" in css
-    assert ".setup-ask .setup-example" in css
 
     css = _read("props.css")
-    assert ".setup-note-card" not in css
-    assert "aspect-ratio:4/5" not in css
-    assert "aspect-ratio:3/4" in css
-    assert ".setup-card.landscape .setup-thumb{aspect-ratio:3/2}" in css
-    assert "object-fit:cover" in css
-    assert "grid-template-columns:repeat(3,minmax(0,1fr))" in css
-    assert "grid-auto-rows:1fr" in css
-    assert ".setup-card.landscape{grid-column:span 2}" in css
-    assert ".setup-grid.single" in css
-    assert "grid-template-columns:repeat(2,minmax(0,1fr))" in css
-    assert "grid-template-columns:1fr" in css
-    assert "grid-auto-rows:auto" in css
-    assert ".setup-card,.setup-card.landscape,.setup-ask{grid-column:span 1}" in css
-    assert ".setup-ask{grid-column:span 1}" in css
+    setup = _setup_css()
+    assert ".setup-format" in setup and ".setup-example" in setup
+    assert ".setup-note-card" not in setup
+    assert "aspect-ratio:4/5" not in setup
+    assert "aspect-ratio:3/4" in setup
+    assert ".setup-item--land .setup-frame{aspect-ratio:3/2}" in setup
+    assert "object-fit:cover" in setup
+    assert ".setup-row--lead{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}" in setup
+    assert ".setup-row--grid{grid-template-columns:repeat(4,minmax(0,1fr))}" in setup
+    assert ".setup-row--pair{grid-template-columns:repeat(2,minmax(0,1fr))}" in setup
+    assert ".setup-row--grid{grid-template-columns:repeat(2,minmax(0,1fr))}" in setup
+    assert ".setup-row--lead,.setup-row--grid,.setup-row--pair{grid-template-columns:minmax(0,1fr)}" in setup
+    # 태그 12px 내외 + tabular
+    tag = re.search(r'\.setup-tag\{[^}]*\}', setup).group(0)
+    assert "font-size:12px" in tag and "font-variant-numeric:tabular-nums" in tag and "color:var(--dim)" in tag
+    # 카드 상자·그림자·중첩 금지 + 문의 형식 글자 크기 15.5px 이상 유지
+    assert "box-shadow" not in setup
+    assert "border-radius" not in setup
+    assert ".setup-frame{border" not in setup and ".setup-item{border" not in setup
+    fmt = re.search(r'\.setup-format\{[^}]*font-size:([^;}]+)', setup).group(1)
+    m = re.search(r'(\d+(?:\.\d+)?)px', fmt)
+    assert m and float(m.group(1)) >= 15.5, fmt
+    # 포커스 링을 지우지 않는다(전역 :focus-visible 규칙 유지)
+    assert "outline:none" not in setup and "outline:0" not in setup
+    assert ":focus-visible" in _read("styles.css")
 
 
 def test_setup_zones_data_matches_page():
