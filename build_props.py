@@ -126,45 +126,39 @@ HEAD = """<!DOCTYPE html>
     </div>
   </aside>
 
-  <main>
+  <main class="props-main">
     <noscript><style>.panel{display:block!important}.panel+.panel{border-top:1px solid var(--line);margin-top:40px}.roomtabs{display:none}</style></noscript>
-    <nav class="roomtabs" role="tablist" aria-label="룸 선택">
-      <a class="rt on" role="tab" id="tab-a" aria-controls="panel-a" aria-selected="true" href="#a" data-room="a">
-        A룸 소품 <b>13</b><span>동양풍 · 블랙 호리존</span>
+    <nav class="roomtabs props-tabs" role="tablist" aria-label="룸 선택">
+      <a class="rt props-tab on" role="tab" id="tab-a" aria-controls="panel-a" aria-selected="true" href="#a" data-room="a">
+        <span class="props-tab-main"><span class="props-tab-name">A룸 소품</span><b>13</b></span>
+        <span class="props-tab-desc">동양풍 · 블랙 호리존</span>
       </a>
-      <a class="rt" role="tab" id="tab-b" aria-controls="panel-b" aria-selected="false" href="#b" data-room="b">
-        B룸 소품 <b>20</b><span>화이트 티타임 카페</span>
+      <a class="rt props-tab" role="tab" id="tab-b" aria-controls="panel-b" aria-selected="false" href="#b" data-room="b">
+        <span class="props-tab-main"><span class="props-tab-name">B룸 소품</span><b>20</b></span>
+        <span class="props-tab-desc">화이트 티타임 카페</span>
       </a>
     </nav>
 
-    <header class="banner">
-      <img id="heroImg" src="/img/hero.jpg" width="1600" height="1200" alt="누비 스튜디오 A룸 동양풍 블랙 호리존 세트" fetchpriority="high">
-      <div class="sc"></div>
-      <div class="in">
-        <p class="crumb"><a href="/">누비 스튜디오</a> &nbsp;›&nbsp; 비치 소품</p>
-        <h1 id="heroTitle">A룸 소품</h1>
-        <p class="lead" id="heroLead">어떻게 입고 꾸밀지 고민하는 시간이 줄도록, 배경과 소품을 미리 갖춰 두었습니다. 동양존과 블랙 호리존에서 쓰는 소품과 장비만 모았습니다.</p>
-        <p class="staticnote" id="heroNote">A룸·B룸 비치 소품·장비·원단 안내 — 룸을 골라 확인하세요.</p>
-        <p class="caveat" id="heroCaveat"><b>비치 품목과 수량은 촬영·세팅 상황에 따라 조금씩 달라질 수 있어요.</b> 꼭 필요한 소품은 예약 전에 아워플레이스 메시지로 확인해 주세요.</p>
+    <header class="props-hero">
+      <div class="props-wrap props-hero-grid">
+        <div class="props-hero-copy">
+          <p class="props-crumb"><a href="/">누비 스튜디오</a><span aria-hidden="true">/</span>비치 소품</p>
+          <h1 id="heroTitle">A룸 소품</h1>
+          <p class="props-lead" id="heroLead">어떻게 입고 꾸밀지 고민하는 시간이 줄도록, 배경과 소품을 미리 갖춰 두었습니다. 동양존과 블랙 호리존에서 쓰는 소품과 장비만 모았습니다.</p>
+          <p class="props-note" id="heroNote">A룸·B룸 비치 소품·장비·원단 안내 — 룸을 골라 확인하세요.</p>
+          <p class="props-caveat" id="heroCaveat"><b>비치 품목과 수량은 촬영·세팅 상황에 따라 조금씩 달라질 수 있어요.</b> 꼭 필요한 소품은 예약 전에 아워플레이스 메시지로 확인해 주세요.</p>
+        </div>
+        <figure class="props-hero-photo">
+          <img id="heroImg" src="/img/hero.jpg" width="1600" height="1200" alt="누비 스튜디오 A룸 동양풍 블랙 호리존 세트" fetchpriority="high">
+        </figure>
       </div>
     </header>
 """
 
-FOOT = """    <div class="cta">
-      <div class="in">
-        <div class="t">쓰고 싶은 소품이 정해졌다면 빈 시간을 확인하세요</div>
-        <div class="acts">
-          <a class="btn" href="/#availability" style="padding:13px 26px;font-size:14.5px">빈 시간 보기</a>
-          <a class="btn line" href="/a" style="padding:13px 26px;font-size:14.5px">A룸 상세 &rarr;</a>
-          <a class="btn line" href="/b" style="padding:13px 26px;font-size:14.5px">B룸 상세 &rarr;</a>
-        </div>
-      </div>
-    </div>
-
-    <footer class="sec" style="padding-top:40px;padding-bottom:48px;border-top:1px solid var(--line)">
-      <div class="inner" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--faint);font-size:12.5px;line-height:1.9">
-        <div>📍 서울 강서구 까치산역 도보 10분<br>예약: 아워플레이스<br>문의: 전화 070-8211-1103(10:00~19:00) · 아워플레이스 메시지</div>
-        <div style="display:flex;gap:16px;flex-wrap:wrap">
+FOOT = """    <footer class="sec" style="padding-top:40px;padding-bottom:48px;border-top:1px solid var(--line)">
+      <div class="props-wrap props-footer-row">
+        <div>서울 강서구 까치산역 도보 10분<br>예약: 아워플레이스<br>문의: 전화 070-8211-1103(10:00~19:00) · 아워플레이스 메시지</div>
+        <div class="props-footer-links">
           <a class="nv-privacy" href="/dongyang-studio" style="color:var(--dim);text-decoration:none">동양풍</a>
           <a class="nv-privacy" href="/black-horizon" style="color:var(--dim);text-decoration:none">블랙 호리존</a>
           <a class="nv-privacy" href="/cosplay-room" style="color:var(--dim);text-decoration:none">코스프레룸</a>
@@ -288,51 +282,48 @@ def esc(s):
     return _html.escape(s or "", quote=True)
 
 
-def render_items(items, key):
-    out = ['        <ul class="items">']
+def render_props_index(items, cols):
+    """사진 없는 소품 — 타이포 인덱스(헤어라인 행). 이름·sub 전부 표시."""
+    out = ['            <ul class="props-index props-index--%d">' % cols]
     for it in items:
-        sub = ('<small>%s</small>' % esc(it["sub"])) if it.get("sub") else ""
-        src = photo_for(it["id"])
-        ph = ('<span class="ph"><img src="%s" alt="%s" loading="lazy" width="600" height="450"></span>'
-              % (src, esc(it["name"]))) if src else (
-              '<span class="ph ph-tmp ph-%s"><em>&lt;사진첨부 예정&gt;</em></span>' % key)
-        # 무료 태그는 그리지 않는다(2026-11-25 내부작업 검수: 카드 33장에 «무료» 반복 = 슬롭).
-        # 데이터에는 tag:"무료"가 남아 있으므로 렌더에서만 무시하고, 값이 이상하면 즉시 실패한다.
         if it.get("tag") not in ("무료", "유료"):
             raise SystemExit("[build_props] 알 수 없는 tag: %r (%s)" % (it.get("tag"), it["id"]))
-        tag_html = '<span class="tag paid">유료</span>' if it.get("tag") == "유료" else ""
-        out.append('          <li>%s<span class="nm">%s%s</span>%s</li>'
-                   % (ph, esc(it["name"]), sub, tag_html))
-    out.append("        </ul>")
+        sub = ('<span class="props-index-sub">%s</span>' % esc(it["sub"])) if it.get("sub") else ""
+        out.append('              <li><span class="props-index-name">%s</span>%s</li>'
+                   % (esc(it["name"]), sub))
+    out.append("            </ul>")
     return "\n".join(out)
 
 
 def render_paid(rows, room):
-    """유료 장비 — 사진 카드 + 큰 금액. 총액 상한은 «유료 장비» 머리 바로 아래."""
+    """유료 장비 — 가격 중심 레저 행. 총액 상한은 «유료 장비» 머리 바로 아래."""
     paid_total = sum(int(r["price"].replace(",", "").replace("원", "")) for r in rows)
     label = ("%d종 모두 " % len(rows)) if len(rows) > 1 else ""
-    allmax = ('<p class="allmax">' + label + '추가 시 최대 +%s원 (대관료 별도)</p>'
-              % format(paid_total, ","))
+    allmax = ('%s추가 시 최대 +%s원 (대관료 별도)'
+              % (label, format(paid_total, ",")))
 
-    out = ['        <ul class="items paid">']
+    out = ['          <ul class="props-paid-list">']
     for r in rows:
         pid = r.get("photo")
         src = photo_for(pid) if pid else None
-        ph = ('<span class="ph"><img src="%s" alt="%s" loading="lazy" width="600" height="450"></span>'
+        ph = ('<img src="%s" alt="%s" loading="lazy" width="600" height="600">'
               % (src, esc(r["name"]))) if src else (
-              '<span class="ph ph-tmp"><em>&lt;사진첨부 예정&gt;</em></span>')
-        benefit = ('<span class="benefit">%s</span>' % esc(r["benefit"])) if r.get("benefit") else ""
-        out.append('          <li>%s<span class="nm">%s</span>'
-                   '<span class="sub">%s</span>%s'
-                   '<span class="price">%s</span></li>'
-                   % (ph, esc(r["name"]), esc(r.get("sub", "")), benefit, esc(r["price"])))
-    out.append("        </ul>")
+              '<span class="props-photo-fallback">%s</span>' % esc(r["name"]))
+        sub = ('<span class="props-paid-sub">%s</span>' % esc(r["sub"])) if r.get("sub") else ""
+        benefit = ('<span class="props-paid-benefit">%s</span>' % esc(r["benefit"])) if r.get("benefit") else ""
+        out.append('            <li class="props-paid-row">'
+                   '<span class="props-paid-photo">%s</span>'
+                   '<span class="props-paid-info"><span class="props-paid-name">%s</span>%s%s</span>'
+                   '<span class="props-paid-price">%s</span></li>'
+                   % (ph, esc(r["name"]), sub, benefit, esc(r["price"])))
+    out.append("          </ul>")
 
-    head = ('          <div class="ledger" id="paid-' + esc(room) + '">\n'
-            '            <div class="paidhead"><span class="cap">유료 장비</span>'
-            '<span class="capnote">대관 1회당 · 이용 시간과 무관</span></div>\n'
-            + allmax)
-    return head + "\n" + "\n".join(out) + "\n          </div>"
+    head = ('          <div class="props-paid" id="paid-' + esc(room) + '">\n'
+            '            <div class="props-paid-head">'
+            '<h3 class="props-label">유료 장비</h3>'
+            '<span class="props-note">대관 1회당 · 이용 시간과 무관</span></div>\n'
+            '            <p class="allmax props-allmax">' + allmax + '</p>\n')
+    return head + "\n".join(out) + "\n          </div>"
 
 
 def render_fabrics(fabrics):
@@ -346,12 +337,12 @@ def render_fabrics(fabrics):
         rows = buckets.get(key) or []
         if not rows:
             continue
-        out.append('          <div class="fgroup">')
+        out.append('          <div class="props-fabric-group">')
         out.append('            <h3>%s <b>%d</b></h3>' % (label.get(key, key), len(rows)))
-        out.append('            <ul class="swatches">')
+        out.append('            <ul class="props-swatches">')
         for f in rows:
-            out.append('              <li><span class="chip" style="background:%s"></span>'
-                       '<span class="nm">%s</span><span class="mat">%s</span></li>'
+            out.append('              <li><span class="props-chip" style="background:%s"></span>'
+                       '<span class="props-swatch-name">%s</span><span class="props-swatch-mat">%s</span></li>'
                        % (f["color"], esc(f["name"]), esc(f["mat"])))
         out.append('            </ul>')
         out.append('          </div>')
@@ -362,110 +353,117 @@ EQ_ORDER = ["지속광", "순간광", "모디파이어", "스탠드·그립", "�
 
 
 def render_equipment(items):
-    """장비도 소품과 같은 «사진 카드»로. 아워 A룸 표기처럼 지속광→순간광→모디파이어→스탠드 순으로 묶는다."""
+    """무료 장비 — 카테고리별 헤어라인 소제목 + 사진 플레이트 그리드. hideLabel 은 캡션 생략."""
     buckets = {}
     for it in items:
-        # 유료 장비는 «유료 장비» 카드에서 금액과 함께 한 번만 보여준다(칩 중복 금지).
         if it.get("tag") == "유료":
             continue
+        if it.get("tag") not in ("무료", "유료"):
+            raise SystemExit("[build_props] 알 수 없는 tag: %r (%s)" % (it.get("tag"), it["id"]))
         buckets.setdefault(it.get("group", "기타"), []).append(it)
     out = []
     for g in EQ_ORDER:
         rows = buckets.get(g) or []
         if not rows:
             continue
-        out.append('        <div class="fgroup">')
-        out.append('          <h3>%s <b>%d</b></h3>' % (esc(g), len(rows)))
-        out.append('          <ul class="items">')
+        out.append('          <div class="props-eq-group">')
+        out.append('            <h3 class="props-eq-cat">%s <b>%d</b></h3>' % (esc(g), len(rows)))
+        out.append('            <ul class="props-eq-grid">')
         for it in rows:
-            sub = ('<small>%s</small>' % esc(it["sub"])) if it.get("sub") else ""
             src = photo_for(it["id"])
-            ph = ('<span class="ph"><img src="%s" alt="%s" loading="lazy" width="600" height="450"></span>'
+            ph = ('<img src="%s" alt="%s" loading="lazy" width="600" height="450">'
                   % (src, esc(it["name"]))) if src else (
-                  '<span class="ph ph-tmp ph-equipment"><em>&lt;사진첨부 예정&gt;</em></span>')
-            tag = '<span class="tag paid">유료</span>' if it.get("tag") == "유료" else ""
-            label = "" if it.get("hideLabel") else '<span class="nm">%s%s</span>' % (esc(it["name"]), sub)
-            out.append('            <li>%s%s%s</li>' % (ph, label, tag))
-        out.append('          </ul>')
-        out.append('        </div>')
+                  '<span class="props-photo-fallback">%s</span>' % esc(it["name"]))
+            caption = ""
+            if not it.get("hideLabel"):
+                sub = ('<small>%s</small>' % esc(it["sub"])) if it.get("sub") else ""
+                caption = ('<figcaption><span class="props-eq-name">%s</span>%s</figcaption>'
+                           % (esc(it["name"]), sub))
+            out.append('              <li><figure class="props-eq-figure">'
+                       '<span class="props-eq-photo">%s</span>%s</figure></li>'
+                       % (ph, caption))
+        out.append('            </ul>')
+        out.append('          </div>')
     return "\n".join(out)
+
+
+def render_room_media(room, items):
+    if room == "a":
+        media = """          <div class="props-plates props-plates--duo">
+            <figure class="props-plate">
+              <span class="props-plate-frame"><img src="/img/galA-1001-7-wide.jpg" width="1200" height="675" loading="lazy" alt="A룸 동양존 — 붉은 드레이프와 나한상"></span>
+              <figcaption>동양존 — 나한상 · 병풍 · 격자 스크린</figcaption>
+            </figure>
+            <figure class="props-plate">
+              <span class="props-plate-frame"><img src="/img/props-horizon.jpg" width="1000" height="750" loading="lazy" alt="A룸 블랙 호리존 — 배경을 비운 기본 상태"></span>
+              <figcaption>블랙 호리존 — 배경을 비운 기본 상태</figcaption>
+            </figure>
+          </div>
+"""
+        return media + render_props_index(items, 3)
+    return """          <div class="props-props-split">
+            <figure class="props-plate props-plate--b">
+              <span class="props-plate-frame"><img src="/img/galB-1003-1.jpg" width="1000" height="563" loading="lazy" alt="B룸 화이트 티타임 카페 — 레이스 테이블과 통창"></span>
+              <figcaption><span>레이스 테이블과 통창</span><span>오후엔 서향 햇빛</span></figcaption>
+            </figure>
+""" + render_props_index(items, 2) + """
+          </div>"""
+
 
 def panel(doc, room, hidden):
     r = [x for x in doc["rooms"] if x["slug"] == room][0]
     free_n = sum(1 for x in doc["equipment"][room] if x.get("tag", "무료") == "무료") \
         + sum(1 for x in r["items"] if x.get("tag", "무료") == "무료")
     paid_n = len(doc["paid"][room])
-    parts = ['    <section id="panel-%s" class="panel" role="tabpanel" aria-labelledby="tab-%s"%s>'
+    parts = ['    <section id="panel-%s" class="panel props-panel" role="tabpanel" aria-labelledby="tab-%s"%s>'
              % (room, room, " hidden" if hidden else "")]
-    parts.append("""      <div class="layout">
-        <div>
-          <p class="psum">__PSUM__</p>
-          <section class="cat" id="equipment-%s">
-            <div class="cathead">
-              <h2>조명 · 장비</h2>
-              <div class="c">장비 %d종 · %s</div>
-            </div>
-            <p class="note">%s</p>
+    parts.append("""      <div class="props-wrap">
+        <p class="psum props-psum">__PSUM__</p>
+        <section class="props-section" id="equipment-%s">
+          <header class="props-shead">
+            <h2>조명 · 장비</h2>
+            <p class="props-count">장비 %d종 · %s</p>
+          </header>
+          <p class="props-intro">%s</p>
 %s
+          <div class="props-freehead">
+            <h3 class="props-label">무료 장비</h3>
+            <span class="props-note">추가 결제 없이 사용</span>
+          </div>
 %s
-          </section>
+        </section>
 
-          <section class="cat" id="props-%s">
-            <div class="cathead">
-              <h2>%s 소품</h2>
-              <div class="c">소품 %d종</div>
-            </div>
+        <section class="props-section" id="props-%s">
+          <header class="props-shead">
+            <h2>%s 소품</h2>
+            <p class="props-count">소품 %d종</p>
+          </header>
 %s
-%s
-          </section>""" % (
+        </section>""" % (
         room, len(doc["equipment"][room]), r["short"],
         ("이 룸에서 쓰는 조명과 장비입니다." if room == "b"
          else "비치 조명은 무료입니다. 조명 기본값을 정해 두지 않으니 원하는 톤으로 직접 세팅하시면 됩니다."),
-        render_paid(doc["paid"][room], room)
-        + '<div class="freehead"><span class="cap">무료 장비</span>'
-          '<span class="capnote">추가 결제 없이 사용</span></div>',
+        render_paid(doc["paid"][room], room),
         render_equipment(doc["equipment"][room]),
         room, r["short"], len(r["items"]),
-        ("""          <div class="duo">
-            <figure><span class="frame"><img src="/img/galA-1001-7-wide.jpg" width="1200" height="675" loading="lazy" alt="A룸 동양존 — 붉은 드레이프와 나한상"></span><figcaption>동양존 — 나한상 · 병풍 · 격자 스크린</figcaption></figure>
-            <figure><span class="frame"><img src="/img/props-horizon.jpg" width="1000" height="750" loading="lazy" alt="A룸 블랙 호리존 — 배경을 비운 기본 상태"></span><figcaption>블랙 호리존 — 배경을 비운 기본 상태</figcaption></figure>
-          </div>""" if room == "a" else
-         """          <figure class="plate"><img src="/img/galB-1003-1.jpg" width="1000" height="563" loading="lazy" alt="B룸 화이트 티타임 카페 — 레이스 테이블과 통창"><figcaption><span>레이스 테이블과 통창</span><span>오후엔 서향 햇빛</span></figcaption></figure>"""),
-        render_items(r["items"], "room-" + room)))
+        render_room_media(room, r["items"])))
 
     if room == "a":
         parts.append("""
-          <section class="cat" id="fabric">
-            <div class="cathead">
-              <h2>원단 (A룸 전용 · 무료)</h2>
-              <div class="c">14색 · 폭·길이는 현장 확인</div>
-            </div>
-            <figure class="plate">
-              <img src="/img/props-fabric.jpg" width="1200" height="703" loading="lazy" alt="A룸 원단 색상별 정리 — 오간자 · 쉬폰 · 공단 · 수묵 프린트">
-              <figcaption><span>색과 재질만 골라 쓰시면 됩니다</span><span>A룸</span></figcaption>
-            </figure>
+        <section class="props-section" id="fabric">
+          <header class="props-shead">
+            <h2>원단 (A룸 전용 · 무료)</h2>
+            <p class="props-count">14색 · 폭·길이는 현장 확인</p>
+          </header>
+          <figure class="props-plate props-plate--fabric">
+            <span class="props-plate-frame"><img src="/img/props-fabric.jpg" width="1200" height="703" loading="lazy" alt="A룸 원단 색상별 정리 — 오간자 · 쉬폰 · 공단 · 수묵 프린트"></span>
+            <figcaption><span>색과 재질만 골라 쓰시면 됩니다</span><span>A룸</span></figcaption>
+          </figure>
 %s
-          </section>""" % render_fabrics(doc["fabrics"]))
+        </section>""" % render_fabrics(doc["fabrics"]))
 
-    other = "b" if room == "a" else "a"
-    parts.append("""        </div>
-        <aside class="rail" aria-label="바로가기">
-          <div class="grp"><div class="k">This room</div>
-            <a href="#paid-%(r)s">유료 장비</a>
-            <a href="#equipment-%(r)s">조명 · 장비</a>
-            <a href="#props-%(r)s">%(short)s 소품</a>
-          </div>
-          <div class="grp"><div class="k">Other</div>
-            <a href="#%(o)s" data-switch="%(o)s">%(oshort)s 소품 →</a>
-          </div>
-          <div class="grp"><div class="k">Booking</div>
-            <a href="/#availability">빈 시간 보기</a>
-            <a href="/%(r)s">%(short)s 상세</a>
-          </div>
-        </aside>
-      </div>
-    </section>""" % {"r": room, "short": r["short"], "o": other,
-                      "oshort": "B룸" if other == "b" else "A룸"})
+    parts.append("""      </div>
+    </section>""")
     psum = ("<b>무료 %d</b> · <b>유료 %d</b> — 유료는 대관 1회당 요금입니다." % (free_n, paid_n))
     return "\n".join(parts).replace("__PSUM__", psum)
 
