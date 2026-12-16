@@ -89,6 +89,67 @@ def render_zones(zones):
     return "\n".join(sections), total
 
 
+def build_jsonld(zones):
+    url = "https://www.nuviestudio.com/background-setup"
+    cards = []
+    pos = 0
+    for z in zones:
+        for it in z.get("items") or []:
+            pos += 1
+            tag = it.get("tag") or ""
+            cards.append({
+                "@type": "ListItem",
+                "position": pos,
+                "item": {
+                    "@type": "CreativeWork",
+                    "@id": "%s#template-%s" % (url, tag.lower()),
+                    "name": "템플릿 %s" % tag,
+                    "description": it.get("caption") or "",
+                    "image": "https://www.nuviestudio.com" + (it.get("src") or ""),
+                },
+            })
+    graph = [
+        {
+            "@type": "Service",
+            "@id": url + "#service",
+            "name": "A룸 배경 세팅 템플릿 · 누비 스튜디오",
+            "serviceType": "코스프레 스튜디오 배경 세팅",
+            "description": "A룸의 블랙호리존·동양풍존 배경 세팅 템플릿. 문의해 주신 내용을 바탕으로 보유 중인 소품으로 시안을 준비해 보내드리며, 현재는 무료로 진행 중입니다.",
+            "url": url,
+            "image": ["https://www.nuviestudio.com/img/setup/cherry.jpg",
+                      "https://www.nuviestudio.com/img/galA-1001-7-wide.jpg",
+                      "https://www.nuviestudio.com/img/setup/dongyang-01.jpg"],
+            "provider": {
+                "@type": "Organization",
+                "@id": "https://www.nuviestudio.com/#business",
+                "name": "누비 스튜디오 NUVIE STUDIO",
+                "url": "https://www.nuviestudio.com/",
+            },
+            "areaServed": "서울",
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": url + "#breadcrumb",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "누비 스튜디오",
+                 "item": "https://www.nuviestudio.com/"},
+                {"@type": "ListItem", "position": 2, "name": "배경 세팅", "item": url},
+            ],
+        },
+        {
+            "@type": "ItemList",
+            "@id": url + "#templates",
+            "name": "A룸 배경 세팅 템플릿",
+            "numberOfItems": pos,
+            "itemListElement": cards,
+        },
+    ]
+    return ('<script type="application/ld+json">\n'
+            + json.dumps({"@context": "https://schema.org", "@graph": graph},
+                         ensure_ascii=False, indent=2)
+            + '\n</script>')
+
+
 HEAD = """<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -106,10 +167,16 @@ HEAD = """<!DOCTYPE html>
 <meta property="og:url" content="https://www.nuviestudio.com/background-setup">
 <meta property="og:image" content="https://www.nuviestudio.com/img/setup/cherry.jpg">
 <meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@nuvie_studio">
+<meta name="twitter:title" content="배경 세팅 — 누비 스튜디오">
+<meta name="twitter:description" content="문의해 주신 내용을 바탕으로 보유 중인 소품으로 시안을 준비해 보내드립니다. 현재는 무료로 진행 중입니다.">
+<meta name="twitter:image" content="https://www.nuviestudio.com/img/setup/cherry.jpg">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="stylesheet" href="/fonts.css">
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/props.css">
+{{JSONLD}}
 {{ANALYTICS}}
 </head>
 <body data-theme="dark" data-room="setup">
@@ -235,6 +302,7 @@ def main():
     zones = doc.get("setupZones") or []
     sections, total = render_zones(zones)
     html = HEAD.replace("{{ANALYTICS}}", analytics_block())
+    html = html.replace("{{JSONLD}}", build_jsonld(zones))
     html = html.replace("__COUNT__", str(total)).replace("__ZONES__", sections)
     with io.open(os.path.join(HERE, "background-setup.html"), "w", encoding="utf-8", newline="") as f:
         f.write(html)

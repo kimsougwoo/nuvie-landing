@@ -140,3 +140,26 @@ def test_top_navigation_and_sitemap_include_background_setup():
                  "room.template.html", "seo.template.html"):
         assert 'href="/background-setup"' in _read(name), name
     assert "https://www.nuviestudio.com/background-setup" in _read("sitemap.xml")
+
+
+def test_background_setup_structured_data_and_llms():
+    html = _read("background-setup.html")
+    blocks = re.findall(r'<script type="application/ld\+json">\s*(.*?)\s*</script>', html, re.S)
+    assert len(blocks) == 1
+    graph = json.loads(blocks[0])["@graph"]
+    service, crumb, item_list = graph
+    assert service["@type"] == "Service" and service["url"] == "https://www.nuviestudio.com/background-setup"
+    assert service["provider"]["@id"] == "https://www.nuviestudio.com/#business"
+    assert [x["name"] for x in crumb["itemListElement"]] == ["누비 스튜디오", "배경 세팅"]
+    assert item_list["numberOfItems"] == 8
+    assert [x["item"]["name"] for x in item_list["itemListElement"]] == [
+        "템플릿 " + tag for tag, _, _, _ in EXPECTED
+    ]
+    for x in item_list["itemListElement"]:
+        image = x["item"]["image"]
+        assert image.startswith("https://www.nuviestudio.com/")
+        assert (ROOT / image.split("nuviestudio.com/", 1)[1]).exists(), image
+    assert '<meta name="twitter:card" content="summary_large_image">' in html
+    llms = _read("llms.txt")
+    assert "[배경 세팅](https://www.nuviestudio.com/background-setup)" in llms
+    assert "문의 형식: 캐릭터명(버전/이미지 첨부) / A룸 / 동양풍존·블랙호리존 중 선택." in llms
