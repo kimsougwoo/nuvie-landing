@@ -82,12 +82,22 @@ def test_setup_ask_card_is_inside_black_horizon_grid():
 
 def test_background_setup_copy_and_layout_css():
     html = _read("background-setup.html")
-    assert "소품과 천, 가구를 옮겨 장면에 맞게 꾸민 A룸 배경 세팅 템플릿입니다." in html
+    assert "소품과 천, 가구를 옮겨 장면에 맞게 꾸민 A룸 배경 세팅입니다." in html
     assert "블랙호리존과 동양풍존에서 연출을 골라 보세요." in html
-    assert "블랙호리존·동양풍존에서 소품과 천, 가구를 바꿔 연출한 배경 세팅 템플릿입니다." in html
+    assert "현재는 무료로 진행 중이며, 문의해 주신 내용을 바탕으로 보유 중인 소품으로 시안을 준비해 보내드립니다." in html
+    assert "보내드린 시안을 확인해 주신 뒤 추가로 원하시는 사항이 없으시면" in html
+    assert "예약 당일 이용 시간 안에 설치와 철거까지 진행해 드립니다. 설치·철거 시간도 예약 시간에 포함됩니다." in html
+    assert "캐릭터명(버전/이미지 첨부) / A룸 / 동양풍존·블랙호리존 중 선택" in html
+    assert "예: 000 캐릭터 00버전 (이미지 첨부) / A룸 / 동양풍존 선택" in html
+    assert "기존에 세팅했던 컨셉 사진을 순차적으로 업로드하고 있습니다." in html
     assert "연출 예시는 참고용이며" in html
+    for forbidden in ("1월부터", "자사몰", "프리미엄", "사이클로라마", "유일", "가성비", "프라이빗"):
+        assert forbidden not in html, forbidden
     assert 'class="setup-note-card"' not in html
     assert 'class="setup-card wide' not in html
+    css = _read("props.css")
+    assert ".setup-ask .setup-format" in css
+    assert ".setup-ask .setup-example" in css
 
     css = _read("props.css")
     assert ".setup-note-card" not in css
