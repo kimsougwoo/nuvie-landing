@@ -22,6 +22,7 @@ HEAD = """<!DOCTYPE html>
 <script src="/analytics-guard.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0B0C">
 <title>비치 소품 · 조명·가구·원단 — 누비 스튜디오</title>
 <meta name="description" content="A룸(동양풍·블랙 호리존)과 B룸(화이트 티타임 카페)에 비치된 조명·가구·소품·원단 목록. 룸을 골라 그 룸의 소품만 확인하세요.">
 <link rel="canonical" href="https://www.nuviestudio.com/props">
@@ -180,6 +181,8 @@ FOOT = """    <footer class="sec" style="padding-top:40px;padding-bottom:48px;bo
       document.body.setAttribute('data-theme', t);
       btn.textContent = (t === 'dark' ? '☀' : '☾');
       btn.setAttribute('aria-label', t === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', t === 'light' ? '#FFFFFF' : '#0B0B0C');
     }
     setTheme(document.body.getAttribute('data-theme') || 'dark');
     btn.addEventListener('click', function () {

@@ -353,6 +353,19 @@ ul.items.paid .benefit{display:block;margin-top:7px;font-size:12.5px;line-height
 @media(max-width:1180px){.props-swatches{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:640px){.props-swatches{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
+/* 모바일 보완 (2026-12-17) — ≤640px에서만 터치 타깃·하단 여백·타이포 보정. 데스크톱 값 불변. */
+@media(max-width:640px){
+  body[data-room="props"],body[data-room="setup"]{padding-bottom:0}
+  .setup-jump{gap:8px 28px;padding-top:10px}
+  .setup-jump a{min-height:44px;align-items:center;padding:4px 0}
+  .props-crumb a,.setup-crumb a{position:relative}
+  .props-crumb a::after,.setup-crumb a::after{content:"";position:absolute;inset:-15px -8px}
+  .roomtabs.props-tabs .rt.props-tab .props-tab-desc{font-size:12px}
+}
+@media(max-width:340px){
+  .props-paid-row{grid-template-columns:72px minmax(0,1fr);gap:12px}
+}
+
 /* 푸터 — setup 푸터와 같은 톤 */
 .props-footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--faint);font-size:12.5px;line-height:1.9}
 .props-footer-links{display:flex;gap:16px;flex-wrap:wrap}
