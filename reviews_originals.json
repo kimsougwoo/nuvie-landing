@@ -3,6 +3,12 @@
   "_source": "api2.hourplace.co.kr /place/{id}/feedback",
   "reviews": [
     {
+      "feedback_id": 211255,
+      "date": "2026-12-18",
+      "rating": 5.0,
+      "text": "두번째 방문입니다, 유니크하게 찍을 수 있고 무엇보다 탈의실도 잘 되어있으며 비품도 이거저거 있어 편하게 이용할 수 있었습니다. :>"
+    },
+    {
       "feedback_id": 210544,
       "date": "2026-12-10",
       "rating": 5.0,

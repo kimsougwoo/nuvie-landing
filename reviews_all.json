@@ -1,10 +1,21 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-18",
   "source": "A+B 통합(메인 집계)",
   "rating": 5.0,
-  "count": 32,
+  "count": 33,
   "auto": "hourplace_reviews_scrape (2026-08-25 대표 지시로 완전 자동·수동 큐레이션 폐기)",
   "reviews": [
+    {
+      "name": "아***",
+      "date": "2026-12-18",
+      "rating": 5,
+      "text": "두번째 방문입니다, 유니크하게 찍을 수 있고 무엇보다 탈의실도 잘 되어있으며 비품도 이거저거 있어 편하게 이용할 수 있었습니다. :>",
+      "photos": [
+        "https://img.hourplace.co.kr/feedback/user/199329/2026/12/18/e6971738-05b9-42a1-9aad-2cb131d7504a",
+        "https://img.hourplace.co.kr/feedback/user/199329/2026/12/18/f7a1bcfb-49ce-49ec-b5e0-a010ea35de61",
+        "https://img.hourplace.co.kr/feedback/user/199329/2026/12/18/561ae12e-fb6a-44fa-9a6e-e2889394fceb"
+      ]
+    },
     {
       "name": "ye***",
       "date": "2026-12-10",
