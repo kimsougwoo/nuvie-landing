@@ -1,156 +1,164 @@
 {
-  "updated": "2026-12-19T18:05:02.493642+09:00",
-  "note": "free/busy · 이름 비노출 · 참고용, 예약 확정은 아워플레이스",
-  "events": [
-    {
-      "date": "2026-12-20",
-      "start": 13.0,
-      "end": 15.0,
-      "room": "A",
-      "kind": "booking"
-    },
-    {
-      "date": "2026-12-20",
-      "start": 14.0,
-      "end": 16.0,
-      "room": "B",
-      "kind": "booking"
-    },
-    {
-      "date": "2026-12-21",
-      "start": 1.0,
-      "end": 24.0,
-      "room": "B",
-      "kind": "block",
-      "cont": "next"
-    },
-    {
-      "date": "2026-12-22",
-      "start": 0.0,
-      "end": 24.0,
-      "room": "B",
-      "kind": "block",
-      "cont": "both"
-    },
-    {
-      "date": "2026-12-23",
-      "start": 0.0,
-      "end": 24.0,
-      "room": "B",
-      "kind": "block",
-      "cont": "both"
-    },
-    {
-      "date": "2026-12-24",
-      "start": 0.0,
-      "end": 24.0,
-      "room": "B",
-      "kind": "block",
-      "cont": "both"
-    },
-    {
-      "date": "2026-12-25",
-      "start": 0.0,
-      "end": 24.0,
-      "room": "B",
-      "kind": "block",
-      "cont": "both"
-    },
-    {
-      "date": "2026-12-26",
-      "start": 16.0,
-      "end": 18.0,
-      "room": "A",
-      "kind": "booking"
-    },
-    {
-      "date": "2026-12-26",
-      "start": 0.0,
-      "end": 24.0,
-      "room": "B",
-      "kind": "block",
-      "cont": "both"
-    },
-    {
-      "date": "2026-12-27",
-      "start": 11.0,
-      "end": 13.0,
-      "room": "A",
-      "kind": "booking"
-    },
-    {
-      "date": "2026-12-27",
-      "start": 0.0,
-      "end": 24.0,
-      "room": "B",
-      "kind": "block",
-      "cont": "both"
-    },
-    {
-      "date": "2026-12-28",
-      "start": 0.0,
-      "end": 23.916666666666668,
-      "room": "B",
-      "kind": "block",
-      "cont": "prev"
-    },
-    {
-      "date": "2027-01-02",
-      "start": 13.0,
-      "end": 15.0,
-      "room": "A",
-      "kind": "booking"
-    },
-    {
-      "date": "2027-01-03",
-      "start": 15.0,
-      "end": 19.0,
-      "room": "A",
-      "kind": "block"
-    },
-    {
-      "date": "2027-01-06",
-      "start": 20.0,
-      "end": 22.0,
-      "room": "B",
-      "kind": "booking"
-    },
-    {
-      "date": "2027-01-10",
-      "start": 12.0,
-      "end": 19.0,
-      "room": "A",
-      "kind": "block"
-    },
-    {
-      "date": "2027-01-10",
-      "start": 12.0,
-      "end": 19.0,
-      "room": "B",
-      "kind": "block"
-    },
-    {
-      "date": "2027-01-15",
-      "start": 19.0,
-      "end": 21.0,
-      "room": "A",
-      "kind": "booking"
-    }
-  ],
-  "busyDates": [
-    "2026-12-20",
-    "2026-12-21",
-    "2026-12-22",
-    "2026-12-23",
-    "2026-12-24",
-    "2026-12-25",
-    "2026-12-26",
-    "2026-12-27",
-    "2026-12-28",
-    "2027-01-02",
-    "2027-01-03",
-    "2027-01-06",
-    "2027-01-10",
-    "2027-01-15"
-  ]
+ "updated": "2026-12-20T10:12",
+ "note": "free/busy (아워플레이스 iCal + 차단 캘린더 · 이름 비노출, 시간·룸·종류만). kind=booking 예약 / kind=block 예약 불가(청소·점검·답사·본인 사용). 참고용 — 확정은 아워플레이스.",
+ "events": [
+  {
+   "date": "2026-12-20",
+   "start": 13.0,
+   "end": 15.0,
+   "room": "A",
+   "kind": "booking"
+  },
+  {
+   "date": "2026-12-20",
+   "start": 14.0,
+   "end": 16.0,
+   "room": "B",
+   "kind": "booking"
+  },
+  {
+   "date": "2026-12-21",
+   "start": 1.0,
+   "end": 24.0,
+   "room": "B",
+   "kind": "block",
+   "cont": "next",
+   "label": "공사"
+  },
+  {
+   "date": "2026-12-22",
+   "start": 0.0,
+   "end": 24.0,
+   "room": "B",
+   "kind": "block",
+   "cont": "both",
+   "label": "공사"
+  },
+  {
+   "date": "2026-12-23",
+   "start": 0.0,
+   "end": 24.0,
+   "room": "B",
+   "kind": "block",
+   "cont": "both",
+   "label": "공사"
+  },
+  {
+   "date": "2026-12-24",
+   "start": 0.0,
+   "end": 24.0,
+   "room": "B",
+   "kind": "block",
+   "cont": "both",
+   "label": "공사"
+  },
+  {
+   "date": "2026-12-25",
+   "start": 0.0,
+   "end": 24.0,
+   "room": "B",
+   "kind": "block",
+   "cont": "both",
+   "label": "공사"
+  },
+  {
+   "date": "2026-12-26",
+   "start": 0.0,
+   "end": 24.0,
+   "room": "B",
+   "kind": "block",
+   "cont": "both",
+   "label": "공사"
+  },
+  {
+   "date": "2026-12-26",
+   "start": 16.0,
+   "end": 18.0,
+   "room": "A",
+   "kind": "booking"
+  },
+  {
+   "date": "2026-12-27",
+   "start": 0.0,
+   "end": 24.0,
+   "room": "B",
+   "kind": "block",
+   "cont": "both",
+   "label": "공사"
+  },
+  {
+   "date": "2026-12-27",
+   "start": 11.0,
+   "end": 13.0,
+   "room": "A",
+   "kind": "booking"
+  },
+  {
+   "date": "2026-12-28",
+   "start": 0.0,
+   "end": 23.92,
+   "room": "B",
+   "kind": "block",
+   "cont": "prev",
+   "label": "공사"
+  },
+  {
+   "date": "2027-01-02",
+   "start": 13.0,
+   "end": 15.0,
+   "room": "A",
+   "kind": "booking"
+  },
+  {
+   "date": "2027-01-03",
+   "start": 15.0,
+   "end": 19.0,
+   "room": "A",
+   "kind": "block"
+  },
+  {
+   "date": "2027-01-06",
+   "start": 20.0,
+   "end": 22.0,
+   "room": "B",
+   "kind": "booking"
+  },
+  {
+   "date": "2027-01-10",
+   "start": 12.0,
+   "end": 19.0,
+   "room": "A",
+   "kind": "block"
+  },
+  {
+   "date": "2027-01-10",
+   "start": 12.0,
+   "end": 19.0,
+   "room": "B",
+   "kind": "block"
+  },
+  {
+   "date": "2027-01-15",
+   "start": 19.0,
+   "end": 21.0,
+   "room": "A",
+   "kind": "booking"
+  }
+ ],
+ "busyDates": [
+  "2026-12-20",
+  "2026-12-21",
+  "2026-12-22",
+  "2026-12-23",
+  "2026-12-24",
+  "2026-12-25",
+  "2026-12-26",
+  "2026-12-27",
+  "2026-12-28",
+  "2027-01-02",
+  "2027-01-03",
+  "2027-01-06",
+  "2027-01-10",
+  "2027-01-15"
+ ]
 }

@@ -624,6 +624,7 @@
           </div>
         </div>
         <div id="calLastUpdated" aria-live="polite" style="display:none;margin:-4px 0 10px;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums"></div>
+        <div id="calSpecialNotice" style="display:none;margin:-4px 0 10px;font-size:12px;color:var(--dim);line-height:1.6"></div>
         <div id="calDow" style="display:grid;grid-template-columns:repeat(7,1fr)"></div>
         <div id="calGrid" style="display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line);border-radius:0 0 5px 5px;overflow:hidden"><div class="nv-skel" aria-hidden="true" style="grid-column:1/-1;height:280px;border-radius:0 0 5px 5px"></div></div>
         <div id="calEmpty" role="status" aria-live="polite" style="display:none;margin-top:12px;padding:11px 14px;border:1px solid var(--line);border-radius:4px;background:var(--elev);font-size:12.5px;color:var(--dim);line-height:1.6">현재 확인되는 시간이 없습니다.</div>
@@ -1013,7 +1014,7 @@
         var state=(e.kind==='block'?' 예약 불가':' 예약됨');
         var tail=(e.cont==='next'?' · 다음 날로 이어져요':e.cont==='prev'?' · 전날부터 이어진 시간이에요'
                  :e.cont==='both'?' · 전날부터 다음 날까지 이어져요':'');
-        txt.textContent=fmt(e.start)+' - '+fmt(e.end)+state+tail;
+        txt.textContent=(e.kind==='block'&&e.label)?(e.label+' · 예약 불가'+tail):(fmt(e.start)+' - '+fmt(e.end)+state+tail);
         row.appendChild(chip);row.appendChild(txt);list.appendChild(row);
       });
       var hint=document.createElement('div');
@@ -1123,7 +1124,7 @@
   function keyOf(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
   function fmt(h){var hh=Math.floor(h),mm=Math.round((h-hh)*60);return pad(hh)+':'+pad(mm);}
   var dowEl=document.getElementById('calDow'), gridEl=document.getElementById('calGrid'), titleEl=document.getElementById('calTitle');
-  var calEmptyEl=document.getElementById('calEmpty'), calLastUpdatedEl=document.getElementById('calLastUpdated');
+  var calEmptyEl=document.getElementById('calEmpty'), calLastUpdatedEl=document.getElementById('calLastUpdated'), calSpecialNoticeEl=document.getElementById('calSpecialNotice');
   (function(){
     var dows=['일','월','화','수','목','금','토'];
     dows.forEach(function(n,i){var d=document.createElement('div');d.textContent=n;d.style.cssText='text-align:center;font-size:11px;padding:8px 0;color:'+((i===0||i===6)?'var(--dim)':'var(--faint)');dowEl.appendChild(d);});
@@ -1135,10 +1136,47 @@
     src.forEach(function(e){(byDate[e.date]=byDate[e.date]||[]).push(e);});
     Object.keys(byDate).forEach(function(k){byDate[k].sort(function(a,b){return (a.start-b.start)||(a.room<b.room?-1:1);});});
     BYDATE=byDate;
+    // 특수 차단 라벨(kind=block · label)은 연속 날짜를 한 구간으로 묶어 한 줄 안내 + 칸 안 반복 문구 제거.
+    var specialGroups={};
+    src.forEach(function(e){
+      if(e.kind!=='block'||!e.label)return;
+      var rk=(e.room||'A')+'|'+e.label;
+      (specialGroups[rk]=specialGroups[rk]||[]).push(e.date);
+    });
+    var specialRuns=[];
+    Object.keys(specialGroups).forEach(function(rk){
+      var room=rk.slice(0,rk.indexOf('|')), lab=rk.slice(rk.indexOf('|')+1);
+      var dates=[];
+      specialGroups[rk].forEach(function(dt){if(dates.indexOf(dt)<0)dates.push(dt);});
+      dates.sort();
+      var run=null;
+      dates.forEach(function(dt){
+        if(run){
+          var pp=run.end.split('-'), nd=new Date(+pp[0],+pp[1]-1,+pp[2]+1);
+          if(keyOf(nd)===dt){run.end=dt;return;}
+        }
+        run={room:room,label:lab,start:dt,end:dt};specialRuns.push(run);
+      });
+    });
     var now=new Date(), todayKey=keyOf(now);
     var view=new Date(now.getFullYear(),now.getMonth()+monthOffset,1);
     var vy=view.getFullYear(), vm=view.getMonth();
     titleEl.textContent=vy+'. '+pad(vm+1);
+    function mdLabel(k){var p=k.split('-');return (+p[1])+'/'+(+p[2]);}
+    var mStart=keyOf(new Date(vy,vm,1)), mEnd=keyOf(new Date(vy,vm+1,0));
+    var monthRuns=specialRuns.filter(function(r){return r.end>=mStart&&r.start<=mEnd;});
+    if(calSpecialNoticeEl){
+      if(monthRuns.length){
+        calSpecialNoticeEl.textContent=monthRuns.map(function(r){
+          var roomName=r.room==='B'?'B룸':(r.room==='A'?'A룸':r.room+'룸');
+          var range=mdLabel(r.start)===mdLabel(r.end)?mdLabel(r.start):(mdLabel(r.start)+'~'+mdLabel(r.end));
+          return roomName+' '+r.label+' '+range;
+        }).join(' · ');
+        calSpecialNoticeEl.style.display='block';
+      }else{
+        calSpecialNoticeEl.style.display='none';calSpecialNoticeEl.textContent='';
+      }
+    }
     var firstDow=new Date(vy,vm,1).getDay();
     var daysInMonth=new Date(vy,vm+1,0).getDate();
     var totalCells=Math.ceil((firstDow+daysInMonth)/7)*7;
@@ -1186,14 +1224,13 @@
         // 2개였다(대표 지적). 색은 진짜로 갈랐고(--calA/--calB), 여기에 룸 글자를 넣어 색맹·
         // 흑백 인쇄에서도 읽히게 한다. 「예약됨」은 섹션 제목이 '예약 현황'이라 중복 → 자리를 양보.
         var label=(e.room||'A')+'룸';
-        // 2026-08-16: 여러 날에 걸친 «한 일정»(자정 넘긴 예약·여러 날 종일 차단)은 날짜 칸이 갈려
-        //   두 건처럼 보인다. 종전엔 화살표(⇢)를 붙였는데 대표 지시로 **블록 자체를 잇는다** —
-        //   칸의 안쪽 여백까지 늘리고 맞닿는 쪽 모서리를 각지게 해 한 덩어리로 읽히게 한다.
-        //   실제 늘리는 건 styles.css 의 [data-cont] 규칙(모바일 5px 바에도 같이 적용해야 해서
-        //   !important 가 필요하고, 그건 인라인으로는 못 준다).
+        var specialBlock=!!(e.kind==='block'&&e.label);
+        // 주 안에서 이어지는 특수 차단은 첫 칸(일요일 새 주 행 포함)에만 문구를 찍고, 이어지는 칸은
+        // 색 막대만 남긴다 — 00:00-24:00 문구가 날마다 반복돼 한 줄처럼 보이지 않던 문제(2026-12-20).
+        var hideSpecialText=specialBlock&&(e.cont==='prev'||e.cont==='both')&&d.getDay()!==0;
         if(e.cont)ev.setAttribute('data-cont',e.cont);
-        ev.textContent=label+' '+fmt(e.start)+' - '+fmt(e.end)+' ('+durStr+')';
-        ev.title=label+' '+fmt(e.start)+' - '+fmt(e.end)+(e.kind==='block'?' 예약 불가':' 예약됨')
+        ev.textContent=(hideSpecialText?'\u00a0':label+(specialBlock?' '+e.label:' '+fmt(e.start)+' - '+fmt(e.end)+' ('+durStr+')'));
+        ev.title=label+(specialBlock?' '+e.label:' '+fmt(e.start)+' - '+fmt(e.end))+(e.kind==='block'?' 예약 불가':' 예약됨')
                  +(e.cont==='next'?' · 다음 날로 이어짐':e.cont==='prev'?' · 전날부터 이어짐'
                  :e.cont==='both'?' · 전날부터 다음 날까지 이어짐':'');   // 폭이 좁아 잘릴 때 hover 보완
         box.appendChild(ev);

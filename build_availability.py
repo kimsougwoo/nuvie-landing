@@ -30,6 +30,8 @@ GIT = shutil.which("git") or r"C:\Program Files\Git\cmd\git.exe"
 # VEVENT 0건) → 폴링 스냅샷을 안 남기면 지나간 예약은 영구 소실된다. 표시 여부는 아직 미정이라
 # 공개 레포(availability.json)에는 절대 안 넣고, repo 밖 로컬 파일에만 append-only로 쌓는다.
 HISTORY_PATH = r"D:\nuvie_morning\data\availability_history.json"
+# 공개해도 안전한 «특수 차단 문구»만 사람이 적는 설정(차단 캘린더 원문 SUMMARY 는 고객명이 있어 절대 공개하지 않음).
+LABELS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "availability_labels.json")
 
 def load_env(path):
     d = {}
@@ -282,6 +284,42 @@ def merge_events(events):
     return out
 
 
+def load_block_labels(path=None):
+    """공개 특수 차단 문구 설정 로드. 파일이 없거나 형식이 틀리면 빈 목록(라벨만 생략, 차단 자체는 유지)."""
+    p = path or LABELS_PATH
+    try:
+        with open(p, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except FileNotFoundError:
+        return []
+    except Exception as e:  # noqa: BLE001 — 라벨 때문에 예약현황 갱신 전체가 죽으면 안 된다
+        print("  block labels 읽기 실패:", e)
+        return []
+    rules = []
+    for r in (data.get("blocks") if isinstance(data, dict) else []) or []:
+        if not isinstance(r, dict):
+            continue
+        room = str(r.get("room") or "").strip().upper()
+        frm = str(r.get("from") or "").strip()
+        to = str(r.get("to") or "").strip()
+        label = str(r.get("label") or "").strip()
+        if room in ("A", "B") and len(frm) == 10 and len(to) == 10 and label:
+            rules.append({"room": room, "from": frm, "to": to, "label": label[:20]})
+    return rules
+
+
+def apply_block_labels(events, rules):
+    """kind=block 일정 중 설정한 (룸·기간)에만 공개 라벨을 붙인다. 원문 SUMMARY·DESCRIPTION 은 쓰지 않는다."""
+    for e in events or []:
+        if e.get("kind") != "block":
+            continue
+        for r in rules or []:
+            if e.get("room") == r["room"] and r["from"] <= str(e.get("date") or "") <= r["to"]:
+                e["label"] = r["label"]
+                break
+    return events
+
+
 # 공개 availability.json 의 note. 2026-09-28 대표 «휴무는 없습니다. 24시간 365일 운영» —
 #   공개 파일이라 «휴무» 단어를 쓰지 않는다(test_retired_wording_0928.py 가 잠근다).
 NOTE = ("free/busy (아워플레이스 iCal + 차단 캘린더 · 이름 비노출, 시간·룸·종류만). "
@@ -411,6 +449,7 @@ def compute_events(env, today, old_events, problems=None):
     # 오늘~120일(미래)만 + 무료연장(2h 미만) 흡수 + 정렬
     events = [e for e in events if today.isoformat() <= e["date"] <= horizon.isoformat()]
     events = merge_events(events)
+    events = apply_block_labels(events, load_block_labels())
     events.sort(key=lambda e: (e["date"], e["start"], e["room"], e.get("kind") or ""))
     return events, fetched_ok, fetch_failed
 
