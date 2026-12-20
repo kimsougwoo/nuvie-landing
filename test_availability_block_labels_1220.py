@@ -43,9 +43,11 @@ def test_labels_file_is_public_safe_and_current_construction_is_labelled():
 def test_calendar_one_line_label_rendering_contract():
     html = (ROOT / "index.html").read_text(encoding="utf-8")
     assert 'id="calSpecialNotice"' in html
-    assert "hideSpecialText" in html and "specialRuns" in html
-    assert "specialBlock?' '+e.label" in html
+    assert "specialRuns" in html and "specialByDate" in html
+    assert "data-special-bar" in html and "gridEl.appendChild(bar)" in html
     assert "(e.kind==='block'&&e.label)?(e.label+' · 예약 불가'+tail)" in html
-    # 2026-12-20 후속: 칸 경계선에서 끊긴 «막대 여러 개»가 아니라 잇는 한 줄 막대(overflow visible + -8px).
-    assert "cell.style.overflow='visible'" in html
-    assert "ev.style.marginLeft='-8px'" in html and "ev.style.marginRight='-8px'" in html
+    # 2026-12-20: 날짜 칸 사이 경계가 보이지 않는 «하나의» 절대배치 막대 + 자리표시자로 다른 예약 행 유지.
+    assert "if(e.kind==='block'&&e.label){" in html
+    assert "sameRow&&seg.key===spKey" in html
+    css = (ROOT / "styles.css").read_text(encoding="utf-8")
+    assert "#calGrid [data-special-bar]" in css
