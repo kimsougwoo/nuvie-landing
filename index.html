@@ -624,7 +624,7 @@
           </div>
         </div>
         <div id="calLastUpdated" aria-live="polite" style="display:none;margin:-4px 0 10px;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums"></div>
-        <div id="calSpecialNotice" style="display:none;margin:0 0 10px"></div>
+        <div id="calSpecialNotice" style="display:none;margin:-4px 0 10px;font-size:12px;color:var(--dim);line-height:1.6"></div>
         <div id="calDow" style="display:grid;grid-template-columns:repeat(7,1fr)"></div>
         <div id="calGrid" style="display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line);border-radius:0 0 5px 5px;overflow:hidden"><div class="nv-skel" aria-hidden="true" style="grid-column:1/-1;height:280px;border-radius:0 0 5px 5px"></div></div>
         <div id="calEmpty" role="status" aria-live="polite" style="display:none;margin-top:12px;padding:11px 14px;border:1px solid var(--line);border-radius:4px;background:var(--elev);font-size:12.5px;color:var(--dim);line-height:1.6">현재 확인되는 시간이 없습니다.</div>
@@ -1136,7 +1136,7 @@
     src.forEach(function(e){(byDate[e.date]=byDate[e.date]||[]).push(e);});
     Object.keys(byDate).forEach(function(k){byDate[k].sort(function(a,b){return (a.start-b.start)||(a.room<b.room?-1:1);});});
     BYDATE=byDate;
-    // 특수 차단 라벨(kind=block · label): 연속 날짜를 한 구간으로 묶어 달력 칸 «위» 한 줄 막대로 보여준다.
+    // 특수 차단 라벨(kind=block · label)은 연속 날짜를 한 구간으로 묶어 한 줄 안내 + 칸 안 반복 문구 제거.
     var specialGroups={};
     src.forEach(function(e){
       if(e.kind!=='block'||!e.label)return;
@@ -1166,19 +1166,15 @@
     var mStart=keyOf(new Date(vy,vm,1)), mEnd=keyOf(new Date(vy,vm+1,0));
     var monthRuns=specialRuns.filter(function(r){return r.end>=mStart&&r.start<=mEnd;});
     if(calSpecialNoticeEl){
-      calSpecialNoticeEl.innerHTML='';
       if(monthRuns.length){
-        monthRuns.forEach(function(r){
+        calSpecialNoticeEl.textContent=monthRuns.map(function(r){
           var roomName=r.room==='B'?'B룸':(r.room==='A'?'A룸':r.room+'룸');
           var range=mdLabel(r.start)===mdLabel(r.end)?mdLabel(r.start):(mdLabel(r.start)+'~'+mdLabel(r.end));
-          var bar=document.createElement('div');
-          bar.style.cssText='margin-top:4px;padding:7px 10px;border-radius:3px;font-size:12px;line-height:1.4;font-weight:600;color:var(--ink);background:color-mix(in srgb, var(--cal'+(r.room==='B'?'B':'A')+') 26%, transparent)';
-          bar.textContent=roomName+' '+r.label+' '+range;
-          calSpecialNoticeEl.appendChild(bar);
-        });
+          return roomName+' '+r.label+' '+range;
+        }).join(' · ');
         calSpecialNoticeEl.style.display='block';
       }else{
-        calSpecialNoticeEl.style.display='none';
+        calSpecialNoticeEl.style.display='none';calSpecialNoticeEl.textContent='';
       }
     }
     var firstDow=new Date(vy,vm,1).getDay();
@@ -1189,12 +1185,18 @@
     for(var i=0;i<totalCells;i++){
       var d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i);
       var key=keyOf(d), inMonth=d.getMonth()===vm, isToday=key===todayKey;
+      // 2026-09-30 U-11: 이번 달의 지난 날이 흐리지 않아 «비어 있는(예약 가능한) 날»처럼 보였다 → 흐리게.
+      //   (첫 화면 = 이번 달은 08-21 결정대로 유지)
+      //   다른 달 칸의 흐림(.3)은 nvCellIn 애니메이션이 덮어써 한 번도 안 먹었다 — 고치면서, 월말 마지막 줄에 보이는
+      //   «다음 달 앞날»(내일 예약 등)은 흐리면 진행 중 예약을 가리는 셈(08-21 결정 취지)이라 .65 로 약하게, 지난 날만 .45.
       var isPast=inMonth&&key<todayKey, outPast=!inMonth&&key<todayKey;
       var list=byDate[key]||[];
       var cell=document.createElement('div');
       cell.className='cell';
       cell.setAttribute('data-datekey',key);
       cell.style.cssText='min-height:96px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 7px 9px;display:flex;flex-direction:column;gap:3px;overflow:hidden'+(inMonth?(isPast?';opacity:.6;--op:.6':''):(outPast?';opacity:.6;--op:.6':';opacity:.65;--op:.65'))+(isToday?';background:color-mix(in srgb, var(--accent) 9%, transparent)':'');
+      // 선택일 표시는 cssText 대입 «뒤»에 준다 — 앞에 두면 cssText 가 통째로 덮어써 눌린 날 표시가 사라졌다(2026-09-29 실측).
+      //   셀이 overflow:hidden 이라 바깥 outline 은 잘리므로 안쪽으로(offset -2px) 그린다.
       if(key===SELECTED_KEY){cell.style.outline='2px solid var(--accent)';cell.style.outlineOffset='-2px';}
       var num=document.createElement('div');
       num.textContent=d.getDate();
@@ -1202,21 +1204,53 @@
         ?'display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:50%;background:var(--accent);color:var(--onAccent);font-weight:600;font-size:11.5px;font-family:var(--label-font);font-variant-numeric:tabular-nums;align-self:flex-start;flex:none'
         :'font-size:11.5px;color:var(--ink);padding-left:2px;font-family:var(--label-font);font-variant-numeric:tabular-nums;align-self:flex-start';
       cell.appendChild(num);
+      // 특수 차단 막대는 칸 경계선 위로 이어 그린다 — 칸 overflow:hidden 이면 1px 경계마다 끊겨 «막대 여러 개»로 보인다.
+      if(list.some(function(e){return e.kind==='block'&&e.label;})){cell.style.overflow='visible';}
       var box=document.createElement('div');box.style.cssText='display:flex;flex-direction:column;gap:2px;min-width:0';
+      // 2026-08-16: 여러 날에 걸친 일정은 **맨 윗줄**에 놓는다(달력 앱들의 관례).
+      //   옆 칸과 같은 높이에 와야 블록이 실제로 이어져 보이기 때문이다 — 시간순으로만 쌓으면
+      //   어제에서 넘어온 블록(00:00 시작)은 맨 위, 내일로 넘어가는 블록(24:00 끝)은 맨 아래라
+      //   두 칸의 높이가 어긋난다. ⚠️ 한 날에 «넘어옴+넘어감»이 동시에 있으면(드묾) 한쪽은
+      //   여전히 어긋난다 — 주 경계(토→일)에서 칸이 줄바꿈되는 경우와 함께, 그때는 이어짐이
+      //   글자(title·상세 목록)로만 전달된다.
       var ordered=list.slice().sort(function(a,b){
         var ac=a.cont?0:1, bc=b.cont?0:1;
         return ac!==bc?ac-bc:a.start-b.start;
       });
       ordered.forEach(function(e){
-        // 특수 차단은 달력 칸 위 한 줄 막대로만 표시한다(칸마다 반복하지 않음 · 날짜 상세에는 남는다).
-        if(e.kind==='block'&&e.label)return;
         var dur=e.end-e.start, durStr=(dur%1===0?dur:dur.toFixed(1))+'H';
         var ev=document.createElement('div');
         ev.style.cssText='font-size:12px;line-height:1.45;border-radius:3px;padding:2px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums;'+(ROOM[e.room]||ROOM.A);
+        // 2026-08-04: 종전 문구는 "12:00 - 15:00 (3H) 예약됨" 으로 **룸이 어디에도 없었다** —
+        // 구분이 오직 색뿐이라 색만으로 정보를 전달하는 셈(WCAG 1.4.1)이었고, 그 색마저 회색
+        // 2개였다(대표 지적). 색은 진짜로 갈랐고(--calA/--calB), 여기에 룸 글자를 넣어 색맹·
+        // 흑백 인쇄에서도 읽히게 한다. 「예약됨」은 섹션 제목이 '예약 현황'이라 중복 → 자리를 양보.
         var label=(e.room||'A')+'룸';
+        var specialBlock=!!(e.kind==='block'&&e.label);
+        // 주 안에서 이어지는 특수 차단은 첫 칸(일요일 새 주 행 포함)에만 문구를 찍고, 이어지는 칸은
+        // 색 막대만 남긴다 — 00:00-24:00 문구가 날마다 반복돼 한 줄처럼 보이지 않던 문제(2026-12-20).
+        var hideSpecialText=specialBlock&&(e.cont==='prev'||e.cont==='both')&&d.getDay()!==0;
         if(e.cont)ev.setAttribute('data-cont',e.cont);
-        ev.textContent=label+' '+fmt(e.start)+' - '+fmt(e.end)+' ('+durStr+')';
-        ev.title=label+' '+fmt(e.start)+' - '+fmt(e.end)+(e.kind==='block'?' 예약 불가':' 예약됨')
+        if(specialBlock){
+          // 연속 막대(2026-12-20 대표: «일자별 사이사이 아직 보여요»): 반투명 배경이라 칸 경계선이
+          // 비쳐 보이던 문제 → 불투명 배경 + 경계선 위 레이어(position:relative;z-index)로
+          // 칸 경계를 1px 넘겨(±8px) 이어 그린다. 절대배치는 롤백했고 쓰지 않는다.
+          ev.style.border='0';
+          ev.style.position='relative';
+          ev.style.zIndex='2';
+          ev.style.background='color-mix(in srgb, var(--cal'+(e.room==='B'?'B':'A')+') 26%, var(--bg))';
+          var rowStartCont=(e.cont==='prev'||e.cont==='both')&&d.getDay()!==0;
+          if(rowStartCont){
+            ev.style.marginLeft='-8px';
+            ev.style.borderTopLeftRadius='0';ev.style.borderBottomLeftRadius='0';
+          }
+          if(e.cont==='next'||e.cont==='both'){
+            ev.style.marginRight='-8px';
+            ev.style.borderTopRightRadius='0';ev.style.borderBottomRightRadius='0';
+          }
+        }
+        ev.textContent=(hideSpecialText?'\u00a0':label+(specialBlock?' '+e.label:' '+fmt(e.start)+' - '+fmt(e.end)+' ('+durStr+')'));
+        ev.title=label+(specialBlock?' '+e.label:' '+fmt(e.start)+' - '+fmt(e.end))+(e.kind==='block'?' 예약 불가':' 예약됨')
                  +(e.cont==='next'?' · 다음 날로 이어짐':e.cont==='prev'?' · 전날부터 이어짐'
                  :e.cont==='both'?' · 전날부터 다음 날까지 이어짐':'');   // 폭이 좁아 잘릴 때 hover 보완
         box.appendChild(ev);
@@ -1225,7 +1259,6 @@
       gridEl.appendChild(cell);
     }
   }
-
   document.getElementById('calPrev').addEventListener('click',function(){monthOffset--;renderCal();});
   document.getElementById('calNext').addEventListener('click',function(){monthOffset++;renderCal();});
   document.getElementById('calToday').addEventListener('click',function(){monthOffset=0;renderCal();});

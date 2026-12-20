@@ -43,12 +43,13 @@ def test_labels_file_is_public_safe_and_current_construction_is_labelled():
 def test_calendar_one_line_label_rendering_contract():
     html = (ROOT / "index.html").read_text(encoding="utf-8")
     assert 'id="calSpecialNotice"' in html
-    assert "specialRuns" in html
-    # 2026-12-20 대표: 절대배치 오버레이 롤백 — 특수 차단은 달력 칸 «위» 한 줄 막대(calSpecialNotice)로만.
-    assert "data-special-bar" not in html
-    assert "position:absolute" not in html[html.index("function renderCal"):html.index("document.getElementById('calPrev')")]
-    assert "if(e.kind==='block'&&e.label)return;" in html
+    assert "hideSpecialText" in html and "specialRuns" in html
+    assert "specialBlock?' '+e.label" in html
     assert "(e.kind==='block'&&e.label)?(e.label+' · 예약 불가'+tail)" in html
-    assert "calSpecialNoticeEl.appendChild(bar)" in html
-    css = (ROOT / "styles.css").read_text(encoding="utf-8")
-    assert "data-special-bar" not in css
+    # 2026-12-20 후속: 칸 경계선에서 끊긴 «막대 여러 개»가 아니라 잇는 한 줄 막대(overflow visible + -8px).
+    assert "cell.style.overflow='visible'" in html
+    assert "ev.style.marginLeft='-8px'" in html and "ev.style.marginRight='-8px'" in html
+    # 2026-12-20 대표: 절대배치 롤백 · 반투명이라 비치던 칸 경계선 제거 → 불투명 배경 + 경계선 위 레이어.
+    assert "ev.style.position='relative'" in html and "ev.style.zIndex='2'" in html
+    assert "position:absolute" not in html[html.index("function renderCal"):html.index("document.getElementById('calPrev')")]
+    assert "26%, var(--bg))" in html and "26%, transparent)" not in html[html.index("if(specialBlock){"):html.index("ev.textContent=(hideSpecialText")]
