@@ -624,7 +624,7 @@
           </div>
         </div>
         <div id="calLastUpdated" aria-live="polite" style="display:none;margin:-4px 0 10px;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums"></div>
-        <div id="calSpecialNotice" style="display:none;margin:-4px 0 10px;font-size:12px;color:var(--dim);line-height:1.6"></div>
+        <div id="calSpecialNotice" style="display:none;margin:0 0 10px"></div>
         <div id="calDow" style="display:grid;grid-template-columns:repeat(7,1fr)"></div>
         <div id="calGrid" style="display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line);border-radius:0 0 5px 5px;overflow:hidden"><div class="nv-skel" aria-hidden="true" style="grid-column:1/-1;height:280px;border-radius:0 0 5px 5px"></div></div>
         <div id="calEmpty" role="status" aria-live="polite" style="display:none;margin-top:12px;padding:11px 14px;border:1px solid var(--line);border-radius:4px;background:var(--elev);font-size:12.5px;color:var(--dim);line-height:1.6">현재 확인되는 시간이 없습니다.</div>
@@ -1136,13 +1136,12 @@
     src.forEach(function(e){(byDate[e.date]=byDate[e.date]||[]).push(e);});
     Object.keys(byDate).forEach(function(k){byDate[k].sort(function(a,b){return (a.start-b.start)||(a.room<b.room?-1:1);});});
     BYDATE=byDate;
-    // 특수 차단 라벨(kind=block · label): 연속 날짜를 한 구간으로 묶어 한 줄 안내 + 주 행 단위 연속 막대 오버레이.
-    var specialGroups={}, specialByDate={};
+    // 특수 차단 라벨(kind=block · label): 연속 날짜를 한 구간으로 묶어 달력 칸 «위» 한 줄 막대로 보여준다.
+    var specialGroups={};
     src.forEach(function(e){
       if(e.kind!=='block'||!e.label)return;
       var rk=(e.room||'A')+'|'+e.label;
       (specialGroups[rk]=specialGroups[rk]||[]).push(e.date);
-      specialByDate[e.date]={room:(e.room||'A'),label:e.label};
     });
     var specialRuns=[];
     Object.keys(specialGroups).forEach(function(rk){
@@ -1167,15 +1166,19 @@
     var mStart=keyOf(new Date(vy,vm,1)), mEnd=keyOf(new Date(vy,vm+1,0));
     var monthRuns=specialRuns.filter(function(r){return r.end>=mStart&&r.start<=mEnd;});
     if(calSpecialNoticeEl){
+      calSpecialNoticeEl.innerHTML='';
       if(monthRuns.length){
-        calSpecialNoticeEl.textContent=monthRuns.map(function(r){
+        monthRuns.forEach(function(r){
           var roomName=r.room==='B'?'B룸':(r.room==='A'?'A룸':r.room+'룸');
           var range=mdLabel(r.start)===mdLabel(r.end)?mdLabel(r.start):(mdLabel(r.start)+'~'+mdLabel(r.end));
-          return roomName+' '+r.label+' '+range;
-        }).join(' · ');
+          var bar=document.createElement('div');
+          bar.style.cssText='margin-top:4px;padding:7px 10px;border-radius:3px;font-size:12px;line-height:1.4;font-weight:600;color:var(--ink);background:color-mix(in srgb, var(--cal'+(r.room==='B'?'B':'A')+') 26%, transparent)';
+          bar.textContent=roomName+' '+r.label+' '+range;
+          calSpecialNoticeEl.appendChild(bar);
+        });
         calSpecialNoticeEl.style.display='block';
       }else{
-        calSpecialNoticeEl.style.display='none';calSpecialNoticeEl.textContent='';
+        calSpecialNoticeEl.style.display='none';
       }
     }
     var firstDow=new Date(vy,vm,1).getDay();
@@ -1183,8 +1186,6 @@
     var totalCells=Math.ceil((firstDow+daysInMonth)/7)*7;
     var start=new Date(vy,vm,1-firstDow);
     gridEl.innerHTML='';
-    gridEl.style.position='relative';
-    var cellsInOrder=[];
     for(var i=0;i<totalCells;i++){
       var d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i);
       var key=keyOf(d), inMonth=d.getMonth()===vm, isToday=key===todayKey;
@@ -1207,15 +1208,8 @@
         return ac!==bc?ac-bc:a.start-b.start;
       });
       ordered.forEach(function(e){
-        if(e.kind==='block'&&e.label){
-          // 특수 차단은 칸마다 따로 그리지 않고 아래에서 주 행 단위 한 줄 오버레이로 그린다.
-          //   다른 예약과 같은 칸에 있어도 한 줄 자리를 비워 두기 위한 자리표시자.
-          var ph=document.createElement('div');
-          ph.style.cssText='font-size:12px;line-height:1.45;padding:2px 6px;visibility:hidden';
-          ph.textContent='\u00a0';
-          box.appendChild(ph);
-          return;
-        }
+        // 특수 차단은 달력 칸 위 한 줄 막대로만 표시한다(칸마다 반복하지 않음 · 날짜 상세에는 남는다).
+        if(e.kind==='block'&&e.label)return;
         var dur=e.end-e.start, durStr=(dur%1===0?dur:dur.toFixed(1))+'H';
         var ev=document.createElement('div');
         ev.style.cssText='font-size:12px;line-height:1.45;border-radius:3px;padding:2px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums;'+(ROOM[e.room]||ROOM.A);
@@ -1229,35 +1223,7 @@
       });
       cell.appendChild(box);
       gridEl.appendChild(cell);
-      cellsInOrder.push(cell);
     }
-    // 특수 차단 막대: 같은 주 행에서 연속되는 날짜를 «하나의» 절대배치 막대로 그린다(칸 경계·테두리 없음).
-    var segs=[], seg=null, prevCell=null;
-    cellsInOrder.forEach(function(cell){
-      var dk=cell.getAttribute('data-datekey'), sp=specialByDate[dk];
-      var sameRow=!!(prevCell&&prevCell.offsetTop===cell.offsetTop);
-      var spKey=sp?(sp.room+'|'+sp.label):null;
-      if(sp){
-        if(seg&&sameRow&&seg.key===spKey){seg.endCell=cell;}
-        else{
-          if(seg)segs.push(seg);
-          seg={key:spKey,room:sp.room,label:sp.label,startCell:cell,endCell:cell};
-        }
-      }else if(seg){segs.push(seg);seg=null;}
-      prevCell=cell;
-    });
-    if(seg)segs.push(seg);
-    segs.forEach(function(sg){
-      var sc=sg.startCell, ec=sg.endCell, sb=sc.children[1];
-      if(!sb)return;
-      var left=sc.offsetLeft+7, right=ec.offsetLeft+ec.offsetWidth-7;
-      var top=sc.offsetTop+sb.offsetTop;
-      var bar=document.createElement('div');
-      bar.setAttribute('data-special-bar','1');
-      bar.style.cssText='position:absolute;left:'+left+'px;top:'+top+'px;width:'+Math.max(0,right-left)+'px;height:21px;display:flex;align-items:center;padding:0 6px;border-radius:3px;font-size:12px;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box;pointer-events:none;z-index:3;background:color-mix(in srgb, var(--cal'+(sg.room==='B'?'B':'A')+') 26%, transparent);color:var(--ink)';
-      bar.textContent=(sg.room==='B'?'B룸':(sg.room==='A'?'A룸':sg.room+'룸'))+' '+sg.label;
-      gridEl.appendChild(bar);
-    });
   }
 
   document.getElementById('calPrev').addEventListener('click',function(){monthOffset--;renderCal();});
