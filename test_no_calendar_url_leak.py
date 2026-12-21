@@ -92,13 +92,24 @@ def test_availability_json_has_no_text_fields():
     한 파일로 못 묶는다). 필드를 늘리면 «양쪽 다» 고칠 것 — 2026-08-16 에 `cont` 를 더하면서
     홈 쪽만 고쳐 여기서 빨간불이 났다. 늘리는 필드는 **텍스트가 아닌 열거값**이어야 한다
     (`cont` 는 next/prev/both 세 값뿐이라 개인정보가 실릴 자리가 없다).
+    ⚠️ 2026-12-21: 그 레포는 이 폴더 밖이라 여기서 못 고친다 — `label` 을 더할 때
+    양쪽 허용목록을 같은 세션에서 맞추는 것을 잊지 말 것.
     """
     import json
     data = json.loads((ROOT / "availability.json").read_text(encoding="utf-8"))
-    allowed = {"date", "start", "end", "room", "kind", "cont"}
+    allowed = {"date", "start", "end", "room", "kind", "cont", "label"}
     for e in data.get("events") or []:
         assert set(e) <= allowed, f"허용되지 않은 필드: {set(e) - allowed}"
     # `cont` 는 열거값만 — 자유 문자열이 되면 그 자리로 뭐든 샐 수 있다.
     for e in data.get("events") or []:
         if "cont" in e:
             assert e["cont"] in ("next", "prev", "both"), f"cont 가 열거값이 아니다: {e['cont']!r}"
+    # 2026-12-20 특수 차단 라벨: `label` 은 kind=='block' 이벤트에만 붙고(모사 =
+    # test_availability_block_labels_1220.py), 값은 availability_labels.json 의 blocks 에
+    # 설정된 label 집합 안에 있어야 한다 — «열거값» 요지 유지(자유 문자열 방지).
+    labels_cfg = json.loads((ROOT / "availability_labels.json").read_text(encoding="utf-8"))
+    label_values = {b.get("label") for b in (labels_cfg.get("blocks") or []) if b.get("label")}
+    for e in data.get("events") or []:
+        if "label" in e:
+            assert e.get("kind") == "block", f"예약 이벤트에 차단 라벨이 섞였다: {e!r}"
+            assert e["label"] in label_values, f"label 이 설정값이 아니다: {e['label']!r}"
