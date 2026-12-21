@@ -1,28 +1,15 @@
 {
-  "updated": "2026-12-20T10:35:02.885873+09:00",
+  "updated": "2026-12-21T19:31:24.899704+09:00",
   "note": "free/busy · 이름 비노출 · 참고용, 예약 확정은 아워플레이스",
   "events": [
-    {
-      "date": "2026-12-20",
-      "start": 13.0,
-      "end": 15.0,
-      "room": "A",
-      "kind": "booking"
-    },
-    {
-      "date": "2026-12-20",
-      "start": 14.0,
-      "end": 16.0,
-      "room": "B",
-      "kind": "booking"
-    },
     {
       "date": "2026-12-21",
       "start": 1.0,
       "end": 24.0,
       "room": "B",
       "kind": "block",
-      "cont": "next"
+      "cont": "next",
+      "label": "공사"
     },
     {
       "date": "2026-12-22",
@@ -30,7 +17,8 @@
       "end": 24.0,
       "room": "B",
       "kind": "block",
-      "cont": "both"
+      "cont": "both",
+      "label": "공사"
     },
     {
       "date": "2026-12-23",
@@ -38,7 +26,8 @@
       "end": 24.0,
       "room": "B",
       "kind": "block",
-      "cont": "both"
+      "cont": "both",
+      "label": "공사"
     },
     {
       "date": "2026-12-24",
@@ -46,7 +35,8 @@
       "end": 24.0,
       "room": "B",
       "kind": "block",
-      "cont": "both"
+      "cont": "both",
+      "label": "공사"
     },
     {
       "date": "2026-12-25",
@@ -54,7 +44,15 @@
       "end": 24.0,
       "room": "B",
       "kind": "block",
-      "cont": "both"
+      "cont": "both",
+      "label": "공사"
+    },
+    {
+      "date": "2026-12-26",
+      "start": 12.0,
+      "end": 15.0,
+      "room": "A",
+      "kind": "booking"
     },
     {
       "date": "2026-12-26",
@@ -69,7 +67,8 @@
       "end": 24.0,
       "room": "B",
       "kind": "block",
-      "cont": "both"
+      "cont": "both",
+      "label": "공사"
     },
     {
       "date": "2026-12-27",
@@ -84,7 +83,8 @@
       "end": 24.0,
       "room": "B",
       "kind": "block",
-      "cont": "both"
+      "cont": "both",
+      "label": "공사"
     },
     {
       "date": "2026-12-28",
@@ -92,7 +92,8 @@
       "end": 23.916666666666668,
       "room": "B",
       "kind": "block",
-      "cont": "prev"
+      "cont": "prev",
+      "label": "공사"
     },
     {
       "date": "2027-01-02",
@@ -138,7 +139,6 @@
     }
   ],
   "busyDates": [
-    "2026-12-20",
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
