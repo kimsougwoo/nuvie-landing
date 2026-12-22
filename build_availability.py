@@ -32,6 +32,9 @@ GIT = shutil.which("git") or r"C:\Program Files\Git\cmd\git.exe"
 HISTORY_PATH = r"D:\nuvie_morning\data\availability_history.json"
 # 공개해도 안전한 «특수 차단 문구»만 사람이 적는 설정(차단 캘린더 원문 SUMMARY 는 고객명이 있어 절대 공개하지 않음).
 LABELS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "availability_labels.json")
+# 공개 availability.json 이벤트에 허용되는 필드 — 단일 정본. 랜딩·엔진 테스트가 모두 이 상수를 참조한다
+# (2026-08-16 cont · 2026-12-21 label 처럼 두 테스트의 사본 허용목록이 따로 놀던 드리프트 차단).
+PUBLIC_EVENT_FIELDS = frozenset({"date", "start", "end", "room", "kind", "cont", "label"})
 
 def load_env(path):
     d = {}
