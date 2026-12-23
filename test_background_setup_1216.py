@@ -148,7 +148,7 @@ def test_background_setup_copy_and_layout_css():
     assert "블랙호리존과 동양풍존에서 연출을 골라 보세요." in html
     assert 'class="setup-free"' not in html
     assert "맞춤 세팅과 신규 배경 제작" not in html
-    assert '<p class="setup-notice">2027년 1월 1일부터 유료 운영합니다.<br>템플릿 1개 48,000원 · 2개 이상 템플릿당 40,000원<br>대관료는 별도입니다.</p>' in html
+    assert '<p class="setup-notice">2027년 1월 1일부터 배경 세팅 템플릿 이용 요금이 적용됩니다.<br>템플릿 1개 48,000원 · 2개 이상 템플릿당 40,000원<br>대관료는 별도입니다.</p>' in html
     assert "2026년 12월 31일 이전 이용분" not in html
     assert "템플릿 1개는 48,000원<br>2개 이상은 템플릿당 40,000원(2개 80,000원) 입니다." in html
     assert '<p class="setup-install">세팅 약 30분·철거 약 15분이 템플릿마다 소요되며<br>이 시간은 예약 시간에 포함됩니다.</p>' in html
@@ -251,7 +251,7 @@ def test_background_setup_structured_data_and_llms():
     assert "48,000원" in service["description"] and "대관료는 별도" in service["description"]
     llms = _read("llms.txt")
     assert "[배경 세팅](https://www.nuviestudio.com/background-setup)" in llms
-    assert "템플릿 1개 48,000원, 2개 이상은 템플릿당 40,000원(2개 80,000원). 2027년 1월 1일부터 유료 운영하며 대관료는 별도입니다." in llms
+    assert "템플릿 1개 48,000원, 2개 이상은 템플릿당 40,000원(2개 80,000원). 2027년 1월 1일부터 이용 요금이 적용되며 대관료는 별도입니다." in llms
     bg = llms[llms.index("## 배경 세팅"):llms.index("## 자주 묻는 질문")]
     assert "맞춤 세팅과 신규 배경 제작" not in bg
     assert "2시간 예약은 템플릿 1개, 3시간 이상 예약은 템플릿 2개까지 권장하며 3개 이상은 예약 전 문의해 주세요." in bg
@@ -263,20 +263,31 @@ def test_home_popup_setup_notice_present_and_current():
     html = _read("index.html").replace("\xa0", " ").replace("\u2060", "")
     for s in (
         'id="setupNoticePopup"',
+        "NOTICE · 2027.1.1 적용",
         "배경 세팅 템플릿 이용 안내",
-        "2027년 1월 1일부터 배경 세팅 템플릿을 유료로 운영합니다.",
+        "2027년 1월 1일부터 운영 중인 배경 세팅 템플릿을 아래 이용 요금으로 이용하실 수 있습니다.",
+        "템플릿 1개",
         "48,000원",
-        "템플릿당 40,000원 (2개 80,000원)",
+        "템플릿 2개",
+        "80,000원 (템플릿당 40,000원)",
+        "템플릿 3개 이상",
+        "예약 전 문의",
+        "대관료",
         "2시간 예약은 템플릿 1개, 3시간 이상 예약은 템플릿 2개까지 권장합니다.",
         "세팅 약 30분·철거 약 15분이 템플릿마다 소요되며",
         "예약 시간에 포함됩니다.",
+        "2시간 예약 시 실제 촬영 시간은 약 1시간 15분입니다.",
+        "배경 세팅 템플릿 보기",
         'href="/background-setup"',
         "setupNoticeClose2",
+        "sessionStorage",
+        "setTimeout(openPopup,6000)",
     ):
         assert s in html, s
     start = html.index('id="setupNoticePopup"')
     popup = html[start:html.index("</script>", start) + len("</script>")]
-    for forbidden in ("쿠폰", "자사몰", "오픈일", "맞춤 세팅"):
+    for forbidden in ("유료", "쿠폰", "자사몰", "오픈일", "맞춤 세팅"):
         assert forbidden not in popup, forbidden
     css = _read("styles.css")
     assert ".nv-popup{" in css and ".nv-popup[hidden]{display:none}" in css
+    assert ".nv-popup-actions{flex-direction:column}" in css

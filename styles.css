@@ -745,3 +745,4 @@ body{word-break:keep-all;overflow-wrap:break-word}
 .nv-popup-link{background:var(--btnBg);color:var(--btnFg);border:1px solid var(--btnBg);flex:1}
 .nv-popup-btn{background:transparent;color:var(--ink);border:1px solid var(--line2)}
 @media(max-width:480px){.nv-popup-panel{padding:26px 20px 20px}.nv-popup-list > div{flex-direction:column;gap:2px}.nv-popup-list dd{text-align:left}}
+@media(max-width:480px){.nv-popup-actions{flex-direction:column}.nv-popup-link,.nv-popup-btn{width:100%}}
