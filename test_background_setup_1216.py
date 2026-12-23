@@ -276,7 +276,6 @@ def test_home_popup_setup_notice_present_and_current():
         "2시간 예약은 템플릿 1개, 3시간 이상 예약은 템플릿 2개까지 권장합니다.",
         "세팅 약 30분·철거 약 15분이 템플릿마다 소요되며",
         "예약 시간에 포함됩니다.",
-        "2시간 예약 시 실제 촬영 시간은 약 1시간 15분입니다.",
         "배경 세팅 템플릿 보기",
         'href="/background-setup"',
         "setupNoticeClose2",
@@ -286,7 +285,7 @@ def test_home_popup_setup_notice_present_and_current():
         assert s in html, s
     start = html.index('id="setupNoticePopup"')
     popup = html[start:html.index("</script>", start) + len("</script>")]
-    for forbidden in ("유료", "쿠폰", "자사몰", "오픈일", "맞춤 세팅"):
+    for forbidden in ("유료", "쿠폰", "자사몰", "오픈일", "맞춤 세팅", "1시간 15분"):
         assert forbidden not in popup, forbidden
     css = _read("styles.css")
     assert ".nv-popup{" in css and ".nv-popup[hidden]{display:none}" in css
