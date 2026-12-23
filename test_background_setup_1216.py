@@ -255,6 +255,7 @@ def test_background_setup_structured_data_and_llms():
     bg = llms[llms.index("## 배경 세팅"):llms.index("## 자주 묻는 질문")]
     assert "맞춤 세팅과 신규 배경 제작" not in bg
     assert "2시간 예약은 템플릿 1개, 3시간 이상 예약은 템플릿 2개까지 권장하며 3개 이상은 예약 전 문의해 주세요." in bg
+    assert "1시간 15분" not in html and "1시간 15분" not in bg
     for forbidden in ("자사몰", "프리미엄", "사이클로라마", "유일", "가성비", "프라이빗", "쿠폰"):
         assert forbidden not in html and forbidden not in bg, forbidden
 
