@@ -88,15 +88,16 @@ GUIDE = (
     '      <section class="setup-guide" id="setup-inquiry" aria-labelledby="setup-guide-title">\n'
     '        <div class="setup-wrap setup-guide-grid">\n'
     '          <div class="setup-guide-copy">\n'
-    '            <h2 id="setup-guide-title">원하는 배경이 있나요?</h2>\n'
-    '            <p>문의해 주신 내용을 바탕으로 보유 중인 소품으로 시안을 준비해 보내드립니다.</p>\n'
-    '            <p>보내드린 시안을 확인해 주신 뒤 추가로 원하시는 사항이 없으시면, 예약 당일 이용 시간 안에 설치와 철거까지 진행해 드립니다.</p>\n'
-    '            <p class="setup-install">설치·철거 시간도 예약 시간에 포함됩니다.</p>\n'
-    '            <p class="setup-help">연출 예시는 참고용이며, 실제 세팅은 촬영 컨셉과 현장 상황에 따라 달라질 수 있습니다. 원하는 컨셉은 예약 전에 아워플레이스 메시지로 확인해 주세요.</p>\n'
+    '            <h2 id="setup-guide-title">이용 요금과 진행 방식</h2>\n'
+    '            <p>완성된 배경 세팅 템플릿만 운영합니다. 맞춤 세팅과 신규 배경 제작은 진행하지 않습니다.</p>\n'
+    '            <p>템플릿 이용료는 대관료와 별도입니다. 템플릿 1개는 48,000원, 2개 이상은 템플릿당 40,000원(2개 80,000원)입니다. 3개 이상은 예약 전에 먼저 문의해 주세요.</p>\n'
+    '            <p class="setup-install">세팅 약 30분·철거 약 15분이 템플릿마다 소요되며, 이 시간은 예약 시간에 포함됩니다.</p>\n'
+    '            <p>2시간 예약은 템플릿 1개, 3시간 이상 예약은 템플릿 2개까지 권장합니다. 템플릿 수는 결제하신 이용 시간을 기준으로 합니다.</p>\n'
+    '            <p class="setup-help">2시간 예약 시 실제 촬영 시간은 약 1시간 15분입니다. 연출 예시는 참고용이며, 세팅·철거 시간은 현장 상황에 따라 달라질 수 있습니다. 이용할 템플릿은 예약 전에 아워플레이스 메시지로 알려 주세요.</p>\n'
     '          </div>\n'
     '          <div class="setup-guide-spec">\n'
-    '            <p class="setup-format"><b>문의 형식</b> 캐릭터명(버전/이미지 첨부) / A룸 / 동양풍존·블랙호리존 중 선택</p>\n'
-    '            <p class="setup-example">예: 000 캐릭터 00버전 (이미지 첨부) / A룸 / 동양풍존 선택</p>\n'
+    '            <p class="setup-format"><b>예약 기준</b> 2시간 예약: 템플릿 1개 / 3시간 이상 예약: 템플릿 2개까지 권장 / 3개 이상: 예약 전 문의</p>\n'
+    '            <p class="setup-example">예: 3시간 예약 · 템플릿 2개 선택 시 템플릿 이용료 80,000원 (대관료 별도)</p>\n'
     '            <a class="btn setup-cta" href="/#availability">빈 시간 보기 &rarr;</a>\n'
     '          </div>\n'
     '        </div>\n'
@@ -150,7 +151,7 @@ def build_jsonld(zones):
             "@id": url + "#service",
             "name": "A룸 배경 세팅 템플릿 · 누비 스튜디오",
             "serviceType": "코스프레 스튜디오 배경 세팅",
-            "description": "A룸의 블랙호리존·동양풍존 배경 세팅 템플릿. 문의해 주신 내용을 바탕으로 보유 중인 소품으로 시안을 준비해 보내드리며, 현재 12월을 마지막으로 무료로 진행 중입니다. 1월부터는 유료로 전환됩니다.",
+            "description": "A룸의 블랙호리존·동양풍존 배경 세팅 템플릿. 템플릿 1개 48,000원, 2개 이상은 템플릿당 40,000원(2개 80,000원). 2027년 1월 1일부터 유료 운영하며 대관료는 별도입니다.",
             "url": url,
             "image": ["https://www.nuviestudio.com/img/setup/cherry.jpg",
                       "https://www.nuviestudio.com/img/galA-1001-7-wide.jpg",
@@ -194,20 +195,20 @@ HEAD = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0B0C">
 <title>배경 세팅 · A룸 연출 템플릿 — 누비 스튜디오</title>
-<meta name="description" content="A룸의 블랙호리존·동양풍존 배경 세팅 템플릿. 문의해 주신 내용을 바탕으로 보유 중인 소품으로 시안을 준비해 보내드리며, 현재 12월을 마지막으로 무료로 진행 중입니다. 1월부터는 유료로 전환됩니다.">
+<meta name="description" content="A룸의 블랙호리존·동양풍존 배경 세팅 템플릿. 템플릿 1개 48,000원, 2개 이상은 템플릿당 40,000원(2개 80,000원). 2027년 1월 1일부터 유료 운영하며 대관료는 별도입니다.">
 <link rel="canonical" href="https://www.nuviestudio.com/background-setup">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="누비 스튜디오 NUVIE STUDIO">
 <meta property="og:title" content="배경 세팅 — 누비 스튜디오">
-<meta property="og:description" content="문의해 주신 내용을 바탕으로 보유 중인 소품으로 시안을 준비해 보내드립니다. 현재 12월을 마지막으로 무료로 진행 중이며, 1월부터는 유료로 전환됩니다.">
+<meta property="og:description" content="A룸의 블랙호리존·동양풍존 배경 세팅 템플릿. 템플릿 1개 48,000원, 2개 이상은 템플릿당 40,000원(2개 80,000원). 2027년 1월 1일부터 유료 운영하며 대관료는 별도입니다.">
 <meta property="og:url" content="https://www.nuviestudio.com/background-setup">
 <meta property="og:image" content="https://www.nuviestudio.com/img/setup/cherry.jpg">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@nuvie_studio">
 <meta name="twitter:title" content="배경 세팅 — 누비 스튜디오">
-<meta name="twitter:description" content="문의해 주신 내용을 바탕으로 보유 중인 소품으로 시안을 준비해 보내드립니다. 현재 12월을 마지막으로 무료로 진행 중이며, 1월부터는 유료로 전환됩니다.">
+<meta name="twitter:description" content="A룸의 블랙호리존·동양풍존 배경 세팅 템플릿. 템플릿 1개 48,000원, 2개 이상은 템플릿당 40,000원(2개 80,000원). 2027년 1월 1일부터 유료 운영하며 대관료는 별도입니다.">
 <meta name="twitter:image" content="https://www.nuviestudio.com/img/setup/cherry.jpg">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="stylesheet" href="/fonts.css">
@@ -250,8 +251,8 @@ HEAD = """<!DOCTYPE html>
           <p class="setup-crumb"><a href="/">누비 스튜디오</a><span aria-hidden="true">/</span>배경 세팅</p>
           <h1>배경 세팅</h1>
           <p class="setup-lead">소품과 천, 가구를 옮겨 장면에 맞게 꾸민 A룸 배경 세팅입니다. 블랙호리존과 동양풍존에서 연출을 골라 보세요.</p>
-          <p class="setup-free">현재는 무료로 진행 중이며, 문의해 주신 내용을 바탕으로 보유 중인 소품으로 시안을 준비해 보내드립니다.</p>
-          <p class="setup-notice">현재 12월을 마지막으로 무료로 진행 중이며, 1월부터는 유료로 전환됩니다.</p>
+          <p class="setup-free">완성된 배경 세팅 템플릿만 운영하며, 맞춤 세팅과 신규 배경 제작은 진행하지 않습니다.</p>
+          <p class="setup-notice">2027년 1월 1일부터 템플릿 1개 48,000원·2개 이상 템플릿당 40,000원으로 유료 운영합니다. 대관료는 별도이며, 2026년 12월 31일 이전 이용분은 기존 무료 기준입니다.</p>
           <nav class="setup-jump" aria-label="존 바로가기">
 {{JUMPS}}
           </nav>

@@ -113,7 +113,7 @@ def test_setup_gallery_is_editorial_index_without_cards_or_rail():
     assert 'class="setup-thumb"' not in html
     assert html.count('class="setup-format"') == 1
     assert html.count('class="setup-example"') == 1
-    assert 'class="setup-format"><b>문의 형식</b>' in html
+    assert 'class="setup-format"><b>예약 기준</b>' in html
     assert html.count('class="setup-hero"') == 1
     assert html.count('class="setup-hero-photo"') == 1
     assert "📍" not in html
@@ -126,7 +126,7 @@ def test_setup_gallery_is_editorial_index_without_cards_or_rail():
     assert 'class="setup-format"' in guide
     assert 'class="setup-example"' in guide
     assert 'href="/#availability"' in guide
-    assert "<h2 id=\"setup-guide-title\">원하는 배경이 있나요?</h2>" in guide
+    assert "<h2 id=\"setup-guide-title\">이용 요금과 진행 방식</h2>" in guide
     grid = re.search(
         r'<section class="setup-zone" id="setup-black-horizon">.*?<div class="setup-index">(.*?)</div>\s*</section>',
         html, re.S).group(1)
@@ -146,13 +146,14 @@ def test_background_setup_copy_and_layout_css():
     html = _read("background-setup.html")
     assert "소품과 천, 가구를 옮겨 장면에 맞게 꾸민 A룸 배경 세팅입니다." in html
     assert "블랙호리존과 동양풍존에서 연출을 골라 보세요." in html
-    assert '<p class="setup-free">현재는 무료로 진행 중이며, 문의해 주신 내용을 바탕으로 보유 중인 소품으로 시안을 준비해 보내드립니다.</p>' in html
-    assert '<p class="setup-notice">현재 12월을 마지막으로 무료로 진행 중이며, 1월부터는 유료로 전환됩니다.</p>' in html
-    assert "<p>문의해 주신 내용을 바탕으로 보유 중인 소품으로 시안을 준비해 보내드립니다.</p>" in html
-    assert "보내드린 시안을 확인해 주신 뒤 추가로 원하시는 사항이 없으시면, 예약 당일 이용 시간 안에 설치와 철거까지 진행해 드립니다." in html
-    assert '<p class="setup-install">설치·철거 시간도 예약 시간에 포함됩니다.</p>' in html
-    assert "캐릭터명(버전/이미지 첨부) / A룸 / 동양풍존·블랙호리존 중 선택" in html
-    assert "예: 000 캐릭터 00버전 (이미지 첨부) / A룸 / 동양풍존 선택" in html
+    assert '<p class="setup-free">완성된 배경 세팅 템플릿만 운영하며, 맞춤 세팅과 신규 배경 제작은 진행하지 않습니다.</p>' in html
+    assert '<p class="setup-notice">2027년 1월 1일부터 템플릿 1개 48,000원·2개 이상 템플릿당 40,000원으로 유료 운영합니다. 대관료는 별도이며, 2026년 12월 31일 이전 이용분은 기존 무료 기준입니다.</p>' in html
+    assert "<p>완성된 배경 세팅 템플릿만 운영합니다. 맞춤 세팅과 신규 배경 제작은 진행하지 않습니다.</p>" in html
+    assert "템플릿 이용료는 대관료와 별도입니다. 템플릿 1개는 48,000원, 2개 이상은 템플릿당 40,000원(2개 80,000원)입니다. 3개 이상은 예약 전에 먼저 문의해 주세요." in html
+    assert '<p class="setup-install">세팅 약 30분·철거 약 15분이 템플릿마다 소요되며, 이 시간은 예약 시간에 포함됩니다.</p>' in html
+    assert "2시간 예약은 템플릿 1개, 3시간 이상 예약은 템플릿 2개까지 권장합니다. 템플릿 수는 결제하신 이용 시간을 기준으로 합니다." in html
+    assert '<p class="setup-format"><b>예약 기준</b> 2시간 예약: 템플릿 1개 / 3시간 이상 예약: 템플릿 2개까지 권장 / 3개 이상: 예약 전 문의</p>' in html
+    assert '<p class="setup-example">예: 3시간 예약 · 템플릿 2개 선택 시 템플릿 이용료 80,000원 (대관료 별도)</p>' in html
     assert "기존에 세팅했던 컨셉 사진을 순차적으로 업로드하고 있습니다." in html
     assert "연출 예시는 참고용이며" in html
     for forbidden in ("자사몰", "프리미엄", "사이클로라마", "유일", "가성비", "프라이빗"):
@@ -240,17 +241,18 @@ def test_background_setup_structured_data_and_llms():
         assert image.startswith("https://www.nuviestudio.com/")
         assert (ROOT / image.split("nuviestudio.com/", 1)[1]).exists(), image
     assert '<meta name="twitter:card" content="summary_large_image">' in html
-    fresh = "현재 12월을 마지막으로 무료로 진행 중"
-    assert fresh in html and "1월부터는 유료로 전환됩니다." in html
+    assert "2027년 1월 1일부터" in html and "48,000원" in html and "40,000원" in html
+    assert "쿠폰" not in html and "자사몰" not in html and "오픈일" not in html
     for pat in (r'<meta name="description" content="([^"]+)"', r'<meta property="og:description" content="([^"]+)"',
                 r'<meta name="twitter:description" content="([^"]+)"'):
         desc = re.search(pat, html).group(1)
-        assert "12월을 마지막으로 무료" in desc and "1월부터는 유료로 전환" in desc, desc
-    assert "12월을 마지막으로 무료" in service["description"] and "1월부터는 유료로 전환" in service["description"]
+        assert "48,000원" in desc and "40,000원" in desc and "대관료는 별도" in desc, desc
+    assert "48,000원" in service["description"] and "대관료는 별도" in service["description"]
     llms = _read("llms.txt")
     assert "[배경 세팅](https://www.nuviestudio.com/background-setup)" in llms
-    assert "문의 형식: 캐릭터명(버전/이미지 첨부) / A룸 / 동양풍존·블랙호리존 중 선택." in llms
+    assert "템플릿 1개 48,000원, 2개 이상은 템플릿당 40,000원(2개 80,000원). 2027년 1월 1일부터 유료 운영하며 대관료는 별도입니다." in llms
     bg = llms[llms.index("## 배경 세팅"):llms.index("## 자주 묻는 질문")]
-    assert "12월을 마지막으로 무료로 진행 중이며, 1월부터는 유료로 전환됩니다." in bg
-    for forbidden in ("자사몰", "프리미엄", "사이클로라마", "유일", "가성비", "프라이빗"):
+    assert "맞춤 세팅과 신규 배경 제작은 진행하지 않습니다." in bg
+    assert "2시간 예약은 템플릿 1개, 3시간 이상 예약은 템플릿 2개까지 권장하며 3개 이상은 예약 전 문의해 주세요." in bg
+    for forbidden in ("자사몰", "프리미엄", "사이클로라마", "유일", "가성비", "프라이빗", "쿠폰"):
         assert forbidden not in html and forbidden not in bg, forbidden
