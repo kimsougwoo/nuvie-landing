@@ -257,3 +257,26 @@ def test_background_setup_structured_data_and_llms():
     assert "2시간 예약은 템플릿 1개, 3시간 이상 예약은 템플릿 2개까지 권장하며 3개 이상은 예약 전 문의해 주세요." in bg
     for forbidden in ("자사몰", "프리미엄", "사이클로라마", "유일", "가성비", "프라이빗", "쿠폰"):
         assert forbidden not in html and forbidden not in bg, forbidden
+
+
+def test_home_popup_setup_notice_present_and_current():
+    html = _read("index.html").replace("\xa0", " ").replace("\u2060", "")
+    for s in (
+        'id="setupNoticePopup"',
+        "배경 세팅 템플릿 이용 안내",
+        "2027년 1월 1일부터 배경 세팅 템플릿을 유료로 운영합니다.",
+        "48,000원",
+        "템플릿당 40,000원 (2개 80,000원)",
+        "2시간 예약은 템플릿 1개, 3시간 이상 예약은 템플릿 2개까지 권장합니다.",
+        "세팅 약 30분·철거 약 15분이 템플릿마다 소요되며",
+        "예약 시간에 포함됩니다.",
+        'href="/background-setup"',
+        "setupNoticeClose2",
+    ):
+        assert s in html, s
+    start = html.index('id="setupNoticePopup"')
+    popup = html[start:html.index("</script>", start) + len("</script>")]
+    for forbidden in ("쿠폰", "자사몰", "오픈일", "맞춤 세팅"):
+        assert forbidden not in popup, forbidden
+    css = _read("styles.css")
+    assert ".nv-popup{" in css and ".nv-popup[hidden]{display:none}" in css

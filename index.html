@@ -1606,6 +1606,37 @@
 })();
 </script>
 
+<div id="setupNoticePopup" class="nv-popup" role="dialog" aria-modal="true" aria-labelledby="setupNoticeTitle" aria-describedby="setupNoticeDesc" hidden>
+  <div class="nv-popup-panel">
+    <button type="button" class="nv-popup-close" id="setupNoticeClose" aria-label="공지 닫기">×</button>
+    <p class="nv-popup-kicker">NOTICE</p>
+    <h2 id="setupNoticeTitle">배경 세팅 템플릿 이용 안내</h2>
+    <p class="nv-popup-lead" id="setupNoticeDesc">2027년 1월 1일부터 배경 세팅 템플릿을 유료로 운영합니다.</p>
+    <dl class="nv-popup-list">
+      <div><dt>템플릿 1개</dt><dd>48,000원</dd></div>
+      <div><dt>2개 이상</dt><dd>템플릿당 40,000원 (2개 80,000원)</dd></div>
+      <div><dt>대관료</dt><dd>별도</dd></div>
+      <div><dt>3개 이상</dt><dd>예약 전 문의</dd></div>
+    </dl>
+    <p class="nv-popup-note">2시간 예약은 템플릿 1개, 3시간 이상 예약은 템플릿 2개까지 권장합니다.<br>세팅 약 30분⁠·⁠철거 약 15분이 템플릿마다 소요되며 예약 시간에 포함됩니다.</p>
+    <div class="nv-popup-actions">
+      <a class="nv-popup-link" href="/background-setup">배경 세팅 자세히 보기</a>
+      <button type="button" class="nv-popup-btn" id="setupNoticeClose2">닫기</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var pop=document.getElementById('setupNoticePopup'); if(!pop) return;
+  var prevOverflow='';
+  function openPopup(){ prevOverflow=document.body.style.overflow; document.body.style.overflow='hidden'; pop.hidden=false; try{document.getElementById('setupNoticeClose').focus();}catch(e){} }
+  function closePopup(){ pop.hidden=true; document.body.style.overflow=prevOverflow; }
+  ['setupNoticeClose','setupNoticeClose2'].forEach(function(id){ var b=document.getElementById(id); if(b) b.addEventListener('click',closePopup); });
+  pop.addEventListener('click',function(e){ if(e.target===pop) closePopup(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !pop.hidden) closePopup(); });
+  openPopup();
+})();
+</script>
 <!-- UGC 이용권 안내 팝업 = 제거됨 (2026-09-03: UGC 제도를 «자사몰 이후»로 연기 — 대표 결정).
      팝업은 UGC_START='' 로 이미 fail-closed(안 뜸)였고, 제도 연기에 맞춰 마크업까지 내렸다.
      재도입 시 git 이력에서 복원(제도 시작=공지 트윗 발행일 · report.py NUVIE_UGC_PROGRAM_START 와 동일 날짜). -->
