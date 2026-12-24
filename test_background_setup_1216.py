@@ -155,7 +155,7 @@ def test_background_setup_copy_and_layout_css():
     assert '<p class="setup-notice">2027년 1월 1일부터 배경 세팅 템플릿 이용 요금이 적용됩니다.<br>템플릿 1개 48,000원 · 2개 이상 템플릿당 40,000원<br>대관료는 별도입니다.</p>' in html
     assert "2026년 12월 31일 이전 이용분" not in html
     assert "템플릿 1개는 48,000원<br>2개 이상은 템플릿당 40,000원(2개 80,000원) 입니다." in html
-    assert '<p class="setup-install">세팅 약 30분·철거 약 15분이 템플릿마다 소요되며<br>이 시간은 예약 시간에 포함됩니다.</p>' in html
+    assert '<p class="setup-install">세팅 및 철거는 예약주신 시간내에서 진행됩니다.</p>' in html
     assert "2시간 예약은 템플릿 1개, 3시간 이상 예약은 템플릿 2개까지 권장합니다.<br>템플릿 수는 결제하신 이용 시간을 기준으로 합니다." in html
     assert '<p class="setup-format"><b>예약 기준</b> 2시간 예약: 템플릿 1개 / 3시간 이상 예약: 템플릿 2개까지 권장 / 3개 이상: 예약 전 문의</p>' in html
     assert '<p class="setup-example">예: 3시간 예약 · 템플릿 2개 선택 시 템플릿 이용료 80,000원 (대관료 별도)</p>' in html
@@ -279,8 +279,7 @@ def test_home_popup_setup_notice_present_and_current():
         "예약 전 문의",
         "대관료",
         "2시간 예약은 템플릿 1개, 3시간 이상 예약은 템플릿 2개까지 권장합니다.",
-        "세팅 약 30분·철거 약 15분이 템플릿마다 소요되며",
-        "예약 시간에 포함됩니다.",
+        "세팅 및 철거는 예약주신 시간내에서 진행됩니다.",
         "배경 세팅 템플릿 보기",
         'href="/background-setup"',
         "setupNoticeClose2",
