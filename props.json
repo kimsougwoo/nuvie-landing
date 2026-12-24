@@ -488,6 +488,24 @@
           "height": 1100,
           "alt": "붉은 천과 해골 소품을 더한 A룸 할로윈 배경 세팅",
           "caption": "붉은 천과 해골 소품을 더한 할로윈 세팅"
+        },
+        {
+          "tag": "A-BH-07",
+          "orientation": "landscape",
+          "src": "/img/setup/green-bamboo.jpg",
+          "width": 1440,
+          "height": 1122,
+          "alt": "흰 천과 초록 망사, 대나무·원목 소반으로 꾸민 A룸 배경 세팅",
+          "caption": "흰 천과 초록 망사, 대나무·원목 소반으로 꾸민 세팅"
+        },
+        {
+          "tag": "A-BH-08",
+          "orientation": "landscape",
+          "src": "/img/setup/moon-umbrella.jpg",
+          "width": 1440,
+          "height": 1081,
+          "alt": "원형 목재 프레임과 보랏빛 우산, 서예 천으로 꾸민 A룸 배경 세팅",
+          "caption": "원형 목재 프레임과 보랏빛 우산, 서예 천으로 꾸민 세팅"
         }
       ]
     },

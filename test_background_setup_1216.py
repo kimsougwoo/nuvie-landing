@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""배경 세팅 템플릿 페이지 — 블랙호리존 6종·동양풍존 2종, 스튜디오 플레이트 인덱스(3:4/3:2) 레이아웃."""
+"""배경 세팅 템플릿 페이지 — 블랙호리존 8종·동양풍존 2종, 스튜디오 플레이트 인덱스(3:4/3:2) 레이아웃."""
 import json
 import re
 from pathlib import Path
@@ -13,6 +13,8 @@ EXPECTED = [
     ("A-BH-04", "portrait", "/img/setup/white-bamboo.jpg", "흰 천과 대나무, 원목 의자로 꾸민 세팅"),
     ("A-BH-05", "portrait", "/img/setup/pastel-fan.jpg", "연두·분홍 천과 부채, 연꽃·갈대를 배치한 세팅"),
     ("A-BH-06", "portrait", "/img/aset-1001-3.jpg", "붉은 천과 해골 소품을 더한 할로윈 세팅"),
+    ("A-BH-07", "landscape", "/img/setup/green-bamboo.jpg", "흰 천과 초록 망사, 대나무·원목 소반으로 꾸민 세팅"),
+    ("A-BH-08", "landscape", "/img/setup/moon-umbrella.jpg", "원형 목재 프레임과 보랏빛 우산, 서예 천으로 꾸민 세팅"),
     ("A-DY-01", "landscape", "/img/galA-1001-7-wide.jpg", "푸른 원창과 붉은 천, 해골 소품으로 꾸민 세팅"),
     ("A-DY-02", "landscape", "/img/setup/dongyang-01.jpg", "원형 원창과 서예 천, 검 소품을 배치한 동양풍 세팅"),
 ]
@@ -24,6 +26,8 @@ EXPECTED_CLASS = [
     "setup-item setup-item--port",
     "setup-item setup-item--port",
     "setup-item setup-item--port",
+    "setup-item setup-item--land",
+    "setup-item setup-item--land",
     "setup-item setup-item--land",
     "setup-item setup-item--land",
 ]
@@ -62,22 +66,22 @@ def test_background_setup_has_two_zone_sections_and_eight_templates():
     sections = re.findall(r'<section class="setup-zone" id="([^"]+)">(.*?)</section>', html, re.S)
     assert [sid for sid, _ in sections] == ["setup-black-horizon", "setup-dongyang"]
     bh, dy = sections[0][1], sections[1][1]
-    assert "<h2>블랙호리존</h2>" in bh and "템플릿 6종" in bh
+    assert "<h2>블랙호리존</h2>" in bh and "템플릿 8종" in bh
     assert "<h2>동양풍존</h2>" in dy and "템플릿 2종" in dy
     assert 'class="setup-index"' in bh and 'class="setup-index"' in dy
 
     # 행 래퍼 구조: BH 1행 lead(가로+세로 2:1) + 2행 grid(세로 4장), DY pair(가로 2장)
     row_re = r'<div class="(setup-row[^"]*)">\n(.*?)\n            </div>'
     bh_rows = re.findall(row_re, bh, re.S)
-    assert [c for c, _ in bh_rows] == ["setup-row setup-row--lead", "setup-row setup-row--grid"]
-    assert len(_cards(bh_rows[0][1])) == 2 and len(_cards(bh_rows[1][1])) == 4
+    assert [c for c, _ in bh_rows] == ["setup-row setup-row--lead", "setup-row setup-row--grid", "setup-row setup-row--pair"]
+    assert len(_cards(bh_rows[0][1])) == 2 and len(_cards(bh_rows[1][1])) == 4 and len(_cards(bh_rows[2][1])) == 2
     dy_rows = re.findall(row_re, dy, re.S)
     assert [c for c, _ in dy_rows] == ["setup-row setup-row--pair"]
     assert len(_cards(dy_rows[0][1])) == 2
 
     cards = _cards(html)
-    assert len(cards) == 8
-    assert len(_cards(bh)) == 6
+    assert len(cards) == 10
+    assert len(_cards(bh)) == 8
     assert len(_cards(dy)) == 2
     for (tag, orientation, src, caption), (cls, actual_tag, body), expected_cls in zip(
             EXPECTED, cards, EXPECTED_CLASS):
@@ -95,7 +99,7 @@ def test_background_setup_has_two_zone_sections_and_eight_templates():
     assert [src for _, _, src, _ in EXPECTED].count("/img/setup/cherry.jpg") == 1
     assert [src for _, _, src, _ in EXPECTED].count("/img/galA-1001-7-wide.jpg") == 1
     assert [src for _, _, src, _ in EXPECTED].count("/img/setup/dongyang-01.jpg") == 1
-    assert [tag for tag, o, _, _ in EXPECTED if o == "landscape"] == ["A-BH-01", "A-DY-01", "A-DY-02"]
+    assert [tag for tag, o, _, _ in EXPECTED if o == "landscape"] == ["A-BH-01", "A-BH-07", "A-BH-08", "A-DY-01", "A-DY-02"]
     assert sum(1 for _, _, body in cards if 'src="/img/setup/cherry.jpg"' in body) == 1
     assert sum(1 for _, _, body in cards if 'src="/img/galA-1001-7-wide.jpg"' in body) == 1
     assert sum(1 for _, _, body in cards if 'src="/img/setup/dongyang-01.jpg"' in body) == 1
@@ -205,7 +209,7 @@ def test_setup_zones_data_matches_page():
     doc = json.loads(_read("props.json"))
     zones = doc["setupZones"]
     assert [z["title"] for z in zones] == ["블랙호리존", "동양풍존"]
-    assert [len(z["items"]) for z in zones] == [6, 2]
+    assert [len(z["items"]) for z in zones] == [8, 2]
     items = [i for z in zones for i in z["items"]]
     assert [(i["tag"], i["orientation"], i["src"]) for i in items] == [
         (tag, orientation, src) for tag, orientation, src, _ in EXPECTED
@@ -233,7 +237,7 @@ def test_background_setup_structured_data_and_llms():
     assert service["@type"] == "Service" and service["url"] == "https://www.nuviestudio.com/background-setup"
     assert service["provider"]["@id"] == "https://www.nuviestudio.com/#business"
     assert [x["name"] for x in crumb["itemListElement"]] == ["누비 스튜디오", "배경 세팅"]
-    assert item_list["numberOfItems"] == 8
+    assert item_list["numberOfItems"] == 10
     assert [x["item"]["name"] for x in item_list["itemListElement"]] == [
         "템플릿 " + tag for tag, _, _, _ in EXPECTED
     ]

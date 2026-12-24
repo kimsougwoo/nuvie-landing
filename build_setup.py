@@ -59,8 +59,16 @@ def render_rows(items):
         return ""
     if len(items) >= 2 and items[0].get("orientation") == "landscape" and items[1].get("orientation") != "landscape":
         rows = [("setup-row setup-row--lead", items[:2])]
-        if len(items) > 2:
-            rows.append(("setup-row setup-row--grid", items[2:]))
+        rest = list(items[2:])
+        # 끝에 붙은 가로 2장은 별도 pair 행으로(블랙호리존 신규 템플릿), 앞의 세로들은 기존 grid 유지.
+        tail = []
+        while len(rest) >= 2 and rest[-1].get("orientation") == "landscape" and rest[-2].get("orientation") == "landscape":
+            tail = rest[-2:] + tail
+            rest = rest[:-2]
+        if rest:
+            rows.append(("setup-row setup-row--grid", rest))
+        if tail:
+            rows.append(("setup-row setup-row--pair", tail))
     elif all(it.get("orientation") == "landscape" for it in items):
         rows = [("setup-row setup-row--pair", items)]
     else:
