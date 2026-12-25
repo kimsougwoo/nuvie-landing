@@ -35,16 +35,12 @@ def test_a_hero_sub_is_self_directed_not_a_promise():
 
 
 def test_rooms_intro_lines_split_by_topic():
-    """대표 09-30: 소개 문단 줄바꿈(문구 그대로) · 무드/인원/도어락 문단은 주제별 한 줄 + 사실은 정본대로
-    (가격정책 v6 §2 «5인째부터 +5,500원/인·시간» · 게스트 안내 §2 «00~08:59 시작 예약은 전날 저녁 선발송»)."""
+    """2026-12-25 UI 정리: 감성·환영 문단 제거, 핵심 사실(기준 4인·인원요금·단체 문의)만 한 줄 유지."""
     html = _read("index.html")
     assert "무인 코스프레 컨셉 렌탈 스튜디오입니다.<br>A룸(동양풍·블랙 호리존)과 B룸(화이트 티타임 카페·자연광)을 각각 따로 예약합니다.</p>" in html
-    m = re.search(r'<p class="desc" data-reveal style="margin:0 0 40px">(.*?)</p>', html)
-    lines = m.group(1).split("<br>")
-    assert lines[0] == "A룸과 B룸은 무드가 다릅니다."
-    # 권고안 A: 09-28 확정 문구 «기준 4인, 초과 시 인원요금, 단체는 문의» 그대로 한 줄 + 도어락 시점은 게스트 안내 정본대로
-    assert lines[1:] == ["기준 4인, 초과 시 인원요금, 단체는 문의", "예약 확정 후, 이용 당일 오전에 도어락 비밀번호를 보내드립니다(0시~8시 59분에 시작하는 예약은 전날 저녁)."]
-    assert "프라이빗" not in m.group(1)
+    assert "A룸과 B룸은 무드가 다릅니다." not in html
+    assert '<p class="desc" data-reveal style="margin:0 0 40px">기준 4인, 초과 시 인원요금, 단체는 문의</p>' in html
+    assert "프라이빗" not in html
 
 
 def test_faq_booking_answer_one_step_per_line():
@@ -60,10 +56,11 @@ def test_firstvisit_card2_drops_curtain_colour_line():
     assert "모르고 지나치시는 분이 많아요" not in html
 
 
-def test_firstvisit_cards_start_open():
+def test_firstvisit_cards_are_static_not_fake_buttons():
     html = _read("index.html")
-    heads = re.findall(r'<div class="fv-h"[^>]*aria-expanded="(true|false)"', html)
-    assert heads == ["true"] * 4, heads
+    assert len(re.findall(r'<div class="fv-h" style="', html)) == 4
+    assert 'aria-expanded="true" aria-controls="fv-body-' not in html
+    assert "role=\"button\" tabindex=\"0\" aria-expanded" not in html
 
 
 def test_mobile_bar_week_label_starts_with_booking():

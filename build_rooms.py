@@ -93,31 +93,6 @@ def font_head(slug: str) -> str:
     return "\n".join(lines)
 
 
-def render_info_cells(room: dict) -> str:
-    """히어로 아래 4칸 지표. 값은 rooms.json 에서만 온다."""
-    p, cap = room["pricing"], room["capacity"]
-    # ⚠️ 「기준 인원」은 4다(5인째부터 추가요금). 종전 「1–4 / 기본 인원」은 수용범위를
-    #    기준인원처럼 보이게 해 요금 조건을 흐렸다 — 2026-08-04 검수 지적.
-    cells = [
-        (str(p["minHours"]), "H", "최소 대관"),
-        (str(p["baseGuests"]), "인", "기준 인원"),
-        (f'{p["weekday"] // 10000}', "만원~", "시간당"),
-        ("10", "분", "까치산역 도보"),
-    ]
-    out = []
-    for i, (big, unit, label) in enumerate(cells):
-        border = "" if i == len(cells) - 1 else "border-right:1px solid var(--line)"
-        out.append(
-            f'<div class="it" style="padding:34px 30px;{border}">'
-            f'<div style="font-family:var(--label-font);font-weight:700;font-size:clamp(32px,3.6vw,50px);'
-            f'line-height:1;letter-spacing:-.02em;color:var(--ink)">{esc(big)}'
-            f'<span style="font-size:.5em;color:var(--accent);margin-left:2px">{esc(unit)}</span></div>'
-            f'<div style="font-family:var(--label-font);font-size:11px;letter-spacing:.16em;'
-            f'text-transform:uppercase;color:var(--dim);margin-top:10px">{esc(label)}</div></div>'
-        )
-    return "".join(out)
-
-
 def hero_srcset(image):
     """히어로 사진에 800w 변형(img/<이름>-800.jpg)이 있으면 (img 의 srcset 속성, head 의 preload 줄)을 돌려준다.
     10-01 SEO 점검: 홈은 srcset+preload 인데 /a·/b 는 모바일에서도 1600w 원본(/b 248KB)을 받았다. 사진은 그대로, 파일만 작게.
@@ -559,18 +534,12 @@ def render_props_teaser(room: dict) -> str:
         eq.append(label)
     rm = next((r for r in doc.get("rooms", []) if r["slug"] == slug), {"items": []})
     items = [x["name"] + (" · " + x["sub"] if x.get("sub") else "") for x in rm["items"]]
-    total = len(eq) + len(items) + eq_paid
-    extra = " · 원단 14색" if slug == "a" else ""
-    link_label = "사진으로 전체 보기 (" + room["label"] + " " + str(total) + "종" + extra + ")"
-
     def chips(names):
         return "".join(
             '<li style="background:var(--panel);border:1px solid var(--line);border-radius:2px;'
             'padding:10px 12px;font-size:13px;color:var(--dim);line-height:1.55">' + esc(n) + "</li>"
             for n in names)
 
-    link = ('<a class="btn line" style="padding:11px 20px;font-size:13.5px;white-space:nowrap" href="/props#' + slug + '">'
-            + esc(link_label) + " &rarr;</a>")
     paid_line = ""
     if paid_rows:
         parts = " · ".join('%s %s' % (r["name"].split(" + ")[0], r["price"]) for r in paid_rows)
@@ -584,11 +553,13 @@ def render_props_teaser(room: dict) -> str:
 
     return (
         '<section class="sec" id="props-teaser"><div class="inner">'
-        '<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px">'
+        '<a href="/props#' + slug + '" style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px;color:inherit;text-decoration:none">'
         '<div><div style="font-size:clamp(20px,2.4vw,28px);letter-spacing:-.02em;color:var(--ink)">'
         + esc(room["label"]) + " 비치 소품</div>"
         '<p class="desc" style="margin:8px 0 0;font-size:14px;color:var(--dim)">장비 ' + str(len(eq) + eq_paid)
-        + ' · 소품 ' + str(len(items)) + ' — 이 룸에 있는 것만 적었습니다. 유료 장비는 금액으로 적었습니다.</p></div>' + link + "</div>"
+        + ' · 소품 ' + str(len(items)) + ' — 이 룸에 있는 것만 적었습니다. 유료 장비는 금액으로 적었습니다.</p></div>'
+        '<span style="padding:11px 20px;font-size:13.5px;border:1px solid var(--line2);border-radius:3px;white-space:nowrap">'
+        + esc(room["label"]) + ' 소품 전체 보기 &rarr;</span></a>'
         '<div style="font-family:var(--label-font);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:14px 0 9px">장비</div>'
         '<ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px">' + chips(eq) + "</ul>"
         '<div style="font-family:var(--label-font);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:20px 0 9px">소품</div>'
@@ -729,7 +700,6 @@ def build_page(room: dict, other: dict, catalog: dict, business: dict, reviews_d
         "HERO_PRELOAD": hero_srcset(hero["image"])[1],
         "HERO_ALT": esc(hero["alt"]),
         "HERO_TAGS": render_hero_tags(room),
-        "INFO_CELLS": render_info_cells(room),
         "BLOCKS": render_blocks(room),
         "GALLERY_NO": gallery_no,
         "GALLERY": render_gallery(room),

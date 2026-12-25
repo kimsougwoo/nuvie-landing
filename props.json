@@ -151,15 +151,13 @@
         "name": "난라이트 파보튜브 15C",
         "sub": "A룸 · 1대당 · 최대 2대 · 풀컬러 · 삼각대 포함",
         "price": "10,000원",
-        "photo": "pavotube15c",
-        "benefit": "색 조명 1대 · 풀컬러 · 삼각대 포함"
+        "photo": "pavotube15c"
       },
       {
         "name": "브이플랫",
         "sub": "양면 화이트/블랙 · 반사·빛 흡수용 · 1대 · A·B룸 공용",
         "price": "5,000원",
-        "photo": "vflat-b",
-        "benefit": "반사·빛 흡수 양면 · A·B 공용 1대"
+        "photo": "vflat-b"
       }
     ],
     "b": [
@@ -167,8 +165,7 @@
         "name": "브이플랫",
         "sub": "양면 화이트/블랙 · 반사·빛 흡수용 · 1대 · A·B룸 공용",
         "price": "5,000원",
-        "photo": "vflat-b",
-        "benefit": "반사·빛 흡수 양면 · A·B 공용 1대"
+        "photo": "vflat-b"
       }
     ]
   },

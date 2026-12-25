@@ -149,10 +149,7 @@ html{scroll-behavior:smooth}
      그래서 --promo(#017BC6) 도 쓰지 않는다(그건 할인·프로모 배지 «면» 전용이고 NEW 는 프로모가 아니다).
      강조 수단 = **명도 반전**. 배경 --ink / 글자 --bg 라 다크·라이트 양쪽에서 자동으로 뒤집히고
      대비는 다크 18:1 · 라이트 16.9:1 이다(--btnBg/--btnFg 와 같은 반전 문법). */
-  .roomcard-new{display:inline-block;margin-left:8px;
-    font-family:var(--label-font);font-size:11px;font-weight:700;letter-spacing:.14em;line-height:1;
-    background:var(--ink);color:var(--bg);padding:4px 7px 3px;border-radius:3px}
-  .roomcard h3{font-size:21px;font-weight:700;letter-spacing:-.02em;margin:7px 0 8px}
+    .roomcard h3{font-size:21px;font-weight:700;letter-spacing:-.02em;margin:7px 0 8px}
   .roomcard p{color:var(--dim);font-size:14px;line-height:1.7;margin:0 0 12px}
   .roomcard-tags{display:flex;gap:6px;flex-wrap:wrap}
   .roomcard-tags span{font-family:var(--label-font);font-size:11px;color:var(--dim);
@@ -332,12 +329,6 @@ html{scroll-behavior:smooth}
     #reviewCards::-webkit-scrollbar{display:none}
     #reviewCards>div{flex:0 0 85%!important;scroll-snap-align:center;scroll-snap-stop:always;min-width:0;margin:0!important}
 
-    /* 6) 아코디언: 처음이세요 4단계 — 탭하면 펼침(순수 CSS, 클래스는 JS로 aria-expanded만 토글). 텍스트는 DOM에 그대로 유지 */
-    .fv-h{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}
-    .fv-ico{display:inline-block!important;transition:transform .2s ease}
-    .fv-h[aria-expanded="true"] .fv-ico{transform:rotate(45deg)}
-    .fv-body{display:none}
-    .fv-h[aria-expanded="true"] + .fv-body{display:block;margin-top:10px!important}
     /* FAQ(details/summary)는 네이티브 접힘이 이미 기본 동작이라 추가 규칙 없음 */
 
     /* 7) 섹션 상하 패딩 축소(~40%) */
@@ -457,7 +448,7 @@ html{scroll-behavior:smooth}
   .sticky-book a:active{transform:scale(.97)}
   /* 2026-09-30: «A룸 예약 · 이번 주 빈 시간 있음 →»(대표 확정 문구)이 320px 에서 반 칸(약 148px)을 넘어 앞 글자가 잘렸다
      → 좁은 화면에선 문구를 줄이지 않고 두 줄로 접는다(바 높이는 패딩을 줄여 그대로). */
-  a:focus-visible,button:focus-visible,[role="button"][tabindex]:focus-visible,summary:focus-visible,.fv-h:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+  a:focus-visible,button:focus-visible,[role="button"][tabindex]:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
 
   /* 4) 캐러셀 화살표 호버(A룸 기존 + 신설 공통) — hover 시 배경 진해짐 */
   #rimgAPrev,#rimgANext,.nv-arrow{transition:background .2s ease,transform .2s ease}
@@ -657,7 +648,6 @@ body{word-break:keep-all;overflow-wrap:break-word}
 /* 2026-10-01 review carousel (mobile): arrows sat on top of card text -> move them into the counter row under the cards */
 @media(max-width:640px){#reviews .nv-carwrap{padding-bottom:2px}#reviews .nv-arrow{top:auto;bottom:-8px;transform:none;width:44px!important;height:44px!important}#reviews .nv-arrow:active{transform:scale(.92)}#reviews .nv-arrow.prev{left:calc(50% - 96px)}#reviews .nv-arrow.next{right:calc(50% - 96px)}#reviews .nv-count{min-height:44px;line-height:44px;margin-top:4px}}
 /* 2026-10-01 first-visit cards start open on mobile; the rotated + read as a close (x) button -> hide the icon (label still toggles) */
-@media(max-width:640px){.fv-h[aria-expanded="true"] .fv-ico{display:none!important}}
 /* 2026-10-01 keep-all made the calendar "이번 달" button wrap to two lines at 320px -> keep button labels on one line */
 #calToday{white-space:nowrap}
 /* 320~374px: the month row (44px prev/next + title + today) is wider than the card; let "이번 달" drop to its own line instead of overflowing (touch targets stay 44px) */

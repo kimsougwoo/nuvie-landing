@@ -146,7 +146,6 @@ HEAD = """<!DOCTYPE html>
           <p class="props-crumb"><a href="/">누비 스튜디오</a><span aria-hidden="true">/</span>비치 소품</p>
           <h1 id="heroTitle">A룸 소품</h1>
           <p class="props-lead" id="heroLead">어떻게 입고 꾸밀지 고민하는 시간이 줄도록, 배경과 소품을 미리 갖춰 두었습니다. 동양존과 블랙 호리존에서 쓰는 소품과 장비만 모았습니다.</p>
-          <p class="props-note" id="heroNote">A룸·B룸 비치 소품·장비·원단 안내 — 룸을 골라 확인하세요.</p>
           <p class="props-caveat" id="heroCaveat"><b>비치 품목과 수량은 촬영·세팅 상황에 따라 조금씩 달라질 수 있어요.</b> 꼭 필요한 소품은 예약 전에 아워플레이스 메시지로 확인해 주세요.</p>
         </div>
         <figure class="props-hero-photo">
@@ -190,15 +189,14 @@ FOOT = """    <footer class="sec" style="padding-top:40px;padding-bottom:48px;bo
     });
   }
 
-  var NOTE_AB = 'A룸·B룸 비치 소품·장비·원단 안내 — 룸을 골라 확인하세요.';
   var CAVEAT_AB = '<b>비치 품목과 수량은 촬영·세팅 상황에 따라 조금씩 달라질 수 있어요.</b> 꼭 필요한 소품은 예약 전에 아워플레이스 메시지로 확인해 주세요.';
   var ROOM = {
     a: { img: '/img/hero.jpg', alt: '누비 스튜디오 A룸 동양풍 블랙 호리존 세트',
          title: 'A룸 소품', lead: '어떻게 입고 꾸밀지 고민하는 시간이 줄도록, 배경과 소품을 미리 갖춰 두었습니다. 동양존과 블랙 호리존에서 쓰는 소품과 장비만 모았습니다.',
-         note: NOTE_AB, caveat: CAVEAT_AB },
+         caveat: CAVEAT_AB },
     b: { img: '/img/galB-1003-1.jpg', alt: 'B룸 화이트 티타임 카페',
          title: 'B룸 소품', lead: '어떻게 입고 꾸밀지 고민하는 시간이 줄도록, 배경과 소품을 미리 갖춰 두었습니다. 화이트 티타임 카페에서 쓰는 소품과 장비만 모았습니다.',
-         note: NOTE_AB, caveat: CAVEAT_AB }
+         caveat: CAVEAT_AB }
   };
   var ROOM_ORDER = ['a', 'b'];
 
@@ -217,7 +215,6 @@ FOOT = """    <footer class="sec" style="padding-top:40px;padding-bottom:48px;bo
     img.alt = ROOM[room].alt;
     document.getElementById('heroTitle').textContent = ROOM[room].title;
     document.getElementById('heroLead').textContent = ROOM[room].lead;
-    document.getElementById('heroNote').textContent = ROOM[room].note;
     document.getElementById('heroCaveat').innerHTML = ROOM[room].caveat;
     if (push && location.hash !== '#' + room) location.hash = '#' + room;
   }

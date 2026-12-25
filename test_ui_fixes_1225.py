@@ -53,3 +53,54 @@ def test_lightbox_does_not_stack_over_existing_button_images():
 def test_paid_equipment_thumbnails_are_zoomable_not_dead_clicks():
     assert 'data-zoom="1" style="cursor:zoom-in"' in (ROOT / "props.html").read_text(encoding="utf-8")
     assert 'data-zoom="1" style="cursor:zoom-in"' in (ROOT / "a.html").read_text(encoding="utf-8")
+
+
+def test_stat_tiles_removed_from_hub_and_room_pages():
+    for name in ("index.html", "a.html", "b.html"):
+        html = (ROOT / name).read_text(encoding="utf-8")
+        assert '<section class="info"' not in html, name
+    assert "INFO_CELLS" not in HUB
+    assert "render_info_cells" not in (ROOT / "build_rooms.py").read_text(encoding="utf-8")
+    assert "{{INFO_CELLS}}" not in (ROOT / "room.template.html").read_text(encoding="utf-8")
+
+
+def test_calendar_day_cells_are_keyboard_operable():
+    assert "cell.setAttribute('role','button');" in HUB
+    assert "cell.setAttribute('tabindex','0');" in HUB
+    assert "cell.setAttribute('aria-label'," in HUB
+    assert "calGridEl.addEventListener('keydown',function(ev){" in HUB
+    assert "if(ev.key!=='Enter'&&ev.key!==' ')return;" in HUB
+
+
+def test_fake_buttons_and_decoration_badges_removed():
+    assert 'id="selfSelect"' not in HUB
+    assert "처음이세요? 막막하지 않게" not in HUB
+    assert 'role="button" tabindex="0" aria-expanded' not in HUB
+    assert "function toggle(){var exp=h.getAttribute('aria-expanded')" not in HUB
+    assert "A · B ROOMS · 후기" not in HUB
+    assert 'class="roomcard-new"' not in HUB
+    assert ".roomcard-new{" not in (ROOT / "styles.css").read_text(encoding="utf-8")
+
+
+def test_redundant_help_copy_removed():
+    assert "A룸과 B룸은 무드가 다릅니다." not in HUB
+    assert "이미 누비에서 찍고 가신 분들의 후기예요." not in HUB.replace("\xa0", " ").replace("\u2060", "")
+    assert "여기서 답을 못 찾으셨나요" not in HUB
+    assert "촬영, NUVIE에서." not in HUB
+    assert "예약\xa0현황(참고용)" not in HUB and "예약 현황(참고용)" not in HUB
+    assert "아래" not in HUB or "버튼으로 바로 열 수도" not in HUB
+    assert 'id="heroNote"' not in (ROOT / "props.html").read_text(encoding="utf-8")
+    import json
+    props = json.loads((ROOT / "props.json").read_text(encoding="utf-8"))
+    for room in ("a", "b"):
+        for row in props["paid"][room]:
+            if row["name"] == "브이플랫" or "15C" in row["name"]:
+                assert "benefit" not in row, row["name"]
+
+
+def test_props_teaser_is_one_whole_link_not_small_view_link():
+    a = (ROOT / "a.html").read_text(encoding="utf-8")
+    b = (ROOT / "b.html").read_text(encoding="utf-8")
+    assert "사진으로 전체 보기" not in a and "사진으로 전체 보기" not in b
+    assert '<a href="/props#a"' in a and '<a href="/props#b"' in b
+    assert "소품 전체 보기" in a and "소품 전체 보기" in b

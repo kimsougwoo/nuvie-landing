@@ -126,7 +126,7 @@ def test_faq_has_contact_fallback():
     start = INDEX_CODE.find('id="faq"')
     faq = INDEX_CODE[start:]
     faq = faq[:faq.find("</section>")]
-    assert "여기서 답을 못 찾으셨나요" in faq, "FAQ 하단 연락 경로 블록이 없다"
+    assert ">문의</div>" in faq, "FAQ 하단 연락 경로 블록이 없다"
     assert "hourplace.co.kr" in faq, "가장 쉬운 연락 수단(아워플레이스)이 빠졌다"
     assert "x.com/nuvie_studio" in faq, "X 연락 수단이 빠졌다"
     assert "instagram.com/nuvie_studio" in faq, "Instagram 연락 수단이 빠졌다"

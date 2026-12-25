@@ -32,8 +32,9 @@ def test_props_editorial_inventory_structure():
     assert 'B룸 소품' in html and '<b>20</b>' in html and '화이트 티타임 카페' in html
 
     # 히어로·JS 계약
-    for hid in ("heroImg", "heroTitle", "heroLead", "heroNote", "heroCaveat"):
+    for hid in ("heroImg", "heroTitle", "heroLead", "heroCaveat"):
         assert f'id="{hid}"' in html, hid
+    assert 'id="heroNote"' not in html, "탭과 중복되는 안내 문구 제거(2026-12-25 UI 정리)"
     assert 'id="heroImg" src="/img/hero.jpg"' in html
     assert "/img/galB-1003-1.jpg" in html
     assert "hashchange" in html and "ArrowRight" in html and "ArrowLeft" in html
@@ -60,7 +61,8 @@ def test_props_facts_match_props_json():
     for room in ("a", "b"):
         for row in doc["paid"][room]:
             assert row["name"] in html and row["price"] in html
-            assert row["benefit"] in html
+            if row.get("benefit"):
+                assert row["benefit"] in html
         for it in doc["equipment"][room]:
             assert it["name"] in html
             assert f'/img/props/{it["id"]}.webp' in html

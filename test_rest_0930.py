@@ -13,11 +13,11 @@ INDEX = (ROOT / "index.html").read_text(encoding="utf-8")
 CSS = (ROOT / "styles.css").read_text(encoding="utf-8")
 
 
-def test_review_summary_head_wraps_without_breaking_badge():
-    m = re.search(r'<div class="rev-sumhead"[^>]*>\s*<span[^>]*>A · B ROOMS · 후기</span>', INDEX)
-    assert m, "후기 요약 머리줄에 rev-sumhead 클래스가 있어야 함"
+def test_review_summary_head_wraps_without_decoration_badge():
+    assert '<div class="rev-sumhead"' in INDEX
+    assert "A · B ROOMS · 후기" not in INDEX, "장식 배지 제거(2026-12-25 UI 정리)"
     assert re.search(r"\.rev-sumhead\{[^}]*flex-wrap:wrap", CSS), "머리줄은 좁으면 다음 줄로 넘겨야 함"
-    assert re.search(r"\.rev-sumhead>span\{[^}]*white-space:nowrap", CSS), "배지·별점·건수는 각자 한 줄을 지켜야 함"
+    assert re.search(r"\.rev-sumhead>span\{[^}]*white-space:nowrap", CSS), "별점·건수는 각자 한 줄을 지켜야 함"
 
 
 def test_review_card_meta_wraps_as_whole_units():
