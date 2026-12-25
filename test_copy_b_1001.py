@@ -26,8 +26,8 @@ def test_a_notes_and_seo_title():
     assert "마스킹테이프" in prep and "자연광" in prep
     notice = " ".join(it["body"] for it in a["notice"]["items"])
     assert "엘리베이터" in notice and "주차" in notice
-    assert a["seo"]["title"] == "A룸 동양풍·블랙 호리존 | 배경을 바꿀 수 있는 코스프레 스튜디오 누비"
-    assert "배경을 바꿀 수 있는 코스프레 스튜디오 누비" in A
+    assert a["seo"]["title"] == "동양풍 스튜디오·블랙 호리존 A룸 | 코스프레 스튜디오 누비 스튜디오"
+    assert "동양풍 스튜디오·블랙 호리존 A룸 | 코스프레 스튜디오 누비 스튜디오" in A
 
 
 def test_firstvisit_first_ten_minutes_and_self_select_block():
