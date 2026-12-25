@@ -43,6 +43,10 @@ def test_setup_template_cards_are_keyboard_clickable_for_zoom():
     assert "fig.addEventListener('keydown'" in LIGHTBOX_JS
 
 
+def test_lightbox_does_not_stack_over_existing_button_images():
+    assert "if (img.getAttribute('role') === 'button') return;" in LIGHTBOX_JS
+
+
 def test_paid_equipment_thumbnails_are_zoomable_not_dead_clicks():
     assert 'data-zoom="1" style="cursor:zoom-in"' in (ROOT / "props.html").read_text(encoding="utf-8")
     assert 'data-zoom="1" style="cursor:zoom-in"' in (ROOT / "a.html").read_text(encoding="utf-8")
