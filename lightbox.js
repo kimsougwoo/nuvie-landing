@@ -24,6 +24,7 @@
   function enhance(img) {
     if (!img || img.dataset.zoom === '1') return;
     if (img.closest && img.closest('a')) return;          // 링크는 그대로
+    if (img.closest && (img.closest('.gal') || img.closest('.mgal'))) return; // 룸·홈 갤러리 전용 라이트박스
     if (img.getAttribute('role') === 'button') return;    // site.js·인라인 라이트박스가 이미 처리
     if (img.getAttribute('aria-hidden') === 'true') return;
     if (!big(img)) return;

@@ -45,6 +45,7 @@ def test_setup_template_cards_are_keyboard_clickable_for_zoom():
 
 def test_lightbox_does_not_stack_over_existing_button_images():
     assert "if (img.getAttribute('role') === 'button') return;" in LIGHTBOX_JS
+    assert "img.closest('.gal') || img.closest('.mgal')" in LIGHTBOX_JS
 
 
 def test_paid_equipment_thumbnails_are_zoomable_not_dead_clicks():
