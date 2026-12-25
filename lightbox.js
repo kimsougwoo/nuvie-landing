@@ -30,7 +30,31 @@
     img.style.cursor = 'zoom-in';
   }
 
+  function enhanceSetup() {
+    var figs = document.querySelectorAll('figure.setup-item');
+    for (var i = 0; i < figs.length; i++) {
+      var fig = figs[i];
+      if (fig.dataset.setupZoom === '1') continue;
+      var im = fig.querySelector('img');
+      if (!im) continue;
+      fig.dataset.setupZoom = '1';
+      fig.setAttribute('role', 'button');
+      fig.setAttribute('tabindex', '0');
+      fig.setAttribute('aria-label', (im.alt || '배경 세팅') + ' 크게 보기');
+      fig.style.cursor = 'zoom-in';
+      (function (img) {
+        fig.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            open(img.currentSrc || img.src, img.alt);
+          }
+        });
+      })(im);
+    }
+  }
+
   function enhanceAll() {
+    enhanceSetup();
     var imgs = document.images || [];
     for (var i = 0; i < imgs.length; i++) enhance(imgs[i]);
   }
@@ -83,6 +107,15 @@
 
   document.addEventListener('click', function (ev) {
     var el = ev.target;
+    var setupFig = el && el.closest ? el.closest('figure.setup-item') : null;
+    if (setupFig) {
+      var sim = setupFig.querySelector('img');
+      if (sim) {
+        ev.preventDefault();
+        open(sim.currentSrc || sim.src, sim.alt);
+        return;
+      }
+    }
     if (!el || el.tagName !== 'IMG' || el.dataset.zoom !== '1') return;
     var src = el.currentSrc || el.src;
     if (!src) return;

@@ -536,6 +536,11 @@ html{scroll-behavior:smooth}
 
   /* 11) 로딩 스켈레톤 — 은은한 opacity 펄스(글로우/시머 아님), reduced-motion이면 정지 */
   .nv-skel{background:color-mix(in srgb,var(--ink) 9%,var(--panel));border-radius:5px;animation:nvSkel 1.4s ease-in-out infinite}
+.cal-skel-cell{min-height:96px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 7px 9px}
+.cal-skel-cell::before{content:"";display:block;width:22px;height:12px;border-radius:3px;background:color-mix(in srgb,var(--ink) 9%,var(--panel));animation:nvSkel 1.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.cal-skel-cell::before{animation:none!important}}
+.roominfo-link{display:block;color:inherit;text-decoration:none}
+.roominfo-link:hover{text-decoration:underline;text-underline-offset:3px}
   @keyframes nvSkel{0%,100%{opacity:.55}50%{opacity:.92}}
 
   /* 1) 스크롤 리빌 — CSS 네이티브(지원 브라우저만 html.nv-vt), 미지원/Firefox는 기존 JS 폴백 */

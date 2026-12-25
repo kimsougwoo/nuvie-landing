@@ -338,7 +338,7 @@
             <p id="seasonNoteA" data-until="2026-11-01" hidden style="color:var(--accent)"><strong style="color:var(--ink);font-weight:700">지금 A룸 블랙 호리존에는 할로윈 세팅이 있습니다<br>10월 31일까지</strong></p>
             <script>(function(){var n=document.getElementById('seasonNoteA');if(!n)return;var today=new Date(Date.now()+9*3600*1000).toISOString().slice(0,10);if(today<n.dataset.until)n.hidden=false;})();</script>
             <p>평일 40,000원 / 주말 45,000원 (시간당⁠·⁠4인 기준) · 최소 2시간 · <a href="https://www.hourplace.co.kr/place/61823" target="_blank" rel="noopener" data-hp="a|price_link" style="color:var(--accent);font-weight:600;white-space:nowrap">A룸 예약 &rarr;</a><br>준비⁠·⁠정리 시간도 이용 시간에 포함됩니다.</p>
-            <p>비치 조명은 무료입니다 —<br>지속광 3대 · 순간광 2대(동조기 포함) · 모디파이어 7종 · 스탠드 7대 · 붐암 1개 · 스모그머신(무료)<br>유료 장비(대관 1회당, 이용 시간과 무관) —<br>FC-60B 세트 10,000원 · 파보튜브 15C 10,000원 · 브이플랫(1대⁠·⁠A⁠·⁠B 공용) 5,000원</p>
+            <p><a class="roominfo-link" href="/props">비치 조명은 무료입니다 —<br>지속광 3대 · 순간광 2대(동조기 포함) · 모디파이어 7종 · 스탠드 7대 · 붐암 1개 · 스모그머신(무료)<br>유료 장비(대관 1회당, 이용 시간과 무관) —<br>FC-60B 세트 10,000원 · 파보튜브 15C 10,000원 · 브이플랫(1대⁠·⁠A⁠·⁠B 공용) 5,000원</a></p>
             <p>가구⁠·⁠소품은 자유롭게 옮겨 쓰셔도 됩니다.<br>퇴실 때 제자리로만 돌려주세요.</p>
             <p>개인 천⁠·⁠소품 반입 가능<br>건물 주차장은 없습니다</p>
             <a id="roomInfoBookA" class="btn room-booking-cta" href="#availability" data-book="a">A룸 예약 가능 시간 확인</a>
@@ -357,7 +357,7 @@
           <div class="room-booking-info" aria-labelledby="roomInfoTitleB">
             <h3 id="roomInfoTitleB">예약 전 확인</h3>
             <p>평일 40,000원 / 주말 45,000원 (시간당⁠·⁠4인 기준) · 최소 2시간 · <a href="https://www.hourplace.co.kr/place/62341" target="_blank" rel="noopener" data-hp="b|price_link" style="color:var(--accent);font-weight:600;white-space:nowrap">B룸 예약 &rarr;</a><br>준비⁠·⁠정리 시간도 이용 시간에 포함됩니다.</p>
-            <p>비치 조명은 무료입니다 —<br>지속광 1대 · 순간광 2대(동조기 포함) · 팔각 소프트박스 · 스탠드 5대<br>유료 장비(대관 1회당, 이용 시간과 무관) —<br>브이플랫(1대⁠·⁠A⁠·⁠B 공용) 5,000원</p>
+            <p><a class="roominfo-link" href="/props">비치 조명은 무료입니다 —<br>지속광 1대 · 순간광 2대(동조기 포함) · 팔각 소프트박스 · 스탠드 5대<br>유료 장비(대관 1회당, 이용 시간과 무관) —<br>브이플랫(1대⁠·⁠A⁠·⁠B 공용) 5,000원</a></p>
             <p>가구⁠·⁠소품은 자유롭게 옮겨 쓰셔도 됩니다.<br>퇴실 때 제자리로만 돌려주세요.</p>
             <p>개인 천⁠·⁠소품 반입 가능<br>건물 주차장은 없습니다<br>커피머신은 촬영 소품이라 사용은 어렵습니다.</p>
             <a id="roomInfoBookB" class="btn room-booking-cta" href="#availability" data-book="b">B룸 예약 가능 시간 확인</a>
@@ -502,6 +502,7 @@
           try{ if(lbTrigger)lbTrigger.focus(); }catch(e){} lbTrigger=null; }
         lb.addEventListener('click',function(e){ if(e.target===lb && Date.now()-lbOpenedAt>300) closeLb(); });
         document.getElementById('reviewLightboxClose').addEventListener('click',closeLb);
+        lbImg.addEventListener('click',closeLb);
         document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&lb.style.display==='flex') closeLb(); });
         // 2026-09-17 P0: 모바일 룸 갤러리(.mgal)가 같은 라이트박스를 쓴다 — open/close 만 클로저 밖으로.
         window.NUVIE_LB={open:openLb,close:closeLb};
@@ -623,10 +624,10 @@
             <span style="display:inline-flex;align-items:center;gap:6px"><i style="width:9px;height:9px;border-radius:2px;background:var(--calB);display:inline-block"></i>B룸</span>
           </div>
         </div>
-        <div id="calLastUpdated" aria-live="polite" style="display:none;margin:-4px 0 10px;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums"></div>
-        <div id="calSpecialNotice" style="display:none;margin:-4px 0 10px;font-size:12px;color:var(--dim);line-height:1.6"></div>
+        <div id="calLastUpdated" aria-live="polite" style="min-height:18px;margin:-4px 0 10px;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums"></div>
+        <div id="calSpecialNotice" style="min-height:19px;margin:-4px 0 10px;font-size:12px;color:var(--dim);line-height:1.6"></div>
         <div id="calDow" style="display:grid;grid-template-columns:repeat(7,1fr)"></div>
-        <div id="calGrid" style="display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line);border-radius:0 0 5px 5px;overflow:hidden"><div class="nv-skel" aria-hidden="true" style="grid-column:1/-1;height:280px;border-radius:0 0 5px 5px"></div></div>
+        <div id="calGrid" aria-busy="true" style="display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line);border-radius:0 0 5px 5px;overflow:hidden"><div class="cal-skel-cell" aria-hidden="true"></div><div class="cal-skel-cell" aria-hidden="true"></div><div class="cal-skel-cell" aria-hidden="true"></div><div class="cal-skel-cell" aria-hidden="true"></div><div class="cal-skel-cell" aria-hidden="true"></div><div class="cal-skel-cell" aria-hidden="true"></div><div class="cal-skel-cell" aria-hidden="true"></div><div class="cal-skel-cell" aria-hidden="true"></div><div class="cal-skel-cell" aria-hidden="true"></div><div class="cal-skel-cell" aria-hidden="true"></div><div class="cal-skel-cell" aria-hidden="true"></div><div class="cal-skel-cell" aria-hidden="true"></div><div class="cal-skel-cell" aria-hidden="true"></div><div class="cal-skel-cell" aria-hidden="true"></div><div class="cal-skel-cell" aria-hidden="true"></div><div class="cal-skel-cell" aria-hidden="true"></div><div class="cal-skel-cell" aria-hidden="true"></div><div class="cal-skel-cell" aria-hidden="true"></div><div class="cal-skel-cell" aria-hidden="true"></div><div class="cal-skel-cell" aria-hidden="true"></div><div class="cal-skel-cell" aria-hidden="true"></div><div class="cal-skel-cell" aria-hidden="true"></div><div class="cal-skel-cell" aria-hidden="true"></div><div class="cal-skel-cell" aria-hidden="true"></div><div class="cal-skel-cell" aria-hidden="true"></div><div class="cal-skel-cell" aria-hidden="true"></div><div class="cal-skel-cell" aria-hidden="true"></div><div class="cal-skel-cell" aria-hidden="true"></div><div class="cal-skel-cell" aria-hidden="true"></div><div class="cal-skel-cell" aria-hidden="true"></div><div class="cal-skel-cell" aria-hidden="true"></div><div class="cal-skel-cell" aria-hidden="true"></div><div class="cal-skel-cell" aria-hidden="true"></div><div class="cal-skel-cell" aria-hidden="true"></div><div class="cal-skel-cell" aria-hidden="true"></div></div>
         <div id="calEmpty" role="status" aria-live="polite" style="display:none;margin-top:12px;padding:11px 14px;border:1px solid var(--line);border-radius:4px;background:var(--elev);font-size:12.5px;color:var(--dim);line-height:1.6">현재 확인되는 시간이 없습니다.</div>
         <div id="calFetchWarn" role="alert" style="display:none;margin-top:12px;padding:11px 14px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:4px;background:var(--elev);font-size:12.5px;color:var(--dim);line-height:1.6">예약 현황을 불러오지 못했습니다. 아워플레이스에서 확인해 주세요: <a href="https://www.hourplace.co.kr/place/61823" target="_blank" rel="noopener" data-hp="a|calendar_fallback" style="color:var(--accent)">A룸 예약</a> · <a href="https://www.hourplace.co.kr/place/62341" target="_blank" rel="noopener" data-hp="b|calendar_fallback" style="color:var(--accent)">B룸 예약</a></div>
         <div id="dayDetail" style="display:none;margin-top:14px;border:1px solid var(--line);border-radius:6px;padding:16px 18px;background:var(--elev)">
@@ -1129,7 +1130,16 @@
     var dows=['일','월','화','수','목','금','토'];
     dows.forEach(function(n,i){var d=document.createElement('div');d.textContent=n;d.style.cssText='text-align:center;font-size:11px;padding:8px 0;color:'+((i===0||i===6)?'var(--dim)':'var(--faint)');dowEl.appendChild(d);});
   })();
-  function renderCal(){
+  function renderSkeleton(){
+ var now=new Date(), firstDow=new Date(now.getFullYear(),now.getMonth(),1).getDay();
+ var days=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
+ var total=Math.ceil((firstDow+days)/7)*7;
+ gridEl.setAttribute('aria-busy','true');
+ titleEl.textContent=now.getFullYear()+'. '+pad(now.getMonth()+1);
+ gridEl.innerHTML='';
+ for(var i=0;i<total;i++){var c=document.createElement('div');c.className='cal-skel-cell';c.setAttribute('aria-hidden','true');gridEl.appendChild(c);}
+}
+function renderCal(){
     var src=(EVENTS&&EVENTS.length)?EVENTS:[];
     if(calEmptyEl)calEmptyEl.style.display=Array.isArray(EVENTS)&&EVENTS.length===0?'block':'none';
     var byDate={};
@@ -1174,13 +1184,14 @@
         }).join(' · ');
         calSpecialNoticeEl.style.display='block';
       }else{
-        calSpecialNoticeEl.style.display='none';calSpecialNoticeEl.textContent='';
-      }
+calSpecialNoticeEl.textContent='';
+             }
     }
     var firstDow=new Date(vy,vm,1).getDay();
     var daysInMonth=new Date(vy,vm+1,0).getDate();
     var totalCells=Math.ceil((firstDow+daysInMonth)/7)*7;
     var start=new Date(vy,vm,1-firstDow);
+    gridEl.setAttribute('aria-busy','false');
     gridEl.innerHTML='';
     for(var i=0;i<totalCells;i++){
       var d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i);
@@ -1320,6 +1331,7 @@
       .catch(function(){
         // 실패는 "이번 달 예약 0건"과 다르게 보여야 함 — EVENTS는 건드리지 않고(마지막 성공값 유지) 경고만 노출
         setFetchWarn(true);
+        gridEl.setAttribute('aria-busy','false');
         checkedPromise.then(function(checked){
           if(!isAvailabilityFresh(checked)){
             try{if(window.nvResetFreeLabels)window.nvResetFreeLabels();}catch(e){}
@@ -1329,7 +1341,7 @@
         if(!availRetried){availRetried=true;setTimeout(loadAvailability,90*1000);}  // 1.5분 후 1회만 재시도
       });
   }
-  renderCal();              // 즉시 빈 달력
+  renderSkeleton();          // 응답 전 스켈레톤 유지(빈 달력 금지)
   loadAvailability();       // 실데이터
   setInterval(loadAvailability, 30*60*1000);  // 30분마다 갱신
     // 11-22: 백그라운드 탭은 타이머가 스로틀돼 «6시간 늦음» 배너가 남았다 — 탭 복귀 즉시 재조회.
@@ -1631,7 +1643,8 @@
   var SEEN_KEY='nvSetupNoticeDismissed';
   try{ if(sessionStorage.getItem(SEEN_KEY)==='1') return; }catch(e){}
   var prevOverflow='', prevFocus=null, shown=false;
-  function openPopup(){ if(shown) return; shown=true; prevFocus=document.activeElement; prevOverflow=document.body.style.overflow; document.body.style.overflow='hidden'; pop.hidden=false; try{document.getElementById('setupNoticeClose').focus();}catch(e){} }
+  function otherDialogOpen(){ var lb=document.getElementById('reviewLightbox'); if(lb&&getComputedStyle(lb).display!=='none') return true; return Array.prototype.some.call(document.querySelectorAll('[role="dialog"]'),function(d){ return d!==pop&&!d.hidden&&getComputedStyle(d).display!=='none'; }); }
+function openPopup(){ if(shown) return; if(otherDialogOpen()){ if(!openPopup._retry){ openPopup._retry=setTimeout(function(){ openPopup._retry=null; openPopup(); },5000); } return; } shown=true; prevFocus=document.activeElement; prevOverflow=document.body.style.overflow; document.body.style.overflow='hidden'; pop.hidden=false; try{document.getElementById('setupNoticeClose').focus();}catch(e){} }
   function closePopup(){ pop.hidden=true; document.body.style.overflow=prevOverflow; try{sessionStorage.setItem(SEEN_KEY,'1');}catch(e){} try{ if(prevFocus&&prevFocus.focus) prevFocus.focus(); }catch(e){} }
   ['setupNoticeClose','setupNoticeClose2'].forEach(function(id){ var b=document.getElementById(id); if(b) b.addEventListener('click',closePopup); });
   pop.addEventListener('click',function(e){ if(e.target===pop) closePopup(); });

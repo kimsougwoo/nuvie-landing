@@ -169,7 +169,7 @@ HUB = (ROOT / "index.html").read_text(encoding="utf-8")
 
 
 def test_hub_reads_checked_file_and_gates_labels():
-    seg = HUB[HUB.index("function loadAvailability"):HUB.index("renderCal();              // 즉시 빈 달력")]
+    seg = HUB[HUB.index("function loadAvailability"):HUB.index("renderSkeleton();")]
     assert "availability_checked.json" in seg
     assert "nvAvailFresh" in seg and "nvResetFreeLabels" in seg
     assert "var basis=(typeof checked==='string'&&checked)?checked:null;" in seg

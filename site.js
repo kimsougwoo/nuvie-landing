@@ -162,6 +162,7 @@
       // width/height 는 A룸 후기 확대(openReview)만 넣는다 — 닫을 때 지워 갤러리 확대에 남지 않게(/b 는 넣은 적이 없어 동작 동일)
       function closeLb(){ lbTok++; lb.style.display='none'; lbImg.src=''; lbImg.style.filter=''; lbImg.removeAttribute('width'); lbImg.removeAttribute('height'); document.body.style.overflow=prevOv; try{ if(trig) trig.focus(); }catch(e){} trig=null; }
       lb.addEventListener('click',function(e){ if(e.target===lb) closeLb(); });
+      lbImg.addEventListener('click',closeLb);
       lbClose.addEventListener('click',closeLb);
       document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&lb.style.display==='flex') closeLb(); });
       // 2026-09-29 UX 실측 U-07: /a 후기 사진은 <a target=_blank href=아워 CDN 원본> 이라 눌러도 사이트 안에서 안 커지고

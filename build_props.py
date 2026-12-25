@@ -309,7 +309,7 @@ def render_paid(rows, room):
     for r in rows:
         pid = r.get("photo")
         src = photo_for(pid) if pid else None
-        ph = ('<img src="%s" alt="%s" loading="lazy" width="600" height="600">'
+        ph = ('<img src="%s" alt="%s" loading="lazy" width="600" height="600" data-zoom="1" style="cursor:zoom-in">'
               % (src, esc(r["name"]))) if src else (
               '<span class="props-photo-fallback">%s</span>' % esc(r["name"]))
         sub = ('<span class="props-paid-sub">%s</span>' % esc(r["sub"])) if r.get("sub") else ""

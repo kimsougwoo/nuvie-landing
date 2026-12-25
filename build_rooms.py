@@ -623,7 +623,7 @@ def render_paid_cards(room: dict) -> str:
                 if p.exists():
                     src = "/img/props/%s.%s" % (pid, ext)
                     break
-        thumb = ('<span class="pc-ph"><img src="%s" alt="" loading="lazy" width="112" height="84"></span>' % src) if src else '<span class="pc-ph"></span>'
+        thumb = ('<span class="pc-ph"><img src="%s" alt="" loading="lazy" width="112" height="84" data-zoom="1" style="cursor:zoom-in"></span>' % src) if src else '<span class="pc-ph"></span>'
         items.append('<li>%s<span class="pc-b"><b>%s</b><span class="pc-p">%s</span></span></li>'
                      % (thumb, esc(r["name"]), esc(r["price"])))
     label = ("%d종 모두 " % len(rows)) if len(rows) > 1 else ""
