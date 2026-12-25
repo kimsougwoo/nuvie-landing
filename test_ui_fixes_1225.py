@@ -13,6 +13,8 @@ def test_notice_popup_never_opens_over_another_dialog():
     assert "if(otherDialogOpen()){" in HUB
     assert "openPopup._retry=setTimeout" in HUB
     assert "setTimeout(openPopup,6000)" in HUB
+    assert "window.__nvNoticeResume" in HUB
+    assert "if(typeof window.__nvNoticeResume==='function') window.__nvNoticeResume();" in HUB
 
 
 def test_lightbox_image_click_closes_overlay():
