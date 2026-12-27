@@ -1,10 +1,17 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-27",
   "source": "A+B 통합(메인 집계)",
   "rating": 5.0,
-  "count": 33,
+  "count": 34,
   "auto": "hourplace_reviews_scrape (2026-08-25 대표 지시로 완전 자동·수동 큐레이션 폐기)",
   "reviews": [
+    {
+      "name": "갸***",
+      "date": "2026-12-27",
+      "rating": 5,
+      "text": "사장님이 친절하시고 스튜디오도 예뻐요♡♡\n촬영너무너무 잘했습니다!",
+      "photos": []
+    },
     {
       "name": "아***",
       "date": "2026-12-18",

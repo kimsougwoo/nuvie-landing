@@ -3,6 +3,12 @@
   "_source": "api2.hourplace.co.kr /place/{id}/feedback",
   "reviews": [
     {
+      "feedback_id": 211986,
+      "date": "2026-12-27",
+      "rating": 5.0,
+      "text": "사장님이 친절하시고 스튜디오도 예뻐요♡♡\n촬영너무너무 잘했습니다!"
+    },
+    {
       "feedback_id": 211255,
       "date": "2026-12-18",
       "rating": 5.0,
