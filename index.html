@@ -211,6 +211,11 @@
           <!-- 2026-08-04: 룸 뱃지는 이제 해당 룸 페이지로 직행한다(종전엔 둘 다 #rooms 앵커였다). -->
           <a href="/a" data-room-detail="a" data-room-detail-from="hero_badge" style="font-family:var(--label-font);font-size:11.5px;letter-spacing:.06em;color:#EDEDEF;border:1px solid rgba(255,255,255,.28);padding:5px 12px;border-radius:999px;white-space:nowrap;text-decoration:none">A룸 · 동양풍</a>
           <a href="/b" data-room-detail="b" data-room-detail-from="hero_badge" style="font-family:var(--label-font);font-size:11.5px;letter-spacing:.06em;color:#EDEDEF;border:1px solid rgba(255,255,255,.28);padding:5px 12px;border-radius:999px;white-space:nowrap;text-decoration:none">B룸 · 화이트 티타임 카페</a>
+          <!-- 2026-12-28 (rec_id=60a0db956b8a): 히어로 빈시간 배지 — 데스크탑 첫 화면엔 달력(5447px 아래) 도착 전엔
+               실시간 빈 시간 신호가 없었다(방문 +16%인데 이동률 14.3%→9.3%). avail-label.js nvApplyFreeLabels 가 채움:
+               A·B 중 더 이른 쪽, 신선하면 style.display='inline-flex'로 노출(heroReviewBadge 패턴), 슬롯 없음 → 숨김 유지.
+               배치 = A·B룸 칩 뒤, 후기 칩 앞 — 읽는 순서 = 요금 → 룸 고르기 → 빈 시간 확인, 소셜 프루프는 마지막. -->
+          <a id="heroAvailBadge" href="#availability" style="display:none;align-items:center;gap:5px;font-family:var(--label-font);font-size:11.5px;letter-spacing:.06em;color:#EDEDEF;border:1px solid rgba(255,255,255,.28);padding:5px 12px;border-radius:999px;white-space:nowrap;text-decoration:none"></a>
           <!-- 2026-09-30 U-13: 후기 칩인데 룸 소개(#rooms)로 갔다 → 후기 섹션으로. -->
           <a href="#reviews" id="heroReviewBadge" style="display:none;align-items:center;gap:5px;font-family:var(--label-font);font-size:11.5px;letter-spacing:.06em;color:#EDEDEF;border:1px solid rgba(255,255,255,.28);padding:5px 12px;border-radius:999px;white-space:nowrap;text-decoration:none"><span style="color:rgba(255,255,255,.72)" aria-hidden="true">★</span><span id="heroReviewText"></span></a>
         </div>
@@ -877,7 +882,8 @@
   ['book-b','end-b','book-mobile-b','book-side-b'].forEach(function(id){var e=document.getElementById(id);if(e){e.href=B_URL;e.addEventListener('click',trackBook('b'));}});
   // 히어로 CTA 2개 계측 신설 — 종전엔 id도 핸들러도 없어 클릭이 전부 소멸했다.
   // ⚠️ 별도 이벤트명(hero_cta_click). book_click 은 광고 파일럿 사전등록 지표라 여기서 발화 금지.
-  ['hero-rooms','hero-gallery','hero-book'].forEach(function(id){
+  // 2026-12-28: heroAvailBadge 추가 — 빈시간 배지 클릭도 hero_cta_click placement=heroAvailBadge로 발화(«추가만»).
+  ['hero-rooms','hero-gallery','hero-book','heroAvailBadge'].forEach(function(id){
     var e=document.getElementById(id); if(!e) return;
     e.addEventListener('click',function(){
       clarityTag('event','hero_cta_click'); clarityTag('placement',id);

@@ -279,6 +279,9 @@ html{scroll-behavior:smooth}
     .hero{height:auto!important;min-height:72vh!important;min-height:72svh!important}
     .herocta{width:100%;flex-direction:column;align-items:stretch}
     .herocta a{width:100%;justify-content:center}
+    /* 2026-12-28 (rec_id=60a0db956b8a): 히어로 빈시간 배지 모바일 숨김 — 스티키바가 같은 «빠른 빈 시간»을 이미
+       상시 노출하고, 칩 5개면 히어로가 줄바꿈돼 어색해진다. 인라인 style이 CSS를 이기므로 !important 필수(관례). */
+    #heroAvailBadge{display:none!important}
 
     /* 2) 통계바 4열→2×2 + 격자선 정합 + 패딩 축소 (베이스가 inline grid-template-columns/border라 !important 필요) */
     .info{grid-template-columns:repeat(2,1fr)!important}

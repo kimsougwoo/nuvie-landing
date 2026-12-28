@@ -92,6 +92,23 @@
       var room = String(rs[i].getAttribute('data-book') || '').toUpperCase();
       if (room === 'A' || room === 'B') w.nvApplyFreeLabel(rs[i], room + '룸', room, events, now);
     }
+    // 2026-12-28 (rec_id=60a0db956b8a): 히어로 빈시간 배지(허브 전용, 룸 중립) — 데스크탑 첫 화면엔 달력 도착
+    //   전엔 실시간 빈 시간 신호가 없었다. A·B 모두 계산해 더 이른 쪽을 노출. style.display='inline-flex'
+    //   (heroReviewBadge 패턴), 슬롯 없음 → 숨김 유지(never claim a slot we cannot see).
+    var hb = document.getElementById('heroAvailBadge');
+    if (hb){
+      var sa = w.nvFirstFree(events, now, 'A');
+      var sb = w.nvFirstFree(events, now, 'B');
+      var best = (sa && sb) ? ((sa.date < sb.date || (sa.date === sb.date && sa.hour <= sb.hour)) ? sa : sb) : (sa || sb);
+      var t = w.nvFreeText(best);
+      if (t){
+        hb.textContent = '빠른 빈 시간 · ' + t;
+        hb.setAttribute('aria-label', '가장 빠른 빈 시간 ' + t + ' — 예약 가능 시간 달력으로 이동');
+        hb.style.display = 'inline-flex';
+      } else {
+        hb.style.display = 'none';
+      }
+    }
   };
 
   w.nvResetFreeLabels = function(){
@@ -111,6 +128,9 @@
     reset(document.getElementById('book-mobile-b'));
     var rs = document.querySelectorAll('.sticky-book a[data-book]');
     for (var i = 0; i < rs.length; i++) reset(rs[i]);
+    // 2026-12-28: 히어로 배지 원래 상태=숨김 복원 — 신선도 없음·fetch 실패·재시도 경로도 이 리셋이 커버한다.
+    var hb = document.getElementById('heroAvailBadge');
+    if (hb) hb.style.display = 'none';
   };
 
   // Room pages do not load the calendar, so they fetch the same file here. The hub calls nvApplyFreeLabels after its own fetch.
