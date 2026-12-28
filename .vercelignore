@@ -9,6 +9,7 @@ __pycache__/
 .pytest_cache/
 # 운영 문서·내부 보고서
 *.md
+audit-*/
 followup-audit-report-*.html
 phase0-e2e-report-*.html
 room.template.html

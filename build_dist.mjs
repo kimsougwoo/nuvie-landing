@@ -63,6 +63,7 @@ function walk(dir) {
     const abs = path.join(dir, ent.name);
     const rel = path.relative(ROOT, abs).split(path.sep).join("/");
     if (!rel.includes("/") && BUILD_ONLY.has(ent.name)) continue;
+    if (!rel.includes("/") && ent.isDirectory() && ent.name.startsWith("audit-")) continue;
     if (ignored(rel, ent.isDirectory())) continue;
     if (ent.isDirectory()) walk(abs);
     else files.push(rel);

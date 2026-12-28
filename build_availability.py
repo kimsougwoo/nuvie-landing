@@ -375,8 +375,11 @@ def _update_history(old_events, today, path=None):
     if os.path.exists(path):
         try:
             hist = json.load(open(path, encoding="utf-8"))
-        except Exception:
-            hist = {"events": []}
+        except Exception as exc:
+            # 2026-12-29: 손상된 과거 예약 원장을 빈 목록으로 덮어쓰지 않는다.
+            raise RuntimeError(f"availability_history corrupt: {type(exc).__name__}") from exc
+        if not isinstance(hist, dict) or not isinstance(hist.get("events"), list):
+            raise RuntimeError("availability_history corrupt: invalid shape")
     existing = hist.get("events") or []
     seen = {(e.get("date"), e.get("start"), e.get("end"), e.get("room")) for e in existing}
     added = 0
@@ -393,7 +396,10 @@ def _update_history(old_events, today, path=None):
                                      e.get("end") or 0, e.get("room") or ""))
         hist["events"] = existing
         hist["updated"] = datetime.datetime.now().isoformat(timespec="minutes")
-        json.dump(hist, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        tmp = path + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump(hist, fh, ensure_ascii=False, indent=1)
+        os.replace(tmp, path)
         print(f"  history: 과거예약 {added}건 누적(repo 밖 · 총 {len(existing)}건)")
 
 
@@ -464,6 +470,7 @@ OWNER_BY_KEY = {
     "availability_unreadable_events": "fyi",
     "availability_previous_unreadable": "fyi",
     "availability_push_failed": "fyi",
+    "availability_history_failed": "fyi",
 }
 
 
@@ -706,7 +713,9 @@ def main(argv=None, repo=None):
     try:
         _update_history(old_events, today)
     except Exception as e:
-        print("  history 저장 실패(무시, 본 기능 계속):", e)
+        print("  history 저장 실패(원본 보존·덮어쓰기 중단):", e)
+        _alert("availability_history_failed",
+               f"과거 예약 원장(availability_history.json) 저장 실패 — 원본 보존, 덮어쓰기 중단: {e}")
 
     events, fetched_ok, fetch_failed = compute_events(env, today, old_events, problems=problems)
     if fetched_ok > 0:

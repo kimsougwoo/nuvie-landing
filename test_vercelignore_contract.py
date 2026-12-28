@@ -33,7 +33,8 @@ def _ignored(path, patterns):
     parts = path.split("/")
     for pat in patterns:
         if pat.endswith("/"):
-            if pat.rstrip("/") in parts[:-1]:
+            d = pat.rstrip("/")
+            if any(fnmatch.fnmatch(part, d) for part in parts[:-1]):
                 return True
             continue
         if "/" in pat:
@@ -52,6 +53,13 @@ def _tracked():
 
 def test_vercelignore_exists():
     assert IGNORE.exists(), ".vercelignore 가 없으면 내부 파일이 전부 공개된다"
+
+
+def test_audit_artifacts_are_neither_tracked_nor_shipped():
+    """2026-12-29: audit-* 캡처·보고서가 저장소 추적과 Vercel 배포에 들어가지 않는다."""
+    assert any(_ignored("audit-20261228/report.html", _patterns()) for _ in [0])
+    tracked = [p for p in _tracked() if p.startswith("audit-")]
+    assert not tracked, f"감사 산출물이 git에 추적됨: {tracked[:3]}"
 
 
 def test_internal_files_are_excluded():

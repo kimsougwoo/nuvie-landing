@@ -20,6 +20,9 @@ test_build_props.py
 test_props_filter.js
 test_props_page.py
 
+# 내부 감사 산출물(캡처·보고서)은 저장소·공개 배포에 넣지 않는다(2026-12-29 공개 노출 점검).
+audit-*/
+
 # 배포 빌드 결과물(build_dist.mjs, Vercel 이 서버에서 만든다)
 dist/
 .fast/

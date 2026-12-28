@@ -12,8 +12,16 @@
 실행: cd C:\\Users\\kgr96\\Projects\\nuvie-landing && python -m pytest test_availability_no_dirty.py -q
 """
 import os, sys, json, subprocess
+import pytest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_availability as B
+
+
+@pytest.fixture(autouse=True)
+def _isolate_history(tmp_path_factory, monkeypatch):
+    """시험이 운영 availability_history.json(과거 예약 원장)을 덮지 않게 별도 tmp로 격리한다."""
+    hist = tmp_path_factory.mktemp("history") / "availability_history.json"
+    monkeypatch.setattr(B, "HISTORY_PATH", str(hist))
 
 
 def _git(repo, *args):
