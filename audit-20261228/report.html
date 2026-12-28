@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<script src="/analytics-guard.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>NUVIE 랜딩 디자인 감사 — 2026-12-28</title>
+  <style>
+    :root{--bg:#f6f4f1;--panel:#fff;--ink:#1b1b1d;--dim:#626168;--line:#dedbd6;--accent:#8c5b43;--ok:#2e7657;--warn:#a05d24;--block:#9a443e}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans KR",Arial,sans-serif;line-height:1.65}.wrap{max-width:1080px;margin:0 auto;padding:48px 24px 80px}.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}h1{font-size:clamp(30px,5vw,54px);line-height:1.12;letter-spacing:-.045em;margin:10px 0 14px}h2{font-size:22px;letter-spacing:-.025em;margin:0 0 16px}h3{font-size:16px;margin:20px 0 8px}.sub{color:var(--dim);margin:0 0 28px}.hero,.section,.gate{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:28px 30px}.hero{border-top:4px solid var(--accent);margin-bottom:16px}.section{margin-top:16px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card{border:1px solid var(--line);border-radius:8px;padding:18px;background:#fcfbfa}.card strong{display:block;font-size:20px;line-height:1.2;margin:5px 0}.muted{color:var(--dim);font-size:13px}.status{display:inline-flex;align-items:center;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}.done{background:#e5f2eb;color:var(--ok)}.pending{background:#fff0df;color:var(--warn)}table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{color:var(--dim);font-weight:600;background:#faf9f7}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;background:#f0eeeb;border-radius:4px;padding:2px 5px}a{color:var(--accent);text-decoration:underline}.callout{border-left:4px solid var(--ok);background:#f3faf6;padding:15px 17px;border-radius:4px;margin-top:12px}.callout.warn{border-left-color:var(--warn);background:#fff8ee}.meta{display:flex;gap:16px;flex-wrap:wrap;color:var(--dim);font-size:12px;border-top:1px solid var(--line);margin-top:24px;padding-top:14px}.footer{color:var(--dim);font-size:12px;margin-top:24px}
+    .cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.cmp figure{margin:0}.cmp img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;background:#fff}.cmp figcaption{font-size:12px;color:var(--dim);margin-top:6px}
+    details.full{margin:12px 0;border:1px solid var(--line);border-radius:8px;padding:12px 16px;background:#fcfbfa}details.full summary{cursor:pointer;font-weight:700;font-size:13px}
+    .tag{display:inline-flex;align-items:center;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700;white-space:nowrap}.tag.fix{background:#fff0df;color:var(--warn)}.tag.keep{background:#eef0f4;color:#4a5568}.tag.ok{background:#e5f2eb;color:var(--ok)}.tag.bad{background:#f9e5e3;color:var(--block)}
+    @media(max-width:760px){.wrap{padding:28px 14px 56px}.hero,.section,.gate{padding:22px 18px}.grid{grid-template-columns:1fr}.cmp{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">NUVIE / Design Audit</div>
+    <h1>랜딩 디자인 감사 보고서</h1>
+    <p class="sub">작성일 2026-12-28 KST · 기준: 전역 AGENTS.md «웹 디자인 AI 티 제거 기준 25» + «납품 전 점검 9» · 브랜치 <code>audit/design-criteria-1228</code> (기준 커밋 <code>752d902</code>)</p>
+    <div class="callout"><strong>현재 결론</strong><br>4페이지 × 3뷰포트(1440/768/390)를 DOM 실측으로 감사해 오프스케일 간격 23종·모서리 6종·정렬 불일치를 토큰({4,8,12,16,24,32,48}, 96=48×2))으로 통일했습니다. 수정 전 24장 + 수정 후 24장 원해상도 캡처, pytest 480 passed(5 skipped)로 검증했습니다. 라이브 배포는 대표 승인 대상입니다.</div>
+    <div class="meta"><span>테스트: <code>480 passed · 5 skipped</code> (엔진 .venv)</span><span>캡처: 원해상도 PNG 48장</span><span>DOM 메트릭: 12개 페이지-뷰포트</span></div>
+  </section>
+
+  <section class="section">
+    <h2>1. 실행 상태</h2>
+    <div class="grid">
+      <div class="card"><span class="status done">완료</span><strong>감사 + 수정</strong><span class="muted">기준 25 + 점검 9 전 항목 판정, 저위험·국소 수정 적용</span></div>
+      <div class="card"><span class="status done">완료</span><strong>검증</strong><span class="muted">pytest GREEN 2회, build --check rc=0, 캡처 48장, DOM 메트릭 12조합</span></div>
+      <div class="card"><span class="status pending">대기</span><strong>라이브 배포</strong><span class="muted">브랜치 push까지 자동, 배포는 대표 승인 후</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>2. 감사 범위·방법</h2>
+    <table>
+      <thead><tr><th>페이지</th><th>경로</th><th>파일</th><th>구조</th></tr></thead>
+      <tbody>
+        <tr><td>메인 허브</td><td>/</td><td><code>index.html</code></td><td>섹션 스택: 룸 · 후기 · 예약현황 · 오시는 길 · 첫방문 · FAQ</td></tr>
+        <tr><td>A룸</td><td>/a.html</td><td><code>a.html</code></td><td>roomgrid 2열 + 사이드 예약카드 (블랙 호리존)</td></tr>
+        <tr><td>B룸</td><td>/b.html</td><td><code>b.html</code></td><td>동일 구조, 화이트 톤 (통창 자연광)</td></tr>
+        <tr><td>코스프레 스튜디오 (SEO 대표)</td><td>/cosplay-studio.html</td><td><code>cosplay-studio.html</code></td><td>gd-sec 70ch 본문 + FAQ</td></tr>
+      </tbody>
+    </table>
+    <p class="muted">뷰포트: PC 1440×900 · 태블릿 768×1024 · 모바일 390×844. 각 조합을 첫 화면(뷰포트 캡처) + 전체 페이지(전체 캡처)로 24장×2회. 판정은 DOM 실측(<code>page.evaluate</code>로 computed style·rect 추출)과 캡처 육안 확인을 병행. 나머지 SEO 8페이지(black-horizon·dongyang·hanfu·self-photo·white-cafe·price-guide·studio-rental·cosplay-room)는 동일 <code>styles.css</code>·<code>seo.template.html</code>를 상속해 함께 재생성됐습니다.</p>
+  </section>
+
+  <section class="section">
+    <h2>3. 기준 25 판정</h2>
+    <table>
+      <thead><tr><th style="width:4%">#</th><th style="width:24%">기준</th><th style="width:30%">수정 전 실측</th><th style="width:30%">수정 후 실측</th><th style="width:12%">판정</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>크기가 다른 컴포넌트는 서로 다른 모서리</td><td>카드 10px · 리뷰 카드 5px · 팝업 버튼 2px · 닫기 2px · 갤러리 CTA 8px · 날짜 상세 6px — 전부 다름</td><td>카드 계열 6px · 버튼 계열 3px · 패널 4px</td><td><span class="tag fix">수정</span></td></tr>
+        <tr><td>2</td><td>안쪽 모서리는 바깥 모서리·간격에 따라 조정</td><td>경고 박스 4px(전방), 날짜 상세 6px</td><td>경고 박스 0 6px 6px 0(왼쪽 accent 막대와 각=0), 날짜 상세 0</td><td><span class="tag fix">수정</span></td></tr>
+        <tr><td>3</td><td>모든 버튼·태그를 캡슐형으로 만들지 않음</td><td>버튼 3px, 배지·칩 999px — 혼합(위반 아님)</td><td>동일 혼합 유지, 팝업 버튼 2→3px로 .btn(3px)과 통일</td><td><span class="tag keep">유지+통일</span></td></tr>
+        <tr><td>4</td><td>같은 종류 컴포넌트는 모서리 통일</td><td>.btn 3px vs 팝업 버튼 2px vs 갤러리 CTA 8px vs 예약카드 10px vs 리뷰 카드 5px</td><td>버튼 3px 통일, 카드 6px 통일(예약·리뷰)</td><td><span class="tag fix">수정</span></td></tr>
+        <tr><td>5</td><td>기본 간격 4·8·12·16·24·32·48px</td><td>오프스케일 23종(2,3,5,6,7,9,10,11,13,14,18,20,22,26,30,34,54,56,58,70,76,80,92)</td><td>5번 표 매핑 적용, 예외 44(탭)·40(좌우)·96(=48×2)</td><td><span class="tag fix">수정</span></td></tr>
+        <tr><td>6</td><td>그룹 내부 간격 &lt; 그룹 간 간격</td><td>섹션 헤더 gap 18, 카드 내부 18/20, 카드 간 20~56 혼재</td><td>섹션 헤더 gap 16 &lt; 섹션 패딩 96(pc)/48(mob), 카드 내부 16/24, roomgrid 48</td><td><span class="tag fix">수정</span></td></tr>
+        <tr><td>7</td><td>텍스트가 카드 가장자리에 붙지 않음</td><td>예약카드 24, 리뷰 카드 18px 20px, 팝업 30px 28px 24px</td><td>예약카드 24, 리뷰 카드 16px 24px, 팝업 32px 24px 24px, FAQ 24px</td><td><span class="tag fix">수정</span></td></tr>
+        <tr><td>8</td><td>의미 없는 넓은 여백 피함</td><td>푸터 상단 40, 섹션(mob) 58, CTA 섹션(mob) 70</td><td>푸터 32, 섹션 48, CTA 섹션 48</td><td><span class="tag fix">수정</span></td></tr>
+        <tr><td>9</td><td>제목·본문·아이콘·버튼 엄격 정렬</td><td>섹션 번호 최소폭 없음 → 「＋」 섹션만 H2가 오른쪽으로 밀림, 「＋」 인라인 폰트가 작음</td><td>번호 최소폭 1.3em → H2 시작 x 전 섹션 동일(150px×6 pc / 79px×6 mob), 「＋」 폰트 통일</td><td><span class="tag fix">수정</span></td></tr>
+        <tr><td>10</td><td>아이콘 크기·굵기·텍스트 간격 통일</td><td>닫기 버튼 34px, 칩 간격 6, 팝업 동작 간격 10</td><td>닫기 32px, 칩 간격 8, 팝업 동작 12</td><td><span class="tag fix">수정</span></td></tr>
+        <tr><td>11</td><td>들여쓰기로 메뉴 계층 구분</td><td>상단 바(로고·네비·예약) + 모바일 칩바 2단</td><td>기존 구조 유지(계층: 바 → 칩)</td><td><span class="tag keep">유지</span></td></tr>
+        <tr><td>12</td><td>모든 콘텐츠를 같은 크기 카드</td><td>룸 카드 2장 + 사이드 예약카드(300px) + 리뷰 캐러셀(85%)</td><td>크기 계층 존재 — 유지</td><td><span class="tag keep">유지</span></td></tr>
+        <tr><td>13</td><td>각 영역에 시각적 초점 하나</td><td>히어로 h1+CTA, 섹션마다 번호+H2</td><td>캡처로 확인(6번 절)</td><td><span class="tag keep">확인</span></td></tr>
+        <tr><td>14</td><td>모든 텍스트 동시 굵게 금지</td><td>fw 400(본문) / 500(라벨) / 700(버튼·제목) 계층</td><td>유지</td><td><span class="tag keep">유지</span></td></tr>
+        <tr><td>15</td><td>보조 텍스트는 약하게, 선명하게</td><td>--dim #5E5E61, --faint #5C5C63</td><td>대비 실측: dim 6.1:1, 히어로 본문 단락 13.25:1(6번 절)</td><td><span class="tag keep">확인</span></td></tr>
+        <tr><td>16</td><td>핵심 숫자 강조·정렬 통일</td><td>tabular-nums(달력·요금), 달력 셀 패딩 6px 7px 9px</td><td>유지 + 달력 셀 8px(모바일 4px)</td><td><span class="tag keep">유지</span></td></tr>
+        <tr><td>17</td><td>파랑·보라 그라데이션·발광 기본 금지</td><td>중성 회색(accent #5E5E61) + 달력 2색(#8F3D12·#0C5F5B)</td><td>유지, 스크림 무채색</td><td><span class="tag keep">유지</span></td></tr>
+        <tr><td>18</td><td>모든 아이콘에 색상 배경 금지</td><td>테마 버튼 transparent + 1px line</td><td>유지</td><td><span class="tag keep">유지</span></td></tr>
+        <tr><td>19</td><td>카드 안 카드·반복 테두리 줄임</td><td>날짜 상세: 테두리+배경 카드가 달력 섹션 안에 중첩</td><td>날짜 상세: border-top만 + transparent 배경, 경고 박스: 좌측 accent 막대</td><td><span class="tag fix">수정</span></td></tr>
+        <tr><td>20</td><td>그림자 부드럽게, 무거운 그림자 금지</td><td>하단 예약 바 rgba(0,0,0,.22) 0 -6px 18px</td><td>유지(얕고 부드러움), 카드는 테두리 1px(그림자 없음)</td><td><span class="tag keep">유지</span></td></tr>
+        <tr><td>21</td><td>색상만으로 상태 구분 금지</td><td>달력 과거 셀 opacity .6 + 텍스트, 이벤트 칩에 룸명(A/B) 텍스트</td><td>유지 — 색과 텍스트 병행</td><td><span class="tag keep">유지</span></td></tr>
+        <tr><td>22</td><td>획일적 홈페이지 템플릿 금지</td><td>허브(섹션 스택) · 룸(2열+사이드) · SEO(70ch) 3구조</td><td>유지</td><td><span class="tag keep">유지</span></td></tr>
+        <tr><td>23</td><td>제품 용도에 따라 디자인 스타일</td><td>스튜디오 예약: 사진 우선 + 차분한 중성 톤</td><td>유지</td><td><span class="tag keep">유지</span></td></tr>
+        <tr><td>24</td><td>실제 콘텐츠, 데이터 지어내지 않음</td><td>후기 34건 ★5.0(아워플레이스 실데이터), 달력 iCal, 실사진</td><td>유지 — 재생성 후에도 동일 데이터(34건·5.0)</td><td><span class="tag keep">유지</span></td></tr>
+        <tr><td>25</td><td>브랜드·글꼴·상호작용 일관</td><td>NuvieSans/Pretendard, 토큰(--bg/--panel/--line), 버튼 hover</td><td>유지 — 수정분도 동일 토큰 사용</td><td><span class="tag keep">유지</span></td></tr>
+      </tbody>
+    </table>
+    <p class="muted">수정 12개 항목 · 유지/확인 13개 항목. 수정은 전부 저위험·국소(CSS 규칙·인라인 스타일·생성기 템플릿)이며 계측 이벤트·id·href는 불변.</p>
+  </section>
+
+  <section class="section">
+    <h2>4. 납품 전 점검 9</h2>
+    <table>
+      <thead><tr><th style="width:6%">항목</th><th style="width:22%">점검</th><th style="width:52%">실측</th><th style="width:20%">판정</th></tr></thead>
+      <tbody>
+        <tr><td>①</td><td>모서리 둥글기</td><td>DOM 실측: 카드 6px · 버튼 3px · 패널 4px — 4페이지 × 3뷰포트 동일. 캡처 48장 확인</td><td><span class="tag ok">통과</span></td></tr>
+        <tr><td>②</td><td>간격</td><td>상단 바 12px 40px(pc) / 8px 16px(tab·mob) · 섹션 96px(pc·tab) / 48px(mob) · roomgrid 48px · FAQ 24px · 달력 셀 8px/4px · 섹션 번호 64px/39px</td><td><span class="tag ok">통과</span></td></tr>
+        <tr><td>③</td><td>정렬</td><td>H2 시작 x 균일: index pc 150px×6, mob 79px×6 · 로케이션 2열 동일 x(71/720) · 리뷰 카드 x 70(pc)</td><td><span class="tag ok">통과</span></td></tr>
+        <tr><td>④</td><td>시각적 초점</td><td>히어로: h1(42~92px)+CTA 1행+배지 2행 — 캡처에서 초점 확인. 섹션: 번호+H2</td><td><span class="tag ok">통과</span></td></tr>
+        <tr><td>⑤</td><td>장식</td><td>스크림 3겹(무채색) · 그림자 1종 · 테두리 1px 통일 · 배경 2색(흰/패널 #F7F7F8)</td><td><span class="tag ok">통과</span></td></tr>
+        <tr><td>⑥</td><td>정보 밀도</td><td>달력 35셀(실측) · 리뷰 카드 313px(pc)/234px(mob) · 카드 내부 16/24px</td><td><span class="tag ok">통과</span></td></tr>
+        <tr><td>⑦</td><td>색상</td><td>WCAG 대비 전 항목 PASS(6번 절) · 상태 구분은 텍스트 병행</td><td><span class="tag ok">통과</span></td></tr>
+        <tr><td>⑧</td><td>여러 화면 대응</td><td>1440/768/390 전부 캡처 · ≤640 스크롤 다운 시 헤더+칩바 숨김(기존) · CTA 세로 배치(모바일) · 섹션 헤더 줄바꿈(≤560)</td><td><span class="tag ok">통과</span></td></tr>
+        <tr><td>⑨</td><td>제품 식별성</td><td>NuvieSans 라벨 · 섹션 번호(숫자·＋) · 다크/라이트 히어로 톤 · 테마 토글</td><td><span class="tag ok">통과</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section">
+    <h2>5. 간격 토큰 매핑</h2>
+    <p class="muted">토큰 {4, 8, 12, 16, 24, 32, 48} · 섹션 패딩은 48의 배수(96) 허용 · 오프스케일은 최근접 토큰, 동점이면 위(20→24, 10→12, 14→16).</p>
+    <table>
+      <thead><tr><th>원본값</th><th>토큰</th><th>사용처(실측 변경)</th></tr></thead>
+      <tbody>
+        <tr><td>2</td><td>4</td><td>팝업 목록 행 간격(≤480) · 달력 셀 내 요소 간격</td></tr>
+        <tr><td>3</td><td>4</td><td>달력 셀 CSS 규칙 간격(인라인 3px가 지배 — 7열 조밀 그리드)</td></tr>
+        <tr><td>5</td><td>4</td><td>모바일 칩 바 간격(≤374)</td></tr>
+        <tr><td>6</td><td>8</td><td>섹션 킥커 아래 여백 · 달력 셀 좌우 패딩 · 리뷰 사진 그리드 간격</td></tr>
+        <tr><td>7</td><td>8</td><td>달력 셀 패딩(7px→8px)</td></tr>
+        <tr><td>9</td><td>8</td><td>상단 바 예약 버튼 간격 · 달력 셀 아래 패딩</td></tr>
+        <tr><td>10</td><td>12</td><td>상단 바 간격(≤920) · 팝업 동작 간격 · 리뷰 평점 행 아래 여백</td></tr>
+        <tr><td>11</td><td>12</td><td>히어로 CTA 간격 · 리뷰 사진 그리드 아래 여백</td></tr>
+        <tr><td>13</td><td>12</td><td>상단 바 세로 패딩(13px→12px)</td></tr>
+        <tr><td>14</td><td>16</td><td>브랜드[sub] 아래 여백 · 사이드 태그 위 여백</td></tr>
+        <tr><td>18</td><td>16</td><td>섹션 헤더 간격·아래 여백</td></tr>
+        <tr><td>20</td><td>24</td><td>리뷰 패널 패딩 · 푸터 행 간격 · 스펙 항목 패딩(20px 16px→24px 16px)</td></tr>
+        <tr><td>22</td><td>24</td><td>모바일 히어로 좌우 패딩(≤640)</td></tr>
+        <tr><td>26</td><td>24</td><td>팝업 패널 패딩(≤480)</td></tr>
+        <tr><td>30</td><td>32</td><td>히어로 CTA 위 여백 · 섹션 헤더 인라인(한 곳) — 단, 로케이션 항목은 30→24(하단 카드와 정렬 통일 우선)</td></tr>
+        <tr><td>34</td><td>32</td><td>섹션 헤더 인라인(한 곳)</td></tr>
+        <tr><td>54</td><td>48</td><td>하단 예약 바 2행 높이(min-height)</td></tr>
+        <tr><td>56</td><td>48</td><td>roomgrid 기본 간격 · 룸 본문 하단 여백(≤1080)</td></tr>
+        <tr><td>58</td><td>48</td><td>모바일 섹션 패딩</td></tr>
+        <tr><td>70</td><td>48</td><td>모바일 CTA 섹션 패딩</td></tr>
+        <tr><td>76</td><td>96</td><td>룸 본문 섹션 아래 여백 — 단, 스티키 상단 오프셋(top:76px)·스크롤 여백은 위치값이라 유지</td></tr>
+        <tr><td>80</td><td>96</td><td>룸 본문(pc) 상하 패딩</td></tr>
+        <tr><td>92</td><td>96</td><td>히어로(pc) 상단 패딩</td></tr>
+      </tbody>
+    </table>
+    <p class="muted">유지 예외: 44px(탭 타겟 최소 높이) · 40px(전역 좌우 패딩, 섹션 헤더 한 곳) · 96px(=48×2, 섹션 패딩).</p>
+  </section>
+
+  <section class="section">
+    <h2>6. 히어로 대비 실측 (라이트 테마 기본, 공지 팝업 닫힌 상태)</h2>
+    <table>
+      <thead><tr><th>요소</th><th>전경색</th><th>배경</th><th>비율</th><th>기준</th><th>판정</th></tr></thead>
+      <tbody>
+        <tr><td>히어로 상단 라벨</td><td>흰색 계열</td><td>스크림 위 사진(어두움)</td><td>19.65:1</td><td>4.5</td><td><span class="tag ok">PASS</span></td></tr>
+        <tr><td>h1</td><td>흰색 계열</td><td>스크림 위 사진</td><td>7.0:1</td><td>3(대문자)</td><td><span class="tag ok">PASS</span></td></tr>
+        <tr><td>CTA 행</td><td>흰색 계열</td><td>스크림 위 사진</td><td>18.99:1</td><td>4.5</td><td><span class="tag ok">PASS</span></td></tr>
+        <tr><td>테두리 버튼(.line)</td><td>#181818</td><td>(248,248,249)</td><td>약 16.7:1</td><td>4.5</td><td><span class="tag ok">PASS</span></td></tr>
+        <tr><td>테마 버튼</td><td>#5E5E61</td><td>흰 배경</td><td>약 6.1:1</td><td>4.5</td><td><span class="tag ok">PASS</span></td></tr>
+        <tr><td>본문 단락</td><td>#D8D8DA</td><td>스크림 위 사진</td><td>13.25:1</td><td>4.5</td><td><span class="tag ok">PASS</span></td></tr>
+        <tr><td>배지 행</td><td>#EDEDEF</td><td>배경 명도 중앙값 39~76</td><td>7.68~13.08:1</td><td>4.5</td><td><span class="tag ok">PASS</span></td></tr>
+      </tbody>
+    </table>
+    <div class="callout warn"><strong>측정 주석</strong><br>판정 기준은 팝업이 닫힌 fresh 상태입니다. 공지 팝업(오버레이 rgba(0,0,0,.62))이 열리면 전체가 어두워지므로, 1차 측정에서 FAIL로 보였던 2.74/1.00은 모달 상태 아티팩트입니다 — 모달 상태는 배경이 비활성이라 대비 의무가 없습니다. 배경 값은 요소 rect를 격자 샘플링한 명도 중앙값이며, 알파 전경은 합성 후 계산했습니다. impeccable 도구의 low-contrast 경고는 조상 배경만Explore해 스크림(그라데이션 오버레이)을 미인식한 오탐입니다.</div>
+  </section>
+
+  <section class="section">
+    <h2>7. 전후 비교 캡처</h2>
+    <p class="muted">수정 전 = 기준 커밋 <code>752d902</code>(main) · 수정 후 = 브랜치 <code>audit/design-criteria-1228</code> 작업 트리. 모두 로컬 서버(127.0.0.1:8123)에서 원해상도 PNG로 캡처했습니다. 전체 페이지는 클릭하면 펼쳐집니다.</p>
+        <p class="muted">/ · <code>index.html</code> — 섹션 스택: 룸 · 후기 · 예약현황 · 오시는 길 · 첫방문 · FAQ</p>
+    <h3>메인 허브 — PC (1440×900)</h3>
+    <div class="cmp">
+      <figure><img loading="lazy" src="before/index-pc-hero.png" alt="메인 허브 PC 수정 전 히어로"><figcaption>수정 전 — 첫 화면 (1440×900)</figcaption></figure>
+      <figure><img loading="lazy" src="after/index-pc-hero.png" alt="메인 허브 PC 수정 후 히어로"><figcaption>수정 후 — 첫 화면 (1440×900)</figcaption></figure>
+    </div>
+    <details class="full"><summary>전체 페이지 — 수정 전 / 수정 후 나란히</summary>
+    <div class="cmp">
+      <figure><img loading="lazy" src="before/index-pc-full.png" alt="메인 허브 PC 수정전 전체"><figcaption>수정 전 (1425×9668)</figcaption></figure>
+      <figure><img loading="lazy" src="after/index-pc-full.png" alt="메인 허브 PC 수정후 전체"><figcaption>수정 후 (1425×9742)</figcaption></figure>
+    </div>
+    </details>
+    <h3>메인 허브 — 태블릿 (768×1024)</h3>
+    <div class="cmp">
+      <figure><img loading="lazy" src="before/index-tab-hero.png" alt="메인 허브 태블릿 수정 전 히어로"><figcaption>수정 전 — 첫 화면 (768×1024)</figcaption></figure>
+      <figure><img loading="lazy" src="after/index-tab-hero.png" alt="메인 허브 태블릿 수정 후 히어로"><figcaption>수정 후 — 첫 화면 (768×1024)</figcaption></figure>
+    </div>
+    <details class="full"><summary>전체 페이지 — 수정 전 / 수정 후 나란히</summary>
+    <div class="cmp">
+      <figure><img loading="lazy" src="before/index-tab-full.png" alt="메인 허브 태블릿 수정전 전체"><figcaption>수정 전 (768×12684)</figcaption></figure>
+      <figure><img loading="lazy" src="after/index-tab-full.png" alt="메인 허브 태블릿 수정후 전체"><figcaption>수정 후 (753×12893)</figcaption></figure>
+    </div>
+    </details>
+    <h3>메인 허브 — 모바일 (390×844)</h3>
+    <div class="cmp">
+      <figure><img loading="lazy" src="before/index-mob-hero.png" alt="메인 허브 모바일 수정 전 히어로"><figcaption>수정 전 — 첫 화면 (390×844)</figcaption></figure>
+      <figure><img loading="lazy" src="after/index-mob-hero.png" alt="메인 허브 모바일 수정 후 히어로"><figcaption>수정 후 — 첫 화면 (390×844)</figcaption></figure>
+    </div>
+    <details class="full"><summary>전체 페이지 — 수정 전 / 수정 후 나란히</summary>
+    <div class="cmp">
+      <figure><img loading="lazy" src="before/index-mob-full.png" alt="메인 허브 모바일 수정전 전체"><figcaption>수정 전 (390×9683)</figcaption></figure>
+      <figure><img loading="lazy" src="after/index-mob-full.png" alt="메인 허브 모바일 수정후 전체"><figcaption>수정 후 (375×9821)</figcaption></figure>
+    </div>
+    </details>
+        <p class="muted">/a.html · <code>a.html</code> — roomgrid 2열 + 사이드 예약카드 (블랙 호리존)</p>
+    <h3>A룸 — PC (1440×900)</h3>
+    <div class="cmp">
+      <figure><img loading="lazy" src="before/a-pc-hero.png" alt="A룸 PC 수정 전 히어로"><figcaption>수정 전 — 첫 화면 (1440×900)</figcaption></figure>
+      <figure><img loading="lazy" src="after/a-pc-hero.png" alt="A룸 PC 수정 후 히어로"><figcaption>수정 후 — 첫 화면 (1440×900)</figcaption></figure>
+    </div>
+    <details class="full"><summary>전체 페이지 — 수정 전 / 수정 후 나란히</summary>
+    <div class="cmp">
+      <figure><img loading="lazy" src="before/a-pc-full.png" alt="A룸 PC 수정전 전체"><figcaption>수정 전 (1425×9116)</figcaption></figure>
+      <figure><img loading="lazy" src="after/a-pc-full.png" alt="A룸 PC 수정후 전체"><figcaption>수정 후 (1425×9225)</figcaption></figure>
+    </div>
+    </details>
+    <h3>A룸 — 태블릿 (768×1024)</h3>
+    <div class="cmp">
+      <figure><img loading="lazy" src="before/a-tab-hero.png" alt="A룸 태블릿 수정 전 히어로"><figcaption>수정 전 — 첫 화면 (768×1024)</figcaption></figure>
+      <figure><img loading="lazy" src="after/a-tab-hero.png" alt="A룸 태블릿 수정 후 히어로"><figcaption>수정 후 — 첫 화면 (768×1024)</figcaption></figure>
+    </div>
+    <details class="full"><summary>전체 페이지 — 수정 전 / 수정 후 나란히</summary>
+    <div class="cmp">
+      <figure><img loading="lazy" src="before/a-tab-full.png" alt="A룸 태블릿 수정전 전체"><figcaption>수정 전 (753×10781)</figcaption></figure>
+      <figure><img loading="lazy" src="after/a-tab-full.png" alt="A룸 태블릿 수정후 전체"><figcaption>수정 후 (753×11063)</figcaption></figure>
+    </div>
+    </details>
+    <h3>A룸 — 모바일 (390×844)</h3>
+    <div class="cmp">
+      <figure><img loading="lazy" src="before/a-mob-hero.png" alt="A룸 모바일 수정 전 히어로"><figcaption>수정 전 — 첫 화면 (390×844)</figcaption></figure>
+      <figure><img loading="lazy" src="after/a-mob-hero.png" alt="A룸 모바일 수정 후 히어로"><figcaption>수정 후 — 첫 화면 (390×844)</figcaption></figure>
+    </div>
+    <details class="full"><summary>전체 페이지 — 수정 전 / 수정 후 나란히</summary>
+    <div class="cmp">
+      <figure><img loading="lazy" src="before/a-mob-full.png" alt="A룸 모바일 수정전 전체"><figcaption>수정 전 (375×16384)</figcaption></figure>
+      <figure><img loading="lazy" src="after/a-mob-full.png" alt="A룸 모바일 수정후 전체"><figcaption>수정 후 (375×16384)</figcaption></figure>
+    </div>
+    </details>
+        <p class="muted">/b.html · <code>b.html</code> — 동일 구조, 화이트 톤 (통창 자연광)</p>
+    <h3>B룸 — PC (1440×900)</h3>
+    <div class="cmp">
+      <figure><img loading="lazy" src="before/b-pc-hero.png" alt="B룸 PC 수정 전 히어로"><figcaption>수정 전 — 첫 화면 (1440×900)</figcaption></figure>
+      <figure><img loading="lazy" src="after/b-pc-hero.png" alt="B룸 PC 수정 후 히어로"><figcaption>수정 후 — 첫 화면 (1440×900)</figcaption></figure>
+    </div>
+    <details class="full"><summary>전체 페이지 — 수정 전 / 수정 후 나란히</summary>
+    <div class="cmp">
+      <figure><img loading="lazy" src="before/b-pc-full.png" alt="B룸 PC 수정전 전체"><figcaption>수정 전 (1425×5420)</figcaption></figure>
+      <figure><img loading="lazy" src="after/b-pc-full.png" alt="B룸 PC 수정후 전체"><figcaption>수정 후 (1425×5685)</figcaption></figure>
+    </div>
+    </details>
+    <h3>B룸 — 태블릿 (768×1024)</h3>
+    <div class="cmp">
+      <figure><img loading="lazy" src="before/b-tab-hero.png" alt="B룸 태블릿 수정 전 히어로"><figcaption>수정 전 — 첫 화면 (768×1024)</figcaption></figure>
+      <figure><img loading="lazy" src="after/b-tab-hero.png" alt="B룸 태블릿 수정 후 히어로"><figcaption>수정 후 — 첫 화면 (768×1024)</figcaption></figure>
+    </div>
+    <details class="full"><summary>전체 페이지 — 수정 전 / 수정 후 나란히</summary>
+    <div class="cmp">
+      <figure><img loading="lazy" src="before/b-tab-full.png" alt="B룸 태블릿 수정전 전체"><figcaption>수정 전 (753×6172)</figcaption></figure>
+      <figure><img loading="lazy" src="after/b-tab-full.png" alt="B룸 태블릿 수정후 전체"><figcaption>수정 후 (753×6143)</figcaption></figure>
+    </div>
+    </details>
+    <h3>B룸 — 모바일 (390×844)</h3>
+    <div class="cmp">
+      <figure><img loading="lazy" src="before/b-mob-hero.png" alt="B룸 모바일 수정 전 히어로"><figcaption>수정 전 — 첫 화면 (390×844)</figcaption></figure>
+      <figure><img loading="lazy" src="after/b-mob-hero.png" alt="B룸 모바일 수정 후 히어로"><figcaption>수정 후 — 첫 화면 (390×844)</figcaption></figure>
+    </div>
+    <details class="full"><summary>전체 페이지 — 수정 전 / 수정 후 나란히</summary>
+    <div class="cmp">
+      <figure><img loading="lazy" src="before/b-mob-full.png" alt="B룸 모바일 수정전 전체"><figcaption>수정 전 (375×7993)</figcaption></figure>
+      <figure><img loading="lazy" src="after/b-mob-full.png" alt="B룸 모바일 수정후 전체"><figcaption>수정 후 (375×8069)</figcaption></figure>
+    </div>
+    </details>
+        <p class="muted">/cosplay-studio.html · <code>cosplay-studio.html</code> — gd-sec 70ch 본문 + FAQ</p>
+    <h3>코스프레 스튜디오 (SEO 대표) — PC (1440×900)</h3>
+    <div class="cmp">
+      <figure><img loading="lazy" src="before/cosplay-studio-pc-hero.png" alt="코스프레 스튜디오 (SEO 대표) PC 수정 전 히어로"><figcaption>수정 전 — 첫 화면 (1440×900)</figcaption></figure>
+      <figure><img loading="lazy" src="after/cosplay-studio-pc-hero.png" alt="코스프레 스튜디오 (SEO 대표) PC 수정 후 히어로"><figcaption>수정 후 — 첫 화면 (1440×900)</figcaption></figure>
+    </div>
+    <details class="full"><summary>전체 페이지 — 수정 전 / 수정 후 나란히</summary>
+    <div class="cmp">
+      <figure><img loading="lazy" src="before/cosplay-studio-pc-full.png" alt="코스프레 스튜디오 (SEO 대표) PC 수정전 전체"><figcaption>수정 전 (1425×1816)</figcaption></figure>
+      <figure><img loading="lazy" src="after/cosplay-studio-pc-full.png" alt="코스프레 스튜디오 (SEO 대표) PC 수정후 전체"><figcaption>수정 후 (1425×1857)</figcaption></figure>
+    </div>
+    </details>
+    <h3>코스프레 스튜디오 (SEO 대표) — 태블릿 (768×1024)</h3>
+    <div class="cmp">
+      <figure><img loading="lazy" src="before/cosplay-studio-tab-hero.png" alt="코스프레 스튜디오 (SEO 대표) 태블릿 수정 전 히어로"><figcaption>수정 전 — 첫 화면 (768×1024)</figcaption></figure>
+      <figure><img loading="lazy" src="after/cosplay-studio-tab-hero.png" alt="코스프레 스튜디오 (SEO 대표) 태블릿 수정 후 히어로"><figcaption>수정 후 — 첫 화면 (768×1024)</figcaption></figure>
+    </div>
+    <details class="full"><summary>전체 페이지 — 수정 전 / 수정 후 나란히</summary>
+    <div class="cmp">
+      <figure><img loading="lazy" src="before/cosplay-studio-tab-full.png" alt="코스프레 스튜디오 (SEO 대표) 태블릿 수정전 전체"><figcaption>수정 전 (753×1776)</figcaption></figure>
+      <figure><img loading="lazy" src="after/cosplay-studio-tab-full.png" alt="코스프레 스튜디오 (SEO 대표) 태블릿 수정후 전체"><figcaption>수정 후 (753×1821)</figcaption></figure>
+    </div>
+    </details>
+    <h3>코스프레 스튜디오 (SEO 대표) — 모바일 (390×844)</h3>
+    <div class="cmp">
+      <figure><img loading="lazy" src="before/cosplay-studio-mob-hero.png" alt="코스프레 스튜디오 (SEO 대표) 모바일 수정 전 히어로"><figcaption>수정 전 — 첫 화면 (390×844)</figcaption></figure>
+      <figure><img loading="lazy" src="after/cosplay-studio-mob-hero.png" alt="코스프레 스튜디오 (SEO 대표) 모바일 수정 후 히어로"><figcaption>수정 후 — 첫 화면 (390×844)</figcaption></figure>
+    </div>
+    <details class="full"><summary>전체 페이지 — 수정 전 / 수정 후 나란히</summary>
+    <div class="cmp">
+      <figure><img loading="lazy" src="before/cosplay-studio-mob-full.png" alt="코스프레 스튜디오 (SEO 대표) 모바일 수정전 전체"><figcaption>수정 전 (375×2452)</figcaption></figure>
+      <figure><img loading="lazy" src="after/cosplay-studio-mob-full.png" alt="코스프레 스튜디오 (SEO 대표) 모바일 수정후 전체"><figcaption>수정 후 (375×2558)</figcaption></figure>
+    </div>
+    </details>
+  </section>
+
+  <section class="section">
+    <h2>8. 검증 결과</h2>
+    <table>
+      <thead><tr><th>검증</th><th>결과</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td>pytest (엔진 .venv, 저장소 루트)</td><td><span class="status done">480 passed · 5 skipped</span></td><td>rc=0 — 1차·2차 수정 후 각각 실행. 회귀 기대값 갱신 3파일(헤더 360 ≤16/≤8/≤12, 작은 화면 padding 16px 32px, 모바일 접근성 인셋 48·블리드 -24)</td></tr>
+        <tr><td>build_rooms.py --check</td><td><span class="status done">rc=0</span></td><td>모든 소스 수정 후 마지막에 실행( 사이트맵 lastmod는 소스 mtime 기반)</td></tr>
+        <tr><td>생성물 재생성</td><td><span class="status done">완료</span></td><td>build_reviews.py(후기 34건·평점 5.0) · build_rooms.py(a.html·b.html·sitemap.xml) · build_seo_pages.py(SEO 9파일) · ko_glue.py(index.html 3파일, 글루 결과==원본)</td></tr>
+        <tr><td>impeccable detect --json --changed</td><td><span class="status pending">7건(warning)</span></td><td>아래 판정 표 — 4건 오탐, 1건 수정 완료, 2건 의도 유지</td></tr>
+        <tr><td>캡처</td><td><span class="status done">48장</span></td><td>수정 전 24 + 수정 후 24, 원해상도 PNG(예: index-pc 전체 1425×9742)</td></tr>
+        <tr><td>DOM 메트릭</td><td><span class="status done">12조합</span></td><td>페이지 × 뷰포트 전부 computed style·rect 실측</td></tr>
+      </tbody>
+    </table>
+    <h3>impeccable detect 7건 판정</h3>
+    <table>
+      <thead><tr><th>파일</th><th>경고</th><th>판정</th></tr></thead>
+      <tbody>
+        <tr><td>a.html · b.html · index.html · room.template.html</td><td>빈 src 이미지(깨진 이미지 박스)</td><td><span class="tag keep">오탐</span> 리뷰 라이트박스 img는 의도적 지연 패턴(JS가 클릭 시 src 설정) — 기본 닫힘 상태에서 깨진 박스 없음</td></tr>
+        <tr><td>index.html</td><td>둥근 박스 한쪽면 막대</td><td><span class="tag fix">수정 완료</span> 예약현황 경고 박스: 모서리 0 6px 6px 0로 왼쪽 각을 0으로 맞춰 accent 막대와 일치. 도구 휴리스틱은 막대+둥근 box 조합을 계속 경고</td></tr>
+        <tr><td>index.html</td><td>WCAG AA 대비 부족</td><td><span class="tag keep">오탐</span> 히어로 본문 단락 픽셀 실측 13.25:1 PASS — 도구는 조상 배경만Explore해 스크림 미인식</td></tr>
+        <tr><td>index.html</td><td>12px 미만 본문 텍스트</td><td><span class="tag keep">의도 유지</span> 11px는 라벨(히어로 키커·리뷰 칩·달력 요일행·갤러리 힌트)의 의도적 값 — 본문은 12.5px 이상</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section">
+    <h2>9. kgraph 인용 (조사 시점, 127.0.0.1:8765)</h2>
+    <table>
+      <thead><tr><th>쿼리</th><th>결과</th><th>해석</th></tr></thead>
+      <tbody>
+        <tr><td>«랜딩»</td><td>5건 — CS 문의 메타(유형:룸 컨셉 · 채널:아워플레이스 · 처리상태:완료 · 챗봇처리:자동 해결), received 2026-07-12~09-15</td><td>운영 이력만 존재 — 디자인 기준 문서 없음</td></tr>
+        <tr><td>«웹 디자인»</td><td>0건</td><td><span class="tag bad">미등재</span> — 기준 25+9의 정본은 전역 AGENTS.md</td></tr>
+        <tr><td>«모서리 둥글기»</td><td>notion_all(«가방에 넣는 순서와 이동 때는 무엇을 확인하나요?» FAQ) · 예약 메타(09/26 B룸 81,000원 확정 등)</td><td>키워드 우연 일치 — 디자인 기준 문서 없음</td></tr>
+        <tr><td>«유료 광고 소재 랜딩»</td><td>CS·예약 메타</td><td>광고 소재 문서 없음</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="gate">
+    <h2>10. 남은 위험·미확인</h2>
+    <ol>
+      <li><strong>모바일 전체 캡처 클립</strong> — A룸 모바일 전체 페이지가 16,384px(Chrome 최대 텍스처)에서 잘림(문서 높이 16,476px, 하단 약 92px 미포착). 수정 전·후 모두 동일해 비교 왜곡은 없음.</li>
+      <li><strong>라이브 배포</strong> — nuviestudio.com 반영은 대표 승인 후 진행. 이번 커밋은 브랜치 push까지이며, 배포(메인 merge)는 별도 관문.</li>
+      <li><strong>대비 측정 오차</strong> — 히어로 대비는 픽셀 격자 샘플링(명도 중앙값)이라 안티앨리어싱 경계 픽셀은 오차 가능. 전 항목이 기준보다 여유가 있어 판정 뒤집힐 여지는 낮음.</li>
+      <li><strong>테마 버튼 대비 여유</strong> — 6.1:1로 기준(4.5) 통과, 여유 1.6. 다크 모드 전환 시 재측정 필요(이번 감사는 라이트 기본).</li>
+      <li><strong>코스프레 스튜디오 after 캡처</strong> — 2차 수정(달력·리뷰·팝업)이 없는 페이지라 1차본 6장을 유지. 2차 CSS 변경은 공용 styles.css지만 이 페이지에 적용되는 섹션이 없어 미영향 판단.</li>
+      <li><strong>달력 셀 내부 간격 3px</strong> — 셀 CSS 규칙은 4로 매핑했으나 JS 인라인이 3px로 지배. 7열 조밀 그리드에서 3px 유지가 의도(변경 없음).</li>
+    </ol>
+  </section>
+  <p class="footer">본 보고서는 인증정보·고객 개인정보를 포함하지 않습니다. 캡처·메트릭은 2026-12-28 로컬 서버(127.0.0.1:8123) 실측 기준입니다.</p>
+</main>
+<script src="/deadclick.js" defer></script>
+</body>
+</html>

@@ -37,9 +37,9 @@ def test_narrow_header_gives_slack_for_font_swap():
     side = re.search(r'body:not\(\[data-frozen\]\)\.side\{([^}]*)\}', body)
     assert side, "홈·/a 한정 .side 규칙이 없다"
     pads = re.findall(r"padding(?:-left|-right)?:(\d+)px", side.group(1))
-    assert pads and all(int(x) <= 14 for x in pads), f".side 좌우 패딩을 줄여야 한다: {pads}"
+    assert pads and all(int(x) <= 16 for x in pads), f".side 좌우 패딩을 줄여야 한다: {pads}"
     gap = re.search(r"gap:(\d+)px", side.group(1))
-    assert gap and int(gap.group(1)) <= 6
+    assert gap and int(gap.group(1)) <= 8
 
 
 def test_narrow_header_book_buttons_are_tighter():
@@ -47,7 +47,7 @@ def test_narrow_header_book_buttons_are_tighter():
     m = re.search(r'body:not\(\[data-frozen\]\)\.booka\{([^}]*)\}', body)
     assert m, "홈·/a 한정 .book a 규칙이 없다"
     pad = re.search(r"padding:\d+px(\d+)px", m.group(1))
-    assert pad and int(pad.group(1)) <= 11, "예약 버튼 좌우 패딩을 줄여야 한다"
+    assert pad and int(pad.group(1)) <= 12, "예약 버튼 좌우 패딩을 줄여야 한다"
 
 
 def test_narrow_header_rules_exclude_b():

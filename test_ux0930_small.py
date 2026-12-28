@@ -44,7 +44,7 @@ def test_hero_content_is_not_scroll_revealed_except_frozen_b():
 
 def test_room_hero_booking_button_markup_unchanged():
     # 라벨·href·data-book 은 그대로(색만 CSS 로)
-    assert '<a class="btn" data-book="{{SLUG}}" href="{{BOOKING_HREF}}" style="padding:15px 32px;font-size:15px">{{LABEL}} 예약하기</a>' in _read("room.template.html")
+    assert '<a class="btn" data-book="{{SLUG}}" href="{{BOOKING_HREF}}" style="padding:16px 32px;font-size:15px">{{LABEL}} 예약하기</a>' in _read("room.template.html")
 
 
 def test_calendar_cell_animation_keeps_intended_opacity():

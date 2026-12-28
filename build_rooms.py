@@ -115,7 +115,7 @@ def render_season_note(room: dict) -> str:
     sn = room.get("seasonNote")
     if not sn:
         return ""
-    style = "margin:14px 0 0;color:#FFFFFF;font-size:14.5px;font-weight:600;line-height:1.6"
+    style = "margin:16px 0 0;color:#FFFFFF;font-size:14.5px;font-weight:600;line-height:1.6"
     js = ("(function(){var n=document.getElementById('seasonNote');if(!n)return;"
           "var today=new Date(Date.now()+9*3600*1000).toISOString().slice(0,10);if(today<n.dataset.until)n.hidden=false;})();")
     # 대표 09-30 «기간 줄바꿈 처리»: « · » 자리에서 줄을 바꿔 기간(«10월 31일까지»)을 둘째 줄에
@@ -160,7 +160,7 @@ def render_setups(room: dict, today: str | None = None, no: str = "03") -> str:
     # 11-24: 크롭 없이(원본 비율) 한 줄 안에서 폭을 비율대로 나눠 높이를 맞춘다(필름스트립).
     #   flex-grow = 가로/세로 비율 → 모든 칸 높이가 같아지고 이미지는 잘리지 않는다.
     #   sizes 는 줄의 칸 수에 맞춰 추정 → 모바일에선 400w 를 골라 용량을 줄인다.
-    def _row(items, margin="0 0 14px"):
+    def _row(items, margin="0 0 16px"):
         n = len(items)
         if n >= 3:
             sizes = "(max-width: 760px) 31vw, 335px"
@@ -172,7 +172,7 @@ def render_setups(room: dict, today: str | None = None, no: str = "03") -> str:
         for it in items:
             a = (it["w"] / it["h"]) if it.get("w") and it.get("h") else 0.75
             parts.append(_card(it, extra=f"flex:{a:.4f} 1 0;min-width:0;", sizes=sizes))
-        return (f'<div class="setup-row" data-reveal style="display:flex;gap:10px;align-items:flex-start;{margin}">'
+        return (f'<div class="setup-row" data-reveal style="display:flex;gap:12px;align-items:flex-start;{margin}">'
                 + "".join(parts) + '</div>')
     hero = st.get("hero") or []
     trio = st.get("trio") or []
@@ -197,7 +197,7 @@ def render_setups(room: dict, today: str | None = None, no: str = "03") -> str:
     free_html = ""
     if free:
         free_html = (
-            f'<div data-reveal style="margin:0 0 26px;padding:16px 18px;border:1px solid var(--line);'
+            f'<div data-reveal style="margin:0 0 24px;padding:16px 16px;border:1px solid var(--line);'
             f'border-radius:6px;background:var(--panel)">'
             f'<p style="margin:0;color:var(--ink);font-size:14.5px;line-height:1.8">'
             f'{esc(free).replace(chr(10), "<br>")}</p></div>'
@@ -222,7 +222,7 @@ def render_hero_tags(room: dict) -> str:
     #    고정 라이트 값으로 못박는다(2026-08-04 Stayfolio 전환 시 실제로 밟은 함정).
     style = (
         "font-family:var(--label-font);font-size:11.5px;letter-spacing:.06em;color:#EDEDEF;"
-        "border:1px solid rgba(255,255,255,.28);padding:5px 12px;border-radius:999px;"
+        "border:1px solid rgba(255,255,255,.28);padding:4px 12px;border-radius:999px;"
         "white-space:nowrap;text-decoration:none"
     )
     return "".join(
@@ -236,11 +236,11 @@ def render_faq_links(room):
     if not links:
         return ""
     items = "".join(
-        f'<a class="btn line" href="{esc(href)}" style="min-height:44px;padding:8px 14px;font-size:13px">{esc(label)}</a>'
+        f'<a class="btn line" href="{esc(href)}" style="min-height:44px;padding:8px 16px;font-size:13px">{esc(label)}</a>'
         for label, href in links
     )
-    return ('<div class="faqlinks" style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line)">'
-            '<div style="color:var(--dim);font-size:12.5px;margin-bottom:10px">자주 묻는 질문</div>'
+    return ('<div class="faqlinks" style="margin-top:16px;padding-top:16px;border-top:1px solid var(--line)">'
+            '<div style="color:var(--dim);font-size:12.5px;margin-bottom:12px">자주 묻는 질문</div>'
             f'<div style="display:flex;flex-wrap:wrap;gap:8px">{items}</div></div>')
 
 
@@ -249,7 +249,7 @@ def render_blocks(room: dict) -> str:
     out = []
     for b in room["blocks"]:
         out.append(
-            '<div data-reveal style="max-width:60ch;margin:0 0 26px">'
+            '<div data-reveal style="max-width:60ch;margin:0 0 24px">'
             f'<div style="font-family:var(--label-font);font-size:12px;letter-spacing:.16em;'
             f'text-transform:uppercase;color:var(--accentSoft);margin-bottom:8px">{esc(b["head"])}</div>'
             f'<p style="margin:0;color:var(--dim);font-size:15.5px;line-height:1.85;text-wrap:pretty">{b["body"]}</p>'
@@ -270,7 +270,7 @@ def render_gallery(room: dict) -> str:
     )
     out = []
     # 10-01: caption 이 있는 항목만 사진 아래쪽에 짧은 설명(활용 예시임을 밝힌다 — 대표 «이렇게 세팅할수 있는거에요»). 없으면 예전과 같은 마크업.
-    capstyle = ("position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;font-size:12.5px;line-height:1.5;color:#FFFFFF;"
+    capstyle = ("position:absolute;left:0;right:0;bottom:0;padding:24px 12px 12px;font-size:12.5px;line-height:1.5;color:#FFFFFF;"
                 "background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.66));pointer-events:none")
     for g in room["gallery"]:
         ar = f'{g["w"]}/{g["h"]}' if g.get("w") and g.get("h") else "3/4"
@@ -344,7 +344,7 @@ def render_reviews(room: dict, reviews_doc: dict, no: str | None = None) -> str:
             # 나란히 스크롤될 때 사진 크기가 들쭉날쭉해 보인다(2026-08-07 대표 지적).
             pg = (
                 f'<div style="display:grid;grid-template-columns:repeat(2,1fr);'
-                f'gap:6px;margin:0 0 11px">{cells}</div>'
+                f'gap:8px;margin:0 0 12px">{cells}</div>'
             )
 
         # white-space:pre-line — 게스트 원문의 줄바꿈을 살린다(허브와 동일).
@@ -352,11 +352,11 @@ def render_reviews(room: dict, reviews_doc: dict, no: str | None = None) -> str:
         # verbatim 인용 규칙과도 정합 — 원문을 원문대로 보인다.
         cards.append(
             '<div style="border:1px solid var(--line);min-width:0;'
-            'border-radius:6px;padding:18px 18px 16px;background:var(--panel)">'
+            'border-radius:6px;padding:16px;background:var(--panel)">'
             f'<div style="color:var(--accent);font-size:12px;letter-spacing:.1em" aria-hidden="true">{stars}</div>'
             f'<span class="sr-only">5점 만점에 {rating}점</span>'
             f"{pg}"
-            f'<p style="margin:9px 0 12px;color:var(--ink);font-size:14px;line-height:1.75;'
+            f'<p style="margin:8px 0 12px;color:var(--ink);font-size:14px;line-height:1.75;'
             f'white-space:pre-line">{esc(r.get("text", ""))}</p>'
             f'<div style="color:var(--faint);font-size:11.5px">{esc(r.get("name", ""))} · {esc(r.get("date", ""))}</div>'
             "</div>"
@@ -367,8 +367,8 @@ def render_reviews(room: dict, reviews_doc: dict, no: str | None = None) -> str:
     quote_html = ""
     if q:
         quote_html = (
-            '<figure data-reveal style="margin:0 0 26px;padding:22px 24px;border:1px solid var(--line);border-radius:6px;background:var(--panel)">'
-            '<div style="font-family:var(--label-font);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px">실제 손님 한마디</div>'
+            '<figure data-reveal style="margin:0 0 24px;padding:24px;border:1px solid var(--line);border-radius:6px;background:var(--panel)">'
+            '<div style="font-family:var(--label-font);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:12px">실제 손님 한마디</div>'
             f'<blockquote style="margin:0;color:var(--ink);font-size:16.5px;line-height:1.8;white-space:pre-line">“{esc(q.get("text", ""))}”</blockquote>'
             f'<figcaption style="margin-top:12px;color:var(--faint);font-size:12px">{esc(q.get("name", ""))} · {esc(q.get("date", ""))}</figcaption>'
             '</figure>'
@@ -380,12 +380,12 @@ def render_reviews(room: dict, reviews_doc: dict, no: str | None = None) -> str:
         <span class="snum">{esc(no or ("04" if room.get("setups") else "03"))}</span>
         <div>{kick(room, "Reviews")}<h2 style="margin:0;font-size:clamp(26px,3vw,40px);letter-spacing:-.02em">후기</h2></div>
       </div>
-      <p class="desc" data-reveal style="margin:0 0 30px">아워플레이스에 남겨주신 후기예요 · 평점 {esc(rating)} / 5 · {esc(count)}건</p>
+      <p class="desc" data-reveal style="margin:0 0 32px">아워플레이스에 남겨주신 후기예요 · 평점 {esc(rating)} / 5 · {esc(count)}건</p>
       {quote_html}
       <!-- ⚠️ column-width(멀티컬럼)를 쓰지 않는다 — 이 사이트에서 핀치줌 가로넘침 버그의
            근본원인으로 특정돼 데스크탑 전용으로 격리된 기법이다(styles.css #reviewCards 주석).
            auto-fill 그리드는 같은 매이슨리 느낌을 내면서 그 버그 계열을 통째로 피하고 JS 도 필요 없다. -->
-      <div class="room-reviews" data-reveal style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;align-items:start">{''.join(cards)}</div>
+      <div class="room-reviews" data-reveal style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;align-items:start">{''.join(cards)}</div>
     </section>"""
 
 
@@ -401,8 +401,8 @@ def render_prep(room: dict, no: str = "04") -> str:
     if not items:
         return ""
     cells = "".join(
-        f'<div style="padding:18px 0;border-top:1px solid var(--line)">'
-        f'<div style="font-family:var(--label-font);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accentSoft);margin-bottom:6px">{esc(it["head"])}</div>'
+        f'<div style="padding:16px 0;border-top:1px solid var(--line)">'
+        f'<div style="font-family:var(--label-font);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accentSoft);margin-bottom:8px">{esc(it["head"])}</div>'
         f'<p style="margin:0;color:var(--dim);font-size:14.5px;line-height:1.8">{esc(it["body"])}</p></div>'
         for it in items
     )
@@ -411,7 +411,7 @@ def render_prep(room: dict, no: str = "04") -> str:
             <span class="snum">{esc(no)}</span>
             <div>{kick(room, "Prepare")}<h2 style="margin:0;font-size:clamp(26px,3vw,40px);letter-spacing:-.02em">{esc(pr.get("title") or "촬영 준비")}</h2></div>
           </div>
-          <p class="desc" data-reveal style="margin:0 0 10px">{esc(pr.get("note") or "")}</p>
+          <p class="desc" data-reveal style="margin:0 0 12px">{esc(pr.get("note") or "")}</p>
           <div class="prepgrid" data-reveal>{cells}</div>
         </section>"""
 
@@ -537,17 +537,17 @@ def render_props_teaser(room: dict) -> str:
     def chips(names):
         return "".join(
             '<li style="background:var(--panel);border:1px solid var(--line);border-radius:2px;'
-            'padding:10px 12px;font-size:13px;color:var(--dim);line-height:1.55">' + esc(n) + "</li>"
+            'padding:12px 12px;font-size:13px;color:var(--dim);line-height:1.55">' + esc(n) + "</li>"
             for n in names)
 
     paid_line = ""
     if paid_rows:
         parts = " · ".join('%s %s' % (r["name"].split(" + ")[0], r["price"]) for r in paid_rows)
-        paid_line = ('<p style="margin:0 0 14px;font-size:13px;color:var(--dim)">'
+        paid_line = ('<p style="margin:0 0 16px;font-size:13px;color:var(--dim)">'
                      '<b style="color:var(--ink);font-weight:600">유료 장비</b> — ' + esc(parts)
                      + ' (대관 1회당 · 이용 시간과 무관)</p>')
     fabric_line = (
-        '<p style="margin:18px 0 0;font-size:13px;color:var(--dim)">'
+        '<p style="margin:16px 0 0;font-size:13px;color:var(--dim)">'
         '원단 14색 — 오간자 7 · 쉬폰 4 · 공단 2 · 수묵 프린트 1 · 전부 무료</p>'
     ) if slug == "a" else ""
 
@@ -558,14 +558,14 @@ def render_props_teaser(room: dict) -> str:
         + esc(room["label"]) + " 비치 소품</div>"
         '<p class="desc" style="margin:8px 0 0;font-size:14px;color:var(--dim)">장비 ' + str(len(eq) + eq_paid)
         + ' · 소품 ' + str(len(items)) + ' — 이 룸에 있는 것만 적었습니다. 유료 장비는 금액으로 적었습니다.</p></div>'
-        '<span style="padding:11px 20px;font-size:13.5px;border:1px solid var(--line2);border-radius:3px;white-space:nowrap">'
+        '<span style="padding:12px 24px;font-size:13.5px;border:1px solid var(--line2);border-radius:3px;white-space:nowrap">'
         + esc(room["label"]) + ' 소품 전체 보기 &rarr;</span></a>'
-        '<div style="font-family:var(--label-font);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:14px 0 9px">장비</div>'
+        '<div style="font-family:var(--label-font);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:16px 0 8px">장비</div>'
         '<ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px">' + chips(eq) + "</ul>"
-        '<div style="font-family:var(--label-font);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:20px 0 9px">소품</div>'
+        '<div style="font-family:var(--label-font);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:24px 0 8px">소품</div>'
         '<ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px">' + chips(items) + "</ul>"
         + fabric_line + paid_line +
-        '<p style="margin:18px 0 0;font-size:12.5px;color:var(--faint)">비치 품목과 수량은 촬영·세팅 상황에 따라 달라질 수 있어요.</p>' + "</div>"
+        '<p style="margin:16px 0 0;font-size:12.5px;color:var(--faint)">비치 품목과 수량은 촬영·세팅 상황에 따라 달라질 수 있어요.</p>' + "</div>"
         "</section>"
     )
 
@@ -686,7 +686,7 @@ def build_page(room: dict, other: dict, catalog: dict, business: dict, reviews_d
         "HERO_EYEBROW": (f'<div data-reveal style="font-family:var(--label-font);font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;color:rgba(255,255,255,.72)">{esc(hero["kicker"])}</div>') if not room.get("hideKickers") else "",
         "ABOUT_KICKER": kick(room, esc(hero["kicker"])),
         "GALLERY_KICKER": kick(room, "Gallery"),
-        "BOOKING_KICKER": ('<div class="skick" style="margin-bottom:10px">Booking</div>') if not room.get("hideKickers") else "",
+        "BOOKING_KICKER": ('<div class="skick" style="margin-bottom:12px">Booking</div>') if not room.get("hideKickers") else "",
         "H1_1": esc(hero["h1"][0]),
         "H1_2": esc(hero["h1"][1]),
         "SUB": hero["sub"],  # <br> 허용 필드
@@ -704,7 +704,7 @@ def build_page(room: dict, other: dict, catalog: dict, business: dict, reviews_d
         "GALLERY_NO": gallery_no,
         "GALLERY": render_gallery(room),
         "GALLERY_DESC": esc(room.get("galleryDesc") or f"{room['label']}에서 찍힌 장면들이에요."),
-        "ABOUT_LEAD": (f'<p class="desc" data-reveal style="margin:0 0 26px">{esc(room["aboutLead"])}</p>' if room.get("aboutLead") else ""),
+        "ABOUT_LEAD": (f'<p class="desc" data-reveal style="margin:0 0 24px">{esc(room["aboutLead"])}</p>' if room.get("aboutLead") else ""),
         "SETUPS": render_setups(room, no=setups_no) if setups_no else "",
         "PROPS_TEASER": render_props_teaser(room),
         "PREP": render_prep(room, no=prep_no) if prep_no else "",
@@ -713,7 +713,7 @@ def build_page(room: dict, other: dict, catalog: dict, business: dict, reviews_d
         "PRICE_LINE": price_line,
         "PRICE_CONDITIONS": price_conditions,
         "PAID_CARDS": render_paid_cards(room),
-        "BOOK_RATING": (f'<div style="display:flex;align-items:center;gap:6px;margin:0 0 14px;color:var(--dim);font-size:12.5px"><span style="color:var(--accent)">★</span> {esc(str(rv_rating))} · 후기 {esc(str(rv_count))}건</div>' if room.get("bookRating") and rv_rating and rv_count else ""),
+        "BOOK_RATING": (f'<div style="display:flex;align-items:center;gap:8px;margin:0 0 16px;color:var(--dim);font-size:12.5px"><span style="color:var(--accent)">★</span> {esc(str(rv_rating))} · 후기 {esc(str(rv_count))}건</div>' if room.get("bookRating") and rv_rating and rv_count else ""),
         "BOOKING_HREF": booking_href(room, catalog),
         "BOOKING_NOTE": booking_note,
         "FAQ_LINKS": render_faq_links(room),

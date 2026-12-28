@@ -74,10 +74,10 @@ def test_light_faint_token_meets_aa():
 
 def test_review_carousel_inset_so_arrows_do_not_cover_text():
     """🔴 후기 캐러셀 화살표가 활성 카드 본문 위를 덮고 있었다."""
-    assert re.search(r"#reviewCards\s*\{[^}]*padding-left:52px", CSS_CODE), "캐러셀 좌측 인셋이 없다"
-    assert re.search(r"#reviewCards\s*\{[^}]*padding-right:52px", CSS_CODE), "캐러셀 우측 인셋이 없다"
+    assert re.search(r"#reviewCards\s*\{[^}]*padding-left:48px", CSS_CODE), "캐러셀 좌측 인셋이 없다"
+    assert re.search(r"#reviewCards\s*\{[^}]*padding-right:48px", CSS_CODE), "캐러셀 우측 인셋이 없다"
     # 인셋만 하면 카드가 176px 로 쪼그라들어 더 나빠진다 — 패널 블리드가 짝으로 있어야 한다
-    assert re.search(r"#reviews \.nv-carwrap\s*\{[^}]*margin-left:-20px", CSS_CODE), \
+    assert re.search(r"#reviews \.nv-carwrap\s*\{[^}]*margin-left:-24px", CSS_CODE), \
         "패널 블리드가 없다 — 인셋만 있으면 카드가 176px 로 좁아진다"
 
 

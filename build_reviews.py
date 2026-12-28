@@ -141,7 +141,7 @@ def _static_photo_grid(photos, img_map):
         #   다퉈 LCP 가 6.9→8.7초로 늦었다(09-30 실측). 실제 사진은 JS 가 카드를 교체하며 붙인다. alt 비움 = 빈 칸에 글자 안 뜨게.
         imgs.append(f'<img data-src="{_esc(thumb)}" alt="" aria-hidden="true"{dims} '
                     'style="width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:4px;display:block;cursor:pointer">')
-    return (f'<div style="display:grid;grid-template-columns:repeat({len(photos)},1fr);gap:6px;margin-bottom:11px">'
+    return (f'<div style="display:grid;grid-template-columns:repeat({len(photos)},1fr);gap:8px;margin-bottom:12px">'
             + "".join(imgs) + "</div>")
 
 
@@ -164,8 +164,8 @@ def render_static_reviews(data, n=STATIC_N, img_map=None):
                 key=lambda v: v.get("date") or "0000-00-00", reverse=True)
     if n:
         rv = rv[:n]
-    card = ('background:var(--elev);border-radius:5px;padding:18px 20px;border:1px solid var(--line);'
-            'break-inside:avoid;-webkit-column-break-inside:avoid;margin-bottom:14px')
+    card = ('background:var(--elev);border-radius:6px;padding:16px 24px;border:1px solid var(--line);'
+            'break-inside:avoid;-webkit-column-break-inside:avoid;margin-bottom:16px')
     out = [STATIC_START]
     for v in rv:
         rating = v.get("rating")
@@ -179,7 +179,7 @@ def render_static_reviews(data, n=STATIC_N, img_map=None):
         who = _esc(v.get("name", "")) + (f" · {_esc(v['date'])}" if v.get("date") else "")
         out.append(
             f'        <div role="listitem" style="{card}">'
-            f'<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">'
+            f'<div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">'
             f'{rating_markup}'
             f'<span style="font-family:var(--label-font);font-size:12px;color:var(--dim)">{who}</span>'
             f'</div>'
