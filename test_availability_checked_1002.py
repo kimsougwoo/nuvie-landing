@@ -53,7 +53,7 @@ def _run(monkeypatch, repo, feed_a):
     monkeypatch.setattr(BA, "_alert_fetch_fail", lambda msg: None)
     monkeypatch.setattr(BA, "_update_history", lambda *a, **k: None)
     pushes = []
-    monkeypatch.setattr(BA, "push_changes", lambda r, n: pushes.append(n) or True)
+    monkeypatch.setattr(BA, "push_changes", lambda r, n, *a: pushes.append(n) or True)
     monkeypatch.setattr(BA.subprocess, "run", lambda *a, **k: subprocess.CompletedProcess(a, 0, "", ""))
     BA.main(argv=["--push"], repo=repo)
     return pushes
@@ -106,7 +106,7 @@ def test_total_fetch_failure_does_not_touch_checked(monkeypatch):
     monkeypatch.setattr(BA, "fetch", lambda u: None)
     monkeypatch.setattr(BA, "_alert_fetch_fail", lambda msg: None)
     monkeypatch.setattr(BA, "_update_history", lambda *a, **k: None)
-    monkeypatch.setattr(BA, "push_changes", lambda r, n: True)
+    monkeypatch.setattr(BA, "push_changes", lambda r, *a, **k: True)
     BA.main(argv=["--push"], repo=repo)
     assert _checked(repo) == before, "확인을 못 했는데 확인 시각을 올렸다(거짓 신선)"
 

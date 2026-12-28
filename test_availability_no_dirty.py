@@ -92,7 +92,7 @@ def test_change_writes_and_pushes(tmp_path, monkeypatch):
     monkeypatch.setattr(B, "load_env", lambda p: {})
     monkeypatch.setattr(B, "compute_events", lambda env, today, old, **kw: (list(new_events), 2, 0))
     called = []
-    monkeypatch.setattr(B, "push_changes", lambda repo, n: called.append(n))
+    monkeypatch.setattr(B, "push_changes", lambda repo, n, *a: called.append(n))
 
     B.main(["x", "--push"], repo=repo)
 

@@ -93,7 +93,7 @@ def test_partial_fail_preserves_failed_room(monkeypatch):
         "ICAL_URL_HOURPLACE": "urlA", "ICAL_URL_HOURPLACE_B": "urlB"})
     monkeypatch.setattr(BA, "fetch", fake_fetch)
     pushes = []
-    monkeypatch.setattr(BA, "push_changes", lambda repo, n: pushes.append(n) or True)
+    monkeypatch.setattr(BA, "push_changes", lambda repo, n, *a: pushes.append(n) or True)
     alerts = []
     monkeypatch.setattr(BA, "_alert_fetch_fail", lambda msg: alerts.append(msg))
 
@@ -122,7 +122,7 @@ def test_both_fail_skips_push_and_alerts(monkeypatch):
         "ICAL_URL_HOURPLACE": "urlA", "ICAL_URL_HOURPLACE_B": "urlB"})
     monkeypatch.setattr(BA, "fetch", lambda url: None)  # 둘 다 실패
     pushes = []
-    monkeypatch.setattr(BA, "push_changes", lambda repo, n: pushes.append(n) or True)
+    monkeypatch.setattr(BA, "push_changes", lambda repo, n, *a: pushes.append(n) or True)
     alerts = []
     monkeypatch.setattr(BA, "_alert_fetch_fail", lambda msg: alerts.append(msg))
 
@@ -144,7 +144,7 @@ def test_genuine_empty_still_pushes(monkeypatch):
         "ICAL_URL_HOURPLACE": "urlA", "ICAL_URL_HOURPLACE_B": "urlB"})
     monkeypatch.setattr(BA, "fetch", lambda url: ICS_EMPTY)  # 둘 다 정상·빈
     pushes = []
-    monkeypatch.setattr(BA, "push_changes", lambda repo, n: pushes.append(n) or True)
+    monkeypatch.setattr(BA, "push_changes", lambda repo, n, *a: pushes.append(n) or True)
     alerts = []
     monkeypatch.setattr(BA, "_alert_fetch_fail", lambda msg: alerts.append(msg))
 

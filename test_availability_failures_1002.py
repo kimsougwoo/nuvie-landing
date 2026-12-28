@@ -60,7 +60,7 @@ def _run(monkeypatch, fetch, env=None, repo=None, push=True):
     monkeypatch.setattr(BA, "_alert_fetch_fail", lambda msg: None)
     monkeypatch.setattr(BA, "_update_history", lambda *a, **k: None)
     pushes = []
-    monkeypatch.setattr(BA, "push_changes", lambda r, n: pushes.append(n) or True)
+    monkeypatch.setattr(BA, "push_changes", lambda r, n, *a: pushes.append(n) or True)
     repo = repo or _repo()
     ok = BA.main(argv=["--push"] if push else [], repo=repo)
     return ok, repo, pushes
@@ -155,7 +155,7 @@ def test_missing_env_file_is_alerted(monkeypatch, availability_alerts):
     monkeypatch.setattr(BA, "fetch", lambda u: _ics(_fut(5), 10, 12))
     monkeypatch.setattr(BA, "_alert_fetch_fail", lambda msg: None)
     monkeypatch.setattr(BA, "_update_history", lambda *a, **k: None)
-    monkeypatch.setattr(BA, "push_changes", lambda r, n: True)
+    monkeypatch.setattr(BA, "push_changes", lambda r, n, *a: True)
     BA.main(argv=[], repo=_repo())
     assert "availability_config_missing" in _keys(availability_alerts)
 

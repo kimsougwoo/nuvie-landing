@@ -32,7 +32,7 @@ def _run_main(monkeypatch, path, feed):
     monkeypatch.setattr(BA, "load_env", lambda *args, **kwargs: dict(ENV))
     monkeypatch.setattr(BA, "fetch", feed)
     monkeypatch.setattr(BA, "_update_history", lambda *args, **kwargs: None)
-    monkeypatch.setattr(BA, "push_changes", lambda repo, count: True)
+    monkeypatch.setattr(BA, "push_changes", lambda repo, count, *a: True)
     return BA.main(argv=["--push"], repo=str(path))
 
 

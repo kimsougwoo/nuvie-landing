@@ -30,6 +30,18 @@ WEIGHTS = {400: "Regular", 500: "Medium", 600: "SemiBold", 700: "Bold"}
 TEXT_SOURCES = ["index.html", "a.html", "b.html", "404.html", "privacy.html", "props.html", "background-setup.html", "room.template.html",
                 "site.js", "rooms.data.js", "avail-label.js",   # JS 가 화면에 쓰는 문구(새 눈 검수 09-29: 빠져 있었다)
                 "reviews_all.json", "reviews.json", "reviews_b.json", "rooms.json"]
+
+
+def text_sources(root=HERE):
+    """TEXT_SOURCES + 루트의 배포 HTML 페이지 전부(SEO 파생 페이지·seo.template·price-guide·black-horizon 등).
+    2026-12-29: 목록이 손으로 관리돼 새 페이지 8개의 글자 44자가 서브셋에서 빠졌다 → 루트 HTML 을 자동 포함."""
+    names = list(TEXT_SOURCES)
+    for p in sorted(Path(root).glob("*.html")):
+        if p.name.startswith("audit-") or "report" in p.name.lower():
+            continue
+        if p.name not in names:
+            names.append(p.name)
+    return names
 # 늘 넣는 글자: 인쇄 가능한 ASCII 전부 + 자주 쓰는 기호(새 문구·후기에 흔한 것) + 테마 버튼 ☾☀
 ALWAYS = "".join(chr(c) for c in range(0x20, 0x7F)) + "·…‘’“”«»〈〉「」『』–—→←↑↓★☆♥♡✓✔×÷°%₩~!?()[]☾☀"
 
@@ -50,8 +62,10 @@ def strip_comments(name, text):
     return text
 
 
-def site_chars(root=HERE, sources=TEXT_SOURCES):
+def site_chars(root=HERE, sources=None):
     """사이트 글자 집합. JSON 은 문자열 값만(키·이스케이프 무관), HTML 은 파일 전체 글자."""
+    if sources is None:
+        sources = text_sources(root)
     chars = set(ALWAYS)
     for name in sources:
         p = root / name

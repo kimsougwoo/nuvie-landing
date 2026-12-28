@@ -47,6 +47,17 @@ def test_subset_covers_every_character_the_site_shows():
         assert not hard, f"{w}: 서브셋에 빠진 글자 {''.join(hard)[:40]} — build_fonts.py 를 다시 돌릴 것"
 
 
+def test_site_chars_includes_every_root_html_page():
+    """루트 배포 HTML(SEO 파생·price-guide·black-horizon 등)도 글자 집합에 자동 포함된다(2026-12-29 누락 44자 재발 방지)."""
+    chars = BF.site_chars(ROOT)
+    for name in ("cosplay-studio.html", "dongyang-studio.html", "hanfu-studio.html", "self-photo-studio.html",
+                 "studio-rental.html", "white-cafe-studio.html", "price-guide.html", "black-horizon.html",
+                 "seo.template.html"):
+        page = BF.strip_comments(name, _read(name))
+        missing = {c for c in page if c.isprintable() and not c.isspace()} - chars
+        assert not missing, f"{name}: {''.join(sorted(missing))[:40]}"
+
+
 def test_fonts_css_declares_four_weights_with_optional():
     """09-30 대표 결정: font-display: optional — 첫 그리기 전에 없으면 그 페이지는 기기 글꼴로 끝까지(중간 교체·밀림 0).
     swap + preload 는 첫 방문 FCP·LCP 를 +0.4~0.9초 늦췄고, swap 무 preload 는 뒤로 가기 밀림이 커졌다(nuvie_ux_lab 번갈아 실측)."""

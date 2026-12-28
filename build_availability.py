@@ -578,8 +578,18 @@ def _landing_session_hold():
         return None
 
 
-def push_changes(repo, n_events):
-    """availability.json git add+commit+rebase+push (Vercel 자동 재배포). 반환 pushed:bool."""
+def commit_summary(events):
+    """note(kind=booking 예약 / kind=block 차단)와 같은 분류로 커밋 메시지 숫자를 만든다.
+    종전엔 차단 이벤트까지 «예약 N건»으로 세어 공개 note 와 말이 달랐다."""
+    bookings = sum(1 for e in events if (e.get("kind") or "booking") == "booking")
+    blocks = len(events) - bookings
+    tail = f"예약 {bookings}건" + (f" · 차단 {blocks}건" if blocks else "")
+    return tail, bookings, blocks
+
+
+def push_changes(repo, n_events, n_blocks=0):
+    """availability.json git add+commit+rebase+push (Vercel 자동 재배포). 반환 pushed:bool.
+    n_events=예약(booking) 건수, n_blocks=차단(block) 건수. 메시지는 note 와 같은 분류를 쓴다."""
     held = _landing_session_hold()
     if held:
         print(f"  ⏸ {held}")
@@ -599,7 +609,9 @@ def push_changes(repo, n_events):
         subprocess.run([GIT, "-C", repo,
                         "-c", "user.name=kimsougwoo",
                         "-c", "user.email=143887564+kimsougwoo@users.noreply.github.com",
-                        "commit", "-q", "-m", f"예약현황 {message_kind}: 예약 {n_events}건"], check=True)
+                        "commit", "-q", "-m",
+                        f"예약현황 {message_kind}: 예약 {n_events}건"
+                        + (f" · 차단 {n_blocks}건" if n_blocks else "")], check=True)
         # ⚠️ 2026-07-03: push 전 rebase — 외부(수동 히어로 편집·GitHub 웹)로 origin이 앞서도
         # 강제덮어쓰기 없이 availability 커밋을 그 위에 리베이스(split-brain·수동수정 유실 방지).
         # availability.json은 봇 전용이라 index.html 등 수동파일과 충돌 사실상 없음.
@@ -797,7 +809,8 @@ def main(argv=None, repo=None):
             json.dump({"checked": datetime.datetime.now().isoformat(timespec="minutes")},
                       checked_file, ensure_ascii=False)
             checked_file.write("\n")
-    print(f"availability.json {'작성' if changed else '변화없음(미기록)'}: 예약 {len(events)}건 / "
+    summary_tail, booking_count, block_count = commit_summary(events)
+    print(f"availability.json {'작성' if changed else '변화없음(미기록)'}: {summary_tail} / "
           f"{len(busy)}일 (이름 0개 노출) · 변경={changed} · 페치성공 {fetched_ok}/실패 {fetch_failed}")
     print("  샘플:", events[:4])
 
@@ -809,7 +822,7 @@ def main(argv=None, repo=None):
             subprocess.run([GIT, "-C", repo, "checkout", "--", "availability.json"],
                            capture_output=True)
             return True
-        return bool(push_changes(repo, len(events)))
+        return bool(push_changes(repo, booking_count, block_count))
     return True
 
 

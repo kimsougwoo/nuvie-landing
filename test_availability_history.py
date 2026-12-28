@@ -122,7 +122,7 @@ def test_fetch_fail_does_not_corrupt_history(tmp_path, monkeypatch):
         return _ics_event(_iso(21), 10, 12)  # B는 정상, 다른 신선 이벤트
 
     monkeypatch.setattr(BA, "fetch", fake_fetch)
-    monkeypatch.setattr(BA, "push_changes", lambda repo, n: True)
+    monkeypatch.setattr(BA, "push_changes", lambda repo, n, *a: True)
     monkeypatch.setattr(BA, "_alert_fetch_fail", lambda msg: None)
 
     BA.main(argv=["--push"], repo=repo)
@@ -149,7 +149,7 @@ def test_both_fetch_fail_history_still_updates_from_dates_only(tmp_path, monkeyp
     monkeypatch.setattr(BA, "load_env", lambda *a, **k: {
         "ICAL_URL_HOURPLACE": "urlA", "ICAL_URL_HOURPLACE_B": "urlB"})
     monkeypatch.setattr(BA, "fetch", lambda url: None)  # 둘 다 실패
-    monkeypatch.setattr(BA, "push_changes", lambda repo, n: (_ for _ in ()).throw(
+    monkeypatch.setattr(BA, "push_changes", lambda repo, n, *a: (_ for _ in ()).throw(
         AssertionError("push 금지")))
     monkeypatch.setattr(BA, "_alert_fetch_fail", lambda msg: None)
 
@@ -176,7 +176,7 @@ def test_availability_json_never_contains_past(tmp_path, monkeypatch):
         return None if url == "urlA" else ICS_EMPTY  # A 실패(직전값 유입), B 정상·빈
 
     monkeypatch.setattr(BA, "fetch", fake_fetch)
-    monkeypatch.setattr(BA, "push_changes", lambda repo, n: True)
+    monkeypatch.setattr(BA, "push_changes", lambda repo, n, *a: True)
     monkeypatch.setattr(BA, "_alert_fetch_fail", lambda msg: None)
 
     BA.main(argv=["--push"], repo=repo)
