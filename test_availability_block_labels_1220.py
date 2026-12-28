@@ -27,17 +27,41 @@ def test_apply_block_labels_only_matches_configured_room_and_dates():
     assert "label" not in out[3], "설정 기간 밖 차단에는 라벨을 붙이면 안 된다"
 
 
-def test_labels_file_is_public_safe_and_current_construction_is_labelled():
+def test_labels_file_is_public_safe_and_output_matches_rules():
+    """날짜가 지나 공사 차단이 availability.json에서 빠져도 성립해야 한다.
+
+    특정 날짜의 이벤트 개수를 기대하면 다음 날 테스트가 깨진다(2026-12-29 실패).
+    설정 규칙 자체가 로드되는지와, 그 규칙이 (합성 이벤트·실제 공개 이벤트 모두에서)
+    block에만 정확히 적용되는지를 확인한다.
+    """
     data = json.loads((ROOT / "availability_labels.json").read_text(encoding="utf-8"))
-    blocks = data.get("blocks") or []
-    assert any(r.get("room") == "B" and r.get("label") == "공사" for r in blocks)
+    assert isinstance(data.get("blocks"), list) and data["blocks"], "공개 라벨 설정이 비어 있다"
+    rules = BA.load_block_labels()
+    assert rules, "공개 라벨 설정을 규칙으로 읽지 못했다"
+    assert all(len(r["label"]) <= 20 for r in rules), "공개 라벨은 짧은 문구만 허용"
+
+    r = rules[0]
+    other_room = "A" if r["room"] == "B" else "B"
+    synthetic = [
+        {"date": r["from"], "start": 0.0, "end": 24.0, "room": r["room"], "kind": "block"},
+        {"date": r["to"], "start": 0.0, "end": 24.0, "room": r["room"], "kind": "block"},
+        {"date": r["from"], "start": 0.0, "end": 24.0, "room": other_room, "kind": "block"},
+        {"date": r["from"], "start": 0.0, "end": 2.0, "room": r["room"], "kind": "booking"},
+    ]
+    BA.apply_block_labels(synthetic, rules)
+    assert synthetic[0]["label"] == r["label"] and synthetic[1]["label"] == r["label"]
+    assert "label" not in synthetic[2], "다른 룸 차단에 라벨이 붙으면 안 된다"
+    assert "label" not in synthetic[3], "예약(booking)에는 차단 라벨을 붙이면 안 된다"
+
     current = json.loads((ROOT / "availability.json").read_text(encoding="utf-8"))
-    b_blocks = [e for e in current.get("events", []) if e.get("kind") == "block" and e.get("room") == "B"
-                and "2026-12-21" <= str(e.get("date")) <= "2026-12-28"]
-    assert len(b_blocks) == 8 and all(e.get("label") == "공사" for e in b_blocks), \
-        "현재 공사 차단 이벤트에 공개 라벨 «공사»가 빠졌다"
-    assert all("label" not in e for e in current.get("events", []) if e.get("kind") != "block"), \
-        "예약 이벤트에 차단 라벨이 섞이면 안 된다"
+    for e in current.get("events", []):
+        expected = None
+        if e.get("kind") == "block":
+            for rule in rules:
+                if e.get("room") == rule["room"] and rule["from"] <= str(e.get("date") or "") <= rule["to"]:
+                    expected = rule["label"]
+                    break
+        assert e.get("label") == expected, f"공개 availability 이벤트 라벨이 규칙과 다르다: {e}"
 
 
 def test_calendar_one_line_label_rendering_contract():
