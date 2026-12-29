@@ -172,7 +172,7 @@ def render_setups(room: dict, today: str | None = None, no: str = "03") -> str:
         for it in items:
             a = (it["w"] / it["h"]) if it.get("w") and it.get("h") else 0.75
             parts.append(_card(it, extra=f"flex:{a:.4f} 1 0;min-width:0;", sizes=sizes))
-        return (f'<div class="setup-row" data-reveal style="display:flex;gap:12px;align-items:flex-start;{margin}">'
+        return (f'<div class="setup-row" data-reveal style="display:flex;gap:12px;align-items:flex-start;margin:{margin}">'
                 + "".join(parts) + '</div>')
     hero = st.get("hero") or []
     trio = st.get("trio") or []
@@ -536,14 +536,14 @@ def render_props_teaser(room: dict) -> str:
     items = [x["name"] + (" · " + x["sub"] if x.get("sub") else "") for x in rm["items"]]
     def chips(names):
         return "".join(
-            '<li style="background:var(--panel);border:1px solid var(--line);border-radius:2px;'
+            '<li style="background:var(--panel);border:1px solid var(--line);border-radius:4px;'
             'padding:12px 12px;font-size:13px;color:var(--dim);line-height:1.55">' + esc(n) + "</li>"
             for n in names)
 
     paid_line = ""
     if paid_rows:
         parts = " · ".join('%s %s' % (r["name"].split(" + ")[0], r["price"]) for r in paid_rows)
-        paid_line = ('<p style="margin:0 0 16px;font-size:13px;color:var(--dim)">'
+        paid_line = ('<p style="margin:16px 0 0;font-size:13px;color:var(--dim)">'
                      '<b style="color:var(--ink);font-weight:600">유료 장비</b> — ' + esc(parts)
                      + ' (대관 1회당 · 이용 시간과 무관)</p>')
     fabric_line = (
@@ -552,7 +552,7 @@ def render_props_teaser(room: dict) -> str:
     ) if slug == "a" else ""
 
     return (
-        '<section class="sec" id="props-teaser"><div class="inner">'
+        '<section id="props-teaser">'
         '<a href="/props#' + slug + '" style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px;color:inherit;text-decoration:none">'
         '<div><div style="font-size:clamp(20px,2.4vw,28px);letter-spacing:-.02em;color:var(--ink)">'
         + esc(room["label"]) + " 비치 소품</div>"
@@ -565,7 +565,7 @@ def render_props_teaser(room: dict) -> str:
         '<div style="font-family:var(--label-font);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:24px 0 8px">소품</div>'
         '<ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px">' + chips(items) + "</ul>"
         + fabric_line + paid_line +
-        '<p style="margin:16px 0 0;font-size:12.5px;color:var(--faint)">비치 품목과 수량은 촬영·세팅 상황에 따라 달라질 수 있어요.</p>' + "</div>"
+        '<p style="margin:16px 0 0;font-size:12.5px;color:var(--faint)">비치 품목과 수량은 촬영·세팅 상황에 따라 달라질 수 있어요.</p>'
         "</section>"
     )
 
