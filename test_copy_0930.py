@@ -39,7 +39,7 @@ def test_rooms_intro_lines_split_by_topic():
     html = _read("index.html")
     assert "무인 코스프레 컨셉 렌탈 스튜디오입니다.<br>A룸(동양풍·블랙 호리존)과 B룸(화이트 티타임 카페·자연광)을 각각 따로 예약합니다.</p>" in html
     assert "A룸과 B룸은 무드가 다릅니다." not in html
-    assert '<p class="desc" data-reveal style="margin:0 0 40px">기준 4인, 초과 시 인원요금, 단체는 문의</p>' in html
+    assert '<p class="desc" data-reveal style="margin:0 0 32px">기준 4인, 초과 시 인원요금, 단체는 문의</p>' in html
     assert "프라이빗" not in html
 
 
