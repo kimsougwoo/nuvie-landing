@@ -155,7 +155,7 @@ HEAD = """<!DOCTYPE html>
     </header>
 """
 
-FOOT = """    <footer class="sec" style="padding-top:40px;padding-bottom:48px;border-top:1px solid var(--line)">
+FOOT = """    <footer class="sec" style="padding-top:32px;padding-bottom:48px;border-top:1px solid var(--line)">
       <div class="props-wrap props-footer-row">
         <div>서울 강서구 까치산역 도보 10분<br>예약: 아워플레이스<br>문의: 전화 070-8211-1103(10:00~19:00) · 아워플레이스 메시지</div>
         <div class="props-footer-links">

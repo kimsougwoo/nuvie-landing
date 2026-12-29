@@ -117,7 +117,8 @@ ul.items .tag.paid{color:var(--accent)}
 .setup-guide-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}
 .setup-guide-copy h2{margin:0 0 24px;font-size:clamp(28px,3.6vw,46px);line-height:1.12;letter-spacing:-.03em;font-weight:700;color:var(--ink)}
 .setup-guide-copy p{margin:0 0 12px;max-width:52ch;font-size:15px;line-height:1.85;color:var(--dim)}
-.setup-guide-copy .setup-install{margin:0 0 0;color:var(--ink);font-weight:600}
+.setup-guide-copy .setup-install{margin:16px 0 0;color:var(--ink);font-weight:600}
+.setup-guide-copy .setup-install + p{margin-top:16px}
 .setup-guide-copy .setup-help{margin:16px 0 0;padding-top:16px;border-top:1px solid var(--line);max-width:52ch;font-size:13.5px;line-height:1.75;color:var(--dim)}
 .setup-guide-spec{border-top:1px solid var(--line);padding-top:24px}
 .setup-format{margin:0;font-size:clamp(17px,1.5vw,20px);line-height:1.65;color:var(--ink);font-weight:500;letter-spacing:-.01em}
@@ -239,6 +240,7 @@ ul.items.paid .benefit{display:block;margin-top:7px;font-size:12.5px;line-height
 .roomtabs.props-tabs .rt.props-tab.on{background:transparent;color:var(--ink);border-bottom-color:var(--ink)}
 .roomtabs.props-tabs .rt.props-tab.on .props-tab-name{color:var(--ink)}
 .roomtabs.props-tabs .rt.props-tab:hover .props-tab-name{color:var(--ink)}
+@media(max-width:860px){.roomtabs.props-tabs{padding-left:24px;padding-right:24px}}
 @media(max-width:640px){
   .roomtabs.props-tabs{gap:24px;padding-left:16px;padding-right:16px}
   .roomtabs.props-tabs .rt.props-tab{flex:1 1 0;padding:12px 0}
@@ -262,7 +264,6 @@ ul.items.paid .benefit{display:block;margin-top:7px;font-size:12.5px;line-height
 .props-crumb span{margin:0 8px;color:var(--faint)}
 .props-hero h1{margin:0;font-size:clamp(44px,6.4vw,90px);line-height:.94;letter-spacing:-.045em;font-weight:700;color:var(--ink)}
 .props-lead{margin:24px 0 0;max-width:36ch;font-size:clamp(16px,1.3vw,18.5px);line-height:1.72;color:var(--ink)}
-.props-note{margin:12px 0 0;max-width:42ch;font-size:13.5px;line-height:1.7;color:var(--dim)}
 .props-caveat{margin:16px 0 0;padding-top:16px;border-top:1px solid var(--line);max-width:44ch;font-size:13.5px;line-height:1.72;color:var(--dim)}
 .props-caveat b{color:var(--ink);font-weight:600}
 .props-hero-photo{margin:0;min-width:0}
@@ -322,7 +323,7 @@ ul.items.paid .benefit{display:block;margin-top:7px;font-size:12.5px;line-height
 }
 
 /* 무료 장비 — 카테고리 헤어라인 + 사진 플레이트 그리드 */
-.props-eq-group + .props-eq-group{margin-top:24px}
+.props-eq-group + .props-eq-group{margin-top:32px}
 .props-eq-cat{display:flex;align-items:baseline;gap:8px;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line);font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
 .props-eq-cat b{font-family:var(--label-font);font-size:12px;font-weight:500;letter-spacing:.06em;color:var(--dim);font-variant-numeric:tabular-nums}
 .props-eq-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
@@ -397,4 +398,8 @@ ul.items.paid .benefit{display:block;margin-top:7px;font-size:12.5px;line-height
 
 /* 푸터 — setup 푸터와 같은 톤 */
 .props-footer-row{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--faint);font-size:12.5px;line-height:1.9}
-.props-footer-links{display:flex;gap:16px;flex-wrap:wrap}
+.props-footer-links,.setup-footer-links{display:flex;gap:16px;flex-wrap:wrap}
+@media(max-width:640px){
+  /* 모바일 .nv-privacy 좌우 8px 패딩만큼 링크 글자 왼쪽 끝을 본문 거터에 맞춘다 */
+  .props-footer-links,.setup-footer-links{margin-left:-8px;margin-right:-8px}
+}
