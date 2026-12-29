@@ -76,19 +76,31 @@
 .gd-h1{font-size:clamp(28px,4.2vw,44px);line-height:1.24;margin:16px 0 12px;letter-spacing:-.01em}
 .gd-answer{font-size:17px;line-height:1.75;color:var(--ink);margin:0 0 24px;max-width:60ch}
 .gd-cta{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 48px}
-.gd-facts{width:100%;border-collapse:collapse;margin:0 0 48px;font-size:14.5px}
+.gd-facts{width:100%;max-width:70ch;border-collapse:collapse;margin:0 0 48px;font-size:14.5px}
 .gd-facts th,.gd-facts td{border-top:1px solid var(--line);padding:12px;text-align:left;vertical-align:top}
 .gd-facts th{width:132px;color:var(--dim);font-weight:600;white-space:nowrap}
-.gd-sec{margin:0 0 40px;max-width:70ch}
+.gd-sec{margin:0 0 48px;max-width:70ch}
 .gd-sec h2{font-size:24px;margin:0 0 12px}
 .gd-sec p{font-size:15.5px;line-height:1.85;color:var(--dim);margin:0 0 12px}
-.gd-faq{margin:0 0 40px;max-width:70ch}
+.gd-faq{margin:0 0 48px;max-width:70ch}
 .gd-faq h2{font-size:24px;margin:0 0 12px}
 .gd-faq details{border-top:1px solid var(--line);padding:16px 0}
 .gd-faq summary{cursor:pointer;font-size:15.5px;font-weight:600}
 .gd-faq p{font-size:15px;line-height:1.8;color:var(--dim);margin:12px 0 0}
-.gd-rel{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 48px}
+.gd-rel{display:flex;gap:12px;flex-wrap:wrap;margin:0}
 .gd-rel a{font-size:14px;color:var(--dim);text-decoration:none;border:1px solid var(--line);border-radius:3px;padding:12px 16px}
+@media (max-width:640px){
+.gd-facts th,.gd-facts td{display:block;border:0;padding:0}
+.gd-facts tr{display:block;border-top:1px solid var(--line);padding:12px 0}
+.gd-facts th{width:auto;padding-bottom:4px;white-space:normal;font-size:13px}
+}
+@media (min-width:1280px){
+.gd-layout{display:grid;grid-template-columns:minmax(0,70ch) minmax(0,1fr);column-gap:96px;row-gap:48px;align-items:start}
+.gd-facts{grid-column:2;grid-row:1;max-width:none;margin:0;position:sticky;top:96px}
+.gd-body{grid-column:1;grid-row:1;min-width:0}
+.gd-body>:last-child{margin-bottom:0}
+.gd-rel{grid-column:1;grid-row:2}
+}
 </style>
 </head>
 <body data-theme="dark" data-room="a">
@@ -131,15 +143,17 @@
 
           <a class="btn line" href="/a">A룸 상세 보기</a>
         </div>
-        <table class="gd-facts">
-          <tbody>
+        <div class="gd-layout">
+          <table class="gd-facts">
+            <tbody>
             <tr><th>세트</th><td>월동문·격자문 동양풍 세트, 서예 소품</td></tr>
             <tr><th>의상</th><td>대여하지 않습니다 — 한푸·치파오는 직접 준비</td></tr>
             <tr><th>배경 전환</th><td>같은 A룸에 블랙 호리존(4.0×2.5×2.3m)이 있어 한 타임에 두 배경 촬영 가능</td></tr>
             <tr><th>요금</th><td>평일 40,000원 / 주말·공휴일 45,000원 (시간당·최소 2시간·4인 기준)</td></tr>
             <tr><th>위치</th><td>서울 강서구 곰달래로 184, 4층 (까치산역 2번 출구 도보 약 10분)</td></tr>
-          </tbody>
-        </table>
+            </tbody>
+          </table>
+          <div class="gd-body">
         <section class="gd-sec">
           <h2>동양풍 세트 구성</h2>
             <p>월동문과 격자문, 서예 소품으로 중화권 사극 분위기를 만듭니다. 천과 가구를 옮겨 장면을 바꿀 수 있습니다.</p>
@@ -165,20 +179,22 @@
             <p>한푸·치파오와 소품은 직접 준비해 주세요. 대여는 하지 않습니다.</p>
             <p>개인 천을 가져와도 됩니다. 천장 커튼레일 3줄에 걸 수 있습니다.</p>
         </section>
-        <section class="gd-faq">
-          <h2>자주 묻는 질문</h2>
+            <section class="gd-faq">
+              <h2>자주 묻는 질문</h2>
           <details><summary>한푸나 치파오를 빌려주시나요?</summary><p>의상 대여는 하지 않습니다. 직접 준비해 오시면 됩니다.</p></details>
           <details><summary>동양풍 배경은 어떤가요?</summary><p>월동문·격자문 세트와 서예 소품이 있고, 천·가구를 옮겨 배치할 수 있습니다.</p></details>
           <details><summary>호리존도 같이 찍을 수 있나요?</summary><p>같은 A룸에 블랙 호리존이 있어 한 타임에 오가며 촬영할 수 있습니다.</p></details>
           <details><summary>조명 추가 요금이 있나요?</summary><p>비치 조명과 스모그머신은 무료입니다. 유료 장비는 FC-60B·파보튜브·브이플랫 세 가지뿐입니다.</p></details>
           <details><summary>헤어·소품도 준비되나요?</summary><p>서예 소품과 천은 비치되어 있습니다. 의상과 헤어 소품은 직접 준비해 주세요.</p></details>
           <details><summary>조명을 추가할 수 있나요?</summary><p>비치 조명은 무료이고, 파보튜브 15C 등 유료 장비를 추가할 수 있습니다.</p></details>
-        </section>
-        <nav class="gd-rel" aria-label="관련 안내">
+            </section>
+          </div>
+          <nav class="gd-rel" aria-label="관련 안내">
           <a href="/dongyang-studio">동양풍 스튜디오</a>
           <a href="/black-horizon">블랙 호리존 스튜디오</a>
           <a href="/cosplay-studio">서울 코스프레 스튜디오</a>
-        </nav>
+          </nav>
+        </div>
       </div>
     </section>
 

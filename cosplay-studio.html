@@ -76,19 +76,31 @@
 .gd-h1{font-size:clamp(28px,4.2vw,44px);line-height:1.24;margin:16px 0 12px;letter-spacing:-.01em}
 .gd-answer{font-size:17px;line-height:1.75;color:var(--ink);margin:0 0 24px;max-width:60ch}
 .gd-cta{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 48px}
-.gd-facts{width:100%;border-collapse:collapse;margin:0 0 48px;font-size:14.5px}
+.gd-facts{width:100%;max-width:70ch;border-collapse:collapse;margin:0 0 48px;font-size:14.5px}
 .gd-facts th,.gd-facts td{border-top:1px solid var(--line);padding:12px;text-align:left;vertical-align:top}
 .gd-facts th{width:132px;color:var(--dim);font-weight:600;white-space:nowrap}
-.gd-sec{margin:0 0 40px;max-width:70ch}
+.gd-sec{margin:0 0 48px;max-width:70ch}
 .gd-sec h2{font-size:24px;margin:0 0 12px}
 .gd-sec p{font-size:15.5px;line-height:1.85;color:var(--dim);margin:0 0 12px}
-.gd-faq{margin:0 0 40px;max-width:70ch}
+.gd-faq{margin:0 0 48px;max-width:70ch}
 .gd-faq h2{font-size:24px;margin:0 0 12px}
 .gd-faq details{border-top:1px solid var(--line);padding:16px 0}
 .gd-faq summary{cursor:pointer;font-size:15.5px;font-weight:600}
 .gd-faq p{font-size:15px;line-height:1.8;color:var(--dim);margin:12px 0 0}
-.gd-rel{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 48px}
+.gd-rel{display:flex;gap:12px;flex-wrap:wrap;margin:0}
 .gd-rel a{font-size:14px;color:var(--dim);text-decoration:none;border:1px solid var(--line);border-radius:3px;padding:12px 16px}
+@media (max-width:640px){
+.gd-facts th,.gd-facts td{display:block;border:0;padding:0}
+.gd-facts tr{display:block;border-top:1px solid var(--line);padding:12px 0}
+.gd-facts th{width:auto;padding-bottom:4px;white-space:normal;font-size:13px}
+}
+@media (min-width:1280px){
+.gd-layout{display:grid;grid-template-columns:minmax(0,70ch) minmax(0,1fr);column-gap:96px;row-gap:48px;align-items:start}
+.gd-facts{grid-column:2;grid-row:1;max-width:none;margin:0;position:sticky;top:96px}
+.gd-body{grid-column:1;grid-row:1;min-width:0}
+.gd-body>:last-child{margin-bottom:0}
+.gd-rel{grid-column:1;grid-row:2}
+}
 </style>
 </head>
 <body data-theme="dark" data-room="a">
@@ -131,15 +143,17 @@
           <a class="btn line" data-book="b" href="https://www.hourplace.co.kr/place/62341">B룸 예약</a>
           <a class="btn line" href="/a">A룸 상세 보기</a>
         </div>
-        <table class="gd-facts">
-          <tbody>
+        <div class="gd-layout">
+          <table class="gd-facts">
+            <tbody>
             <tr><th>위치</th><td>서울 강서구 곰달래로 184, 4층 (까치산역 2번 출구 도보 약 10분·594m)</td></tr>
             <tr><th>공간</th><td>A룸 동양풍·블랙 호리존 / B룸 화이트 티타임 카페 (각각 따로 예약)</td></tr>
             <tr><th>운영</th><td>무인 — 예약 확정 후 당일 오전에 출입 안내</td></tr>
             <tr><th>요금</th><td>평일 40,000원 / 주말·공휴일 45,000원 (시간당·최소 2시간·4인 기준)</td></tr>
             <tr><th>인원</th><td>기준 4인, 5인째부터 시간당 5,500원 추가</td></tr>
-          </tbody>
-        </table>
+            </tbody>
+          </table>
+          <div class="gd-body">
         <section class="gd-sec">
           <h2>코스프레 배경 두 곳 — 동양풍·블랙 호리존과 화이트 카페</h2>
             <p>A룸은 월동문·격자문 동양풍 세트와 블랙 호리존이 한 공간에 있습니다. 중화권 작품 코스에 맞는 배경입니다.</p>
@@ -155,20 +169,22 @@
             <p>까치산역 2번 출구에서 도보 약 10분(594m)입니다. 엘리베이터가 없는 4층이고, 건물 주차장은 없습니다.</p>
             <p>차를 가져오면 도보 5분 거리 공영주차장을 씁니다.</p>
         </section>
-        <section class="gd-faq">
-          <h2>자주 묻는 질문</h2>
+            <section class="gd-faq">
+              <h2>자주 묻는 질문</h2>
           <details><summary>예약은 어디서 하나요?</summary><p>아워플레이스에서 A룸과 B룸을 각각 예약합니다. 문의도 아워플레이스 메시지로 받습니다.</p></details>
           <details><summary>최소 이용 시간이 있나요?</summary><p>2시간부터입니다. 설치와 철거 시간도 예약 시간 안에 들어갑니다.</p></details>
           <details><summary>몇 명까지 들어가나요?</summary><p>기준 4인이고, 5인째부터 시간당 5,500원이 추가됩니다. 단체는 전화로 문의합니다.</p></details>
           <details><summary>취소 규정은 어떻게 되나요?</summary><p>이용 4일 전까지 전액 환불되고, 3일 이내에는 환불되지 않습니다.</p></details>
           <details><summary>서울에서 코스프레 촬영을 하려면 어디에 있나요?</summary><p>서울 강서구 곰달래로 184, 4층입니다. 까치산역 2번 출구에서 도보 약 10분(594m) 걸립니다.</p></details>
-        </section>
-        <nav class="gd-rel" aria-label="관련 안내">
+            </section>
+          </div>
+          <nav class="gd-rel" aria-label="관련 안내">
           <a href="/cosplay-room">코스프레룸</a>
           <a href="/dongyang-studio">동양풍 스튜디오</a>
           <a href="/white-cafe-studio">화이트 카페 스튜디오</a>
           <a href="/price-guide">이용 요금과 예약 방법</a>
-        </nav>
+          </nav>
+        </div>
       </div>
     </section>
 

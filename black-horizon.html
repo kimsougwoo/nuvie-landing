@@ -76,19 +76,31 @@
 .gd-h1{font-size:clamp(28px,4.2vw,44px);line-height:1.24;margin:16px 0 12px;letter-spacing:-.01em}
 .gd-answer{font-size:17px;line-height:1.75;color:var(--ink);margin:0 0 24px;max-width:60ch}
 .gd-cta{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 48px}
-.gd-facts{width:100%;border-collapse:collapse;margin:0 0 48px;font-size:14.5px}
+.gd-facts{width:100%;max-width:70ch;border-collapse:collapse;margin:0 0 48px;font-size:14.5px}
 .gd-facts th,.gd-facts td{border-top:1px solid var(--line);padding:12px;text-align:left;vertical-align:top}
 .gd-facts th{width:132px;color:var(--dim);font-weight:600;white-space:nowrap}
-.gd-sec{margin:0 0 40px;max-width:70ch}
+.gd-sec{margin:0 0 48px;max-width:70ch}
 .gd-sec h2{font-size:24px;margin:0 0 12px}
 .gd-sec p{font-size:15.5px;line-height:1.85;color:var(--dim);margin:0 0 12px}
-.gd-faq{margin:0 0 40px;max-width:70ch}
+.gd-faq{margin:0 0 48px;max-width:70ch}
 .gd-faq h2{font-size:24px;margin:0 0 12px}
 .gd-faq details{border-top:1px solid var(--line);padding:16px 0}
 .gd-faq summary{cursor:pointer;font-size:15.5px;font-weight:600}
 .gd-faq p{font-size:15px;line-height:1.8;color:var(--dim);margin:12px 0 0}
-.gd-rel{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 48px}
+.gd-rel{display:flex;gap:12px;flex-wrap:wrap;margin:0}
 .gd-rel a{font-size:14px;color:var(--dim);text-decoration:none;border:1px solid var(--line);border-radius:3px;padding:12px 16px}
+@media (max-width:640px){
+.gd-facts th,.gd-facts td{display:block;border:0;padding:0}
+.gd-facts tr{display:block;border-top:1px solid var(--line);padding:12px 0}
+.gd-facts th{width:auto;padding-bottom:4px;white-space:normal;font-size:13px}
+}
+@media (min-width:1280px){
+.gd-layout{display:grid;grid-template-columns:minmax(0,70ch) minmax(0,1fr);column-gap:96px;row-gap:48px;align-items:start}
+.gd-facts{grid-column:2;grid-row:1;max-width:none;margin:0;position:sticky;top:96px}
+.gd-body{grid-column:1;grid-row:1;min-width:0}
+.gd-body>:last-child{margin-bottom:0}
+.gd-rel{grid-column:1;grid-row:2}
+}
 </style>
 </head>
 <body data-theme="dark" data-room="a">
@@ -131,16 +143,18 @@
 
           <a class="btn line" href="/a">A룸 상세 보기</a>
         </div>
-        <table class="gd-facts">
-          <tbody>
+        <div class="gd-layout">
+          <table class="gd-facts">
+            <tbody>
             <tr><th>크기</th><td>가로 4.0m × 세로 2.5m × 높이 2.3m</td></tr>
             <tr><th>위치</th><td>A룸 (동양풍 세트와 같은 룸)</td></tr>
             <tr><th>천장</th><td>커튼레일 3줄 — 월동문 위·문가벽 상단에도 레일</td></tr>
             <tr><th>조명</th><td>지속광 3대 · 순간광 2대(동조기) · 모디파이어 7종 · 스탠드 7대 · 붐암 1개 무료</td></tr>
             <tr><th>요금</th><td>평일 시간당 40,000원 / 주말·공휴일 45,000원 (최소 2시간·4인 기준)</td></tr>
             <tr><th>인원</th><td>기준 4인, 5인째부터 시간당 5,500원 추가</td></tr>
-          </tbody>
-        </table>
+            </tbody>
+          </table>
+          <div class="gd-body">
         <section class="gd-sec">
           <h2>검은 배경이 필요한 장면</h2>
             <p>검은 천을 두 겹 드리우면 조명 하나로도 방이 깊어집니다. 배경이 어두우면 인물의 윤곽이 살고, 소품의 색이 배경에서 튀어나옵니다.</p>
@@ -170,8 +184,8 @@
             <p>중화권 코스프레, 다크 판타지, 인물 프로필처럼 배경을 어둡게 눌러야 하는 촬영에 맞습니다.</p>
             <p>의상 색이 어두운 배경에서 분리되어 보입니다. 제품·의상 컷도 같은 이유로 검은 배경을 씁니다.</p>
         </section>
-        <section class="gd-faq">
-          <h2>자주 묻는 질문</h2>
+            <section class="gd-faq">
+              <h2>자주 묻는 질문</h2>
           <details><summary>블랙 호리존 크기는 얼마인가요?</summary><p>가로 4.0m × 세로 2.5m × 높이 2.3m입니다.</p></details>
           <details><summary>천을 직접 가져가도 되나요?</summary><p>됩니다. 천장 레일 3줄과 월동문 위 레일에 걸 수 있습니다.</p></details>
           <details><summary>조명 추가 요금이 있나요?</summary><p>비치 조명(지속광 3대·순간광 2대·모디파이어 7종·스탠드 7대·붐암)과 스모그머신은 무료입니다.</p></details>
@@ -179,12 +193,14 @@
           <details><summary>천은 몇 겹이 좋나요?</summary><p>두 겹을 권합니다. 빛이 비치는 정도가 줄어 배경이 더 어둡게 나옵니다.</p></details>
           <details><summary>스모그머신도 무료인가요?</summary><p>무료입니다. 조명과 함께 기본 비치입니다.</p></details>
           <details><summary>몇 명까지 촬영할 수 있나요?</summary><p>기준 4인이고, 5인째부터 시간당 5,500원이 추가됩니다.</p></details>
-        </section>
-        <nav class="gd-rel" aria-label="관련 안내">
+            </section>
+          </div>
+          <nav class="gd-rel" aria-label="관련 안내">
           <a href="/dongyang-studio">동양풍 스튜디오</a>
           <a href="/cosplay-room">코스프레룸</a>
           <a href="/price-guide">이용 요금과 예약 방법</a>
-        </nav>
+          </nav>
+        </div>
       </div>
     </section>
 

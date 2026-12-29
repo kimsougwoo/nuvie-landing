@@ -76,19 +76,31 @@
 .gd-h1{font-size:clamp(28px,4.2vw,44px);line-height:1.24;margin:16px 0 12px;letter-spacing:-.01em}
 .gd-answer{font-size:17px;line-height:1.75;color:var(--ink);margin:0 0 24px;max-width:60ch}
 .gd-cta{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 48px}
-.gd-facts{width:100%;border-collapse:collapse;margin:0 0 48px;font-size:14.5px}
+.gd-facts{width:100%;max-width:70ch;border-collapse:collapse;margin:0 0 48px;font-size:14.5px}
 .gd-facts th,.gd-facts td{border-top:1px solid var(--line);padding:12px;text-align:left;vertical-align:top}
 .gd-facts th{width:132px;color:var(--dim);font-weight:600;white-space:nowrap}
-.gd-sec{margin:0 0 40px;max-width:70ch}
+.gd-sec{margin:0 0 48px;max-width:70ch}
 .gd-sec h2{font-size:24px;margin:0 0 12px}
 .gd-sec p{font-size:15.5px;line-height:1.85;color:var(--dim);margin:0 0 12px}
-.gd-faq{margin:0 0 40px;max-width:70ch}
+.gd-faq{margin:0 0 48px;max-width:70ch}
 .gd-faq h2{font-size:24px;margin:0 0 12px}
 .gd-faq details{border-top:1px solid var(--line);padding:16px 0}
 .gd-faq summary{cursor:pointer;font-size:15.5px;font-weight:600}
 .gd-faq p{font-size:15px;line-height:1.8;color:var(--dim);margin:12px 0 0}
-.gd-rel{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 48px}
+.gd-rel{display:flex;gap:12px;flex-wrap:wrap;margin:0}
 .gd-rel a{font-size:14px;color:var(--dim);text-decoration:none;border:1px solid var(--line);border-radius:3px;padding:12px 16px}
+@media (max-width:640px){
+.gd-facts th,.gd-facts td{display:block;border:0;padding:0}
+.gd-facts tr{display:block;border-top:1px solid var(--line);padding:12px 0}
+.gd-facts th{width:auto;padding-bottom:4px;white-space:normal;font-size:13px}
+}
+@media (min-width:1280px){
+.gd-layout{display:grid;grid-template-columns:minmax(0,70ch) minmax(0,1fr);column-gap:96px;row-gap:48px;align-items:start}
+.gd-facts{grid-column:2;grid-row:1;max-width:none;margin:0;position:sticky;top:96px}
+.gd-body{grid-column:1;grid-row:1;min-width:0}
+.gd-body>:last-child{margin-bottom:0}
+.gd-rel{grid-column:1;grid-row:2}
+}
 </style>
 </head>
 <body data-theme="dark" data-room="a">
@@ -131,16 +143,18 @@
           <a class="btn line" data-book="b" href="https://www.hourplace.co.kr/place/62341">B룸 예약</a>
           <a class="btn line" href="/a">A룸 상세 보기</a>
         </div>
-        <table class="gd-facts">
-          <tbody>
+        <div class="gd-layout">
+          <table class="gd-facts">
+            <tbody>
             <tr><th>위치</th><td>서울 강서구 곰달래로 184, 4층 (까치산역 2번 출구 도보 약 10분·594m)</td></tr>
             <tr><th>공간</th><td>A룸 동양풍·블랙 호리존 / B룸 화이트 티타임 카페 (각각 따로 예약)</td></tr>
             <tr><th>운영</th><td>무인 — 예약 확정 후 당일 오전에 비밀번호·주차 안내</td></tr>
             <tr><th>요금</th><td>평일 40,000원 / 주말·공휴일 45,000원 (시간당·최소 2시간·4인 기준)</td></tr>
             <tr><th>인원</th><td>기준 4인, 5인째부터 시간당 5,500원 추가</td></tr>
             <tr><th>주차</th><td>건물 자체 주차장 없음. 배다리동길 노상 공영주차장 도보 약 5분</td></tr>
-          </tbody>
-        </table>
+            </tbody>
+          </table>
+          <div class="gd-body">
         <section class="gd-sec">
           <h2>한 타임을 혼자 씁니다</h2>
             <p>예약한 시간 동안 다른 팀과 겹치지 않습니다. 삼각대를 세우고 셔터를 누르는 동안 공간 전체를 쓸 수 있습니다.</p>
@@ -171,8 +185,8 @@
             <p>어두운 배경과 동양풍 세트는 A룸, 화이트 톤과 자연광은 B룸입니다.</p>
             <p>두 룸은 따로 예약합니다. 한 타임에 함께 쓰려면 아워플레이스 메시지로 먼저 문의해 주세요.</p>
         </section>
-        <section class="gd-faq">
-          <h2>자주 묻는 질문</h2>
+            <section class="gd-faq">
+              <h2>자주 묻는 질문</h2>
           <details><summary>무인 셀프사진관과 일반 사진관은 무엇이 다른가요?</summary><p>직원이 상주하지 않아 예약한 시간 동안 다른 팀 없이 직접 촬영합니다. 조명과 소품은 무료로 비치되어 있고, 삼각대와 릴리즈는 직접 준비합니다.</p></details>
           <details><summary>예약은 어떻게 하나요?</summary><p>아워플레이스에서 A룸과 B룸을 각각 예약·결제합니다. 확정 후 이용 당일 오전에 출입 안내를 보내드립니다.</p></details>
           <details><summary>혼자 가서 셀프로 찍을 수 있나요?</summary><p>됩니다. 무인 단독 운영이라 예약 시간 동안 다른 팀 없이 촬영합니다.</p></details>
@@ -182,12 +196,14 @@
           <details><summary>삼각대도 있나요?</summary><p>삼각대와 릴리즈는 준비되어 있지 않습니다. 직접 가져와 주세요.</p></details>
           <details><summary>셀프 촬영인데 조명 세팅도 하나요?</summary><p>조명은 비치되어 있고 위치는 직접 잡습니다. 필요하면 유료 장비를 추가할 수 있습니다.</p></details>
           <details><summary>2시간이면 충분한가요?</summary><p>세팅과 철거 시간이 포함되므로 2시간은 짧을 수 있습니다. 컷이 많으면 3시간 이상을 권합니다.</p></details>
-        </section>
-        <nav class="gd-rel" aria-label="관련 안내">
+            </section>
+          </div>
+          <nav class="gd-rel" aria-label="관련 안내">
           <a href="/white-cafe-studio">화이트 카페 스튜디오</a>
           <a href="/black-horizon">블랙 호리존 스튜디오</a>
           <a href="/price-guide">이용 요금과 예약 방법</a>
-        </nav>
+          </nav>
+        </div>
       </div>
     </section>
 
