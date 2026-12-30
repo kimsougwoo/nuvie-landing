@@ -270,6 +270,12 @@
       "label": "B룸",
       "name": "화이트 티타임 카페",
       "status": "open",
+      "whiteHorizon": {
+        "name": "화이트 호리존",
+        "status": "scheduled",
+        "expectedCompletion": "2027-01-02",
+        "size": "가로 4.0m × 세로 2.8m × 높이 2.5m"
+      },
       "availabilityKey": "B",
       "image": "/img/room-b-1002.jpg",
       "external": {

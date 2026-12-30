@@ -244,10 +244,32 @@ def render_faq_links(room):
             f'<div style="display:flex;flex-wrap:wrap;gap:8px">{items}</div></div>')
 
 
+def white_horizon_when(wh: dict) -> str:
+    """화이트 호리존 예정/완료 문구 — 완료 전에는 «예정»을 유지한다(rooms.json status)."""
+    y, m, d = (int(x) for x in wh["expectedCompletion"].split("-"))
+    when = f"{y}년 {m}월 {d}일"
+    status = wh.get("status")
+    if status == "scheduled":
+        return f"{when} 완공 예정"
+    if status == "completed":
+        return f"{when} 완공"
+    raise SystemExit(f"[build_rooms] whiteHorizon.status 알 수 없는 값: {status!r}")
+
+
 def render_blocks(room: dict) -> str:
     """소개 본문. head 는 액센트 강조, body 는 rooms.json 카피 그대로."""
+    blocks = list(room["blocks"])
+    wh = room.get("whiteHorizon")
+    if wh:
+        if wh.get("status") == "scheduled":
+            body = (f'{esc(wh["size"])}의 화이트 호리존이 B룸에 추가될 예정입니다.'
+                    "<br>완공 전까지는 지금의 화이트 티타임 카페로 운영합니다.")
+        else:
+            body = f'{esc(wh["size"])}의 화이트 호리존이 B룸에 있습니다.'
+        idx = len(blocks) - 1 if blocks and blocks[-1].get("head") == "미리 알아두세요" else len(blocks)
+        blocks.insert(idx, {"head": f'{wh["name"]} ({white_horizon_when(wh)})', "body": body})
     out = []
-    for b in room["blocks"]:
+    for b in blocks:
         out.append(
             '<div data-reveal style="max-width:60ch;margin:0 0 24px">'
             f'<div style="font-family:var(--label-font);font-size:12px;letter-spacing:.16em;'
@@ -481,6 +503,11 @@ def render_jsonld(room: dict, other: dict, catalog: dict, reviews_doc: dict) -> 
         product["additionalProperty"] = [
             {"@type": "PropertyValue", "name": p["name"], "value": p["value"]} for p in room["jsonldProps"]
         ]
+    if room.get("whiteHorizon"):
+        wh = room["whiteHorizon"]
+        product.setdefault("additionalProperty", []).append(
+            {"@type": "PropertyValue", "name": f'{wh["name"]} ({white_horizon_when(wh)})', "value": wh["size"]}
+        )
     if reviews_doc.get("updated"):
         product["dateModified"] = reviews_doc["updated"]
     # 2026-09-28: aggregateRating·review[] 를 내보내지 않는다. 후기는 전부 아워플레이스 것이라
