@@ -3,6 +3,12 @@
   "_source": "api2.hourplace.co.kr /place/{id}/feedback",
   "reviews": [
     {
+      "feedback_id": 212238,
+      "date": "2026-12-31",
+      "rating": 5.0,
+      "text": "사장님이너무친절하셨어요"
+    },
+    {
       "feedback_id": 212007,
       "date": "2026-12-28",
       "rating": 5.0,

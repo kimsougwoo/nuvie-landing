@@ -1,11 +1,18 @@
 {
-  "updated": "2026-11-18",
+  "updated": "2026-12-31",
   "source": "아워플레이스 B룸 후기 (자동)",
   "place_id": 62341,
   "rating": 5.0,
-  "count": 4,
+  "count": 5,
   "auto": "hourplace_reviews_scrape (2026-08-25 대표 지시로 완전 자동·수동 큐레이션 폐기)",
   "reviews": [
+    {
+      "name": "ch***",
+      "date": "2026-12-31",
+      "rating": 5,
+      "text": "사장님이너무친절하셨어요",
+      "photos": []
+    },
     {
       "name": "하루***",
       "date": "2026-11-18",
