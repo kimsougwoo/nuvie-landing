@@ -3,6 +3,12 @@
   "_source": "api2.hourplace.co.kr /place/{id}/feedback",
   "reviews": [
     {
+      "feedback_id": 212309,
+      "date": "2027-01-01",
+      "rating": 5.0,
+      "text": "너무 이쁜 스튜디오 입니다. 다음에 또 예약 드리겠습니다~"
+    },
+    {
       "feedback_id": 212238,
       "date": "2026-12-31",
       "rating": 5.0,

@@ -1,11 +1,18 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2027-01-01",
   "source": "아워플레이스 A룸 후기 (자동)",
   "place_id": 61823,
   "rating": 5.0,
-  "count": 31,
+  "count": 32,
   "auto": "hourplace_reviews_scrape (2026-08-25 대표 지시로 완전 자동·수동 큐레이션 폐기)",
   "reviews": [
+    {
+      "name": "sw***",
+      "date": "2027-01-01",
+      "rating": 5,
+      "text": "너무 이쁜 스튜디오 입니다. 다음에 또 예약 드리겠습니다~",
+      "photos": []
+    },
     {
       "name": "챠***",
       "date": "2026-12-28",
