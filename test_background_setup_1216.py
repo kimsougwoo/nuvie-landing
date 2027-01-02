@@ -152,18 +152,20 @@ def test_background_setup_copy_and_layout_css():
     assert "블랙호리존과 동양풍존에서 연출을 골라 보세요." in html
     assert 'class="setup-free"' not in html
     assert "맞춤 세팅과 신규 배경 제작" not in html
-    assert '<p class="setup-notice">직접 세팅은 무료입니다.<br>템플릿 세팅 1개 48,000원 · 2개 이상 템플릿당 40,000원(2개 80,000원)<br>신규 커스텀 세팅 100,000원부터 · 모든 요금 부가세 포함, 대관료는 별도입니다.</p>' in html
+    assert '<p class="setup-notice">기본 세팅 24,000원 · 템플릿 세팅 1개 48,000원 · 2개 이상 템플릿당 40,000원(2개 80,000원)<br>신규 커스텀 세팅은 상담 후 견적 · 모든 요금 부가세 포함, 대관료는 별도입니다.<br>원단·소품 직접 배치는 무료로 그대로 운영합니다.</p>' in html
     assert "2026년 12월 31일 이전 이용분" not in html
-    assert "<b>직접 세팅 · 무료</b>" in html
+    assert "<b>원단·소품 직접 배치 · 무료</b>" in html
+    assert "<b>기본 세팅 · 24,000원</b>" in html
     assert "<b>템플릿 세팅 · 1개 48,000원</b>" in html
-    assert "<b>신규 커스텀 세팅 · 100,000원부터</b>" in html
-    assert '<p class="setup-install">모든 요금은 부가세 포함이며 대관료는 별도입니다.<br>세팅 및 철거는 예약하신 시간 안에 진행됩니다.</p>' in html
+    assert "<b>신규 커스텀 세팅 · 가격 상담 필요</b>" in html
+    assert "100,000원" not in html
+    assert '<p class="setup-install">모든 요금은 부가세 포함이며 대관료는 별도입니다.<br>유료 세팅의 세팅 및 철거는 예약하신 시간 안에 진행됩니다.</p>' in html
     assert "실질 촬영 시간은 줄어들지 않습니다." in html
-    assert "템플릿 세팅은 최소 1일 전까지 세팅 가능 여부를 확인해 주세요." in html
+    assert "유료 세팅(기본·템플릿)은 최소 1일 전까지 세팅 가능 여부를 확인해 주세요." in html
     assert "확정 후 다른 템플릿·옵션으로 변경할 수 없으며, 이에 따른 환불도 불가합니다." in html
-    assert "배경 세팅 비용은 이용 당일 세팅 전 현장에서 아워플레이스 추가결제로 결제합니다." in html
+    assert "유료 세팅 비용은 이용 당일 세팅 전 현장에서 아워플레이스 추가결제로 결제합니다." in html
     assert "2시간 예약은 템플릿 1개, 3시간 이상 예약은 템플릿 2개까지 권장합니다.<br>템플릿 수는 결제하신 이용 시간을 기준으로 합니다." in html
-    assert '<p class="setup-format"><b>예약 기준</b> 2시간 예약: 템플릿 1개 / 3시간 이상 예약: 템플릿 2개까지 권장 / 3개 이상: 예약 전 문의 · 템플릿 세팅 최소 1일 전 / 신규 커스텀 최소 1주 전 상담</p>' in html
+    assert '<p class="setup-format"><b>예약 기준</b> 2시간 예약: 템플릿 1개 / 3시간 이상 예약: 템플릿 2개까지 권장 / 3개 이상: 예약 전 문의 · 유료 세팅 최소 1일 전 확인 / 신규 커스텀 최소 1주 전 상담</p>' in html
     assert '<p class="setup-example">예: 3시간 예약 · 템플릿 2개 선택 시 템플릿 이용료 80,000원 (부가세 포함, 대관료 별도)</p>' in html
     assert "A룸의 블랙호리존·동양풍존에서 소품과 천, 가구를 바꿔 연출한 배경 세팅입니다.<br>한 번 만든 배경은 템플릿으로 등록되어 언제든 요청할 수 있습니다. 시즌 한정 템플릿은 추후 안내합니다." in html
     assert "연출 예시는 참고용이며" in html
@@ -252,7 +254,7 @@ def test_background_setup_structured_data_and_llms():
         assert image.startswith("https://www.nuviestudio.com/")
         assert (ROOT / image.split("nuviestudio.com/", 1)[1]).exists(), image
     assert '<meta name="twitter:card" content="summary_large_image">' in html
-    assert "부가세 포함" in html and "100,000원부터" in html and "48,000원" in html and "40,000원" in html
+    assert "부가세 포함" in html and "상담 후 견적" in html and "24,000원" in html and "48,000원" in html and "40,000원" in html
     assert "쿠폰" not in html and "자사몰" not in html and "오픈일" not in html
     for pat in (r'<meta name="description" content="([^"]+)"', r'<meta property="og:description" content="([^"]+)"',
                 r'<meta name="twitter:description" content="([^"]+)"'):
@@ -261,10 +263,14 @@ def test_background_setup_structured_data_and_llms():
     assert "48,000원" in service["description"] and "대관료는 별도" in service["description"]
     llms = _read("llms.txt")
     assert "[배경 세팅](https://www.nuviestudio.com/background-setup)" in llms
-    assert "직접 세팅(원단·소품 직접 배치)은 무료, 템플릿 세팅은 템플릿 1개 48,000원·2개 이상은 템플릿당 40,000원(2개 80,000원), 템플릿에 없는 신규 커스텀 세팅은 100,000원부터입니다(최소 1주 전 예약·상담). 모든 요금은 부가세 포함이며 대관료는 별도입니다." in llms
+    assert "원단·소품 직접 배치(기존 무료)는 그대로 무료입니다." in llms
+    assert "기본 세팅 24,000원(원단 1색만)" in llms
+    assert "템플릿 세팅 1개 48,000원·2개 이상은 템플릿당 40,000원(2개 80,000원)" in llms
+    assert "신규 커스텀 세팅은 상담 후 견적(최소 1주 전 예약·상담)" in llms
     bg = llms[llms.index("## 배경 세팅"):llms.index("## 자주 묻는 질문")]
     assert "맞춤 세팅과 신규 배경 제작" not in bg
-    assert "최소 1일 전까지 가능 여부를 확인해 주세요." in bg
+    assert "100,000" not in bg
+    assert "유료 세팅은 최소 1일 전까지 가능 여부를 확인해 주세요." in bg
     assert "확정 후 다른 템플릿·옵션으로 변경과 환불은 불가합니다." in bg
     assert "2시간 예약은 템플릿 1개, 3시간 이상 예약은 템플릿 2개까지 권장하며 3개 이상은 예약 전 문의해 주세요." in bg
     assert "1시간 15분" not in html and "1시간 15분" not in bg
@@ -278,18 +284,18 @@ def test_home_popup_setup_notice_present_and_current():
         'id="setupNoticePopup"',
         "NOTICE · 배경 세팅 이용 안내",
         "배경 세팅 이용 안내",
-        "배경 세팅은 직접 세팅(무료), 템플릿 세팅, 신규 커스텀 세팅(100,000원부터) 세 가지로 이용하실 수 있습니다.",
-        "직접 세팅",
-        "무료",
+        "배경 세팅은 기본·템플릿·신규 커스텀 3가지 세팅 옵션과 무료 직접 배치가 있습니다.",
+        "기본 세팅",
+        "24,000원 (원단 1색만)",
         "템플릿 1개",
         "48,000원",
         "템플릿 2개",
         "80,000원 (템플릿당 40,000원)",
         "신규 커스텀 세팅",
-        "100,000원부터 · 최소 1주 전 예약·상담",
+        "상담 후 견적 · 최소 1주 전 예약·상담",
         "대관료",
         "별도 · 모든 요금 부가세 포함",
-        "템플릿 세팅은 최소 1일 전까지 가능 여부를 확인해 주세요. 확정 후 다른 템플릿·옵션으로 변경과 환불은 불가합니다.",
+        "유료 세팅은 최소 1일 전까지 가능 여부를 확인해 주세요. 확정 후 다른 템플릿·옵션으로 변경과 환불은 불가합니다.",
         "세팅 비용은 이용 당일 세팅 전 현장에서 아워플레이스 추가결제로 결제합니다.",
         "배경 세팅 안내 보기",
         'href="/background-setup"',
@@ -300,7 +306,7 @@ def test_home_popup_setup_notice_present_and_current():
         assert s in html, s
     start = html.index('id="setupNoticePopup"')
     popup = html[start:html.index("</script>", start) + len("</script>")]
-    for forbidden in ("유료", "쿠폰", "자사몰", "오픈일", "맞춤 세팅", "1시간 15분"):
+    for forbidden in ("쿠폰", "자사몰", "오픈일", "맞춤 세팅", "1시간 15분"):
         assert forbidden not in popup, forbidden
     css = _read("styles.css")
     assert ".nv-popup{" in css and ".nv-popup[hidden]{display:none}" in css
