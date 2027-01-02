@@ -319,13 +319,17 @@ def test_background_setup_options_table_and_customer_voice():
     assert 'class="setup-options-table"' in html
     assert '<th>구분</th><th>이용 요금</th><th>구성</th><th>진행 방식</th>' in html
     for s in (
-        "<td>원단·소품 직접 배치</td>", "<td>무료</td>",
-        "<td>기본 세팅</td>", "<td>24,000원</td>",
-        "<td>템플릿 세팅</td>", "<td>1개 48,000원<br>2개 이상은 템플릿당 40,000원<br>(2개 80,000원)</td>",
-        "<td>신규 커스텀 세팅</td>", "<td>가격 상담 필요</td>",
+        "<td>원단·소품 직접 배치</td>", '<td data-label="이용 요금">무료</td>',
+        "<td>기본 세팅</td>", '<td data-label="이용 요금">24,000원</td>',
+        "<td>템플릿 세팅</td>", '<td data-label="이용 요금">1개 48,000원<br>2개 이상은 템플릿당 40,000원<br>(2개 80,000원)</td>',
+        "<td>신규 커스텀 세팅</td>", '<td data-label="이용 요금">가격 상담 필요</td>',
         "원단·소품·가구를 직접 배치하실 수 있습니다.",
         "세팅과 철거는 이용 시간 안에 직접 진행해 주시고, 사용하신 소품은 원래 자리로 돌려놓아 주세요.",
         "최소 1주 전 예약과 상담이 필요하며, 가능 여부와 견적은 상담 후 안내드립니다.",
         "모든 요금은 부가세 포함이며 대관료는 별도입니다. 유료 세팅 비용은 이용 당일 세팅 전 현장에서 아워플레이스 추가결제로 결제하며, 추가결제 완료 확인 후 세팅을 시작합니다.",
     ):
         assert s in html, s
+    assert 'data-label="진행 방식"' in html
+    css = _read("props.css")
+    assert ".setup-options-table td[data-label]::before" in css
+    assert ".setup-options-table thead{display:none}" in css
