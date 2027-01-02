@@ -97,10 +97,10 @@ GUIDE = (
     '        <div class="setup-wrap setup-guide-grid">\n'
     '          <div class="setup-guide-copy">\n'
     '            <h2 id="setup-guide-title">이용 방식과 요금</h2>\n'
-    '            <p><b>원단·소품 직접 배치 · 무료</b><br>원단·소품·가구를 직접 배치합니다. 세팅과 철거는 이용 시간 안에 직접 하시고, 소품은 원래 자리로 돌려놓아 주세요. 기존처럼 무료로 운영합니다.</p>\n'
+    '            <p><b>원단·소품 직접 배치 · 무료</b><br>원단·소품·가구를 직접 배치하실 수 있습니다. 세팅과 철거는 이용 시간 안에 직접 진행해 주시고, 사용하신 소품은 원래 자리로 돌려놓아 주세요. 기존처럼 무료로 운영합니다.</p>\n'
     '            <p><b>기본 세팅 · 24,000원</b><br>원단 1색만 걸어드립니다. 소품 배치는 포함되지 않습니다.</p>\n'
-    '            <p><b>템플릿 세팅 · 1개 48,000원</b><br>2개 이상은 템플릿당 40,000원(2개 80,000원)입니다. 공개된 템플릿 10종 중에서 고릅니다.</p>\n'
-    '            <p><b>신규 커스텀 세팅 · 가격 상담 필요</b><br>템플릿에 없는 새 배경을 요청합니다. 최소 1주 전 예약과 상담이 필요하며, 가능 여부와 견적은 상담 후 안내합니다.</p>\n'
+    '            <p><b>템플릿 세팅 · 1개 48,000원</b><br>2개 이상은 템플릿당 40,000원(2개 80,000원)입니다. 공개된 템플릿 10종 중에서 선택하실 수 있습니다.</p>\n'
+    '            <p><b>신규 커스텀 세팅 · 가격 상담 필요</b><br>템플릿에 없는 새로운 배경을 요청하실 수 있습니다. 최소 1주 전 예약과 상담이 필요하며, 가능 여부와 견적은 상담 후 안내드립니다.</p>\n'
     '            <p class="setup-install">모든 요금은 부가세 포함이며 대관료는 별도입니다.<br>유료 세팅의 세팅 및 철거는 예약하신 시간 안에 진행됩니다.</p>\n'
     '            <p>템플릿 1개 기준 세팅 30분·철거 15분입니다. 세팅하는 동안 반대쪽 공간에서 촬영하실 수 있습니다. 템플릿 2개도 첫 배경으로 촬영하시는 동안 다음 배경을 세팅하므로, 실질 촬영 시간은 줄어들지 않습니다.</p>\n'
     '            <p>2시간 예약은 템플릿 1개, 3시간 이상 예약은 템플릿 2개까지 권장합니다.<br>템플릿 수는 결제하신 이용 시간을 기준으로 합니다.</p>\n'
@@ -117,6 +117,26 @@ GUIDE = (
     '      </section>'
 )
 
+
+COMPARE = (
+    '      <section class="setup-compare" id="setup-compare" aria-labelledby="setup-compare-title">\n'
+    '        <div class="setup-wrap">\n'
+    '          <h2 id="setup-compare-title">배경 세팅 옵션 한눈에 보기</h2>\n'
+    '          <div class="setup-options-table-wrap">\n'
+    '            <table class="setup-options-table" aria-label="배경 세팅 옵션 비교">\n'
+    '              <thead><tr><th>구분</th><th>이용 요금</th><th>구성</th><th>진행 방식</th></tr></thead>\n'
+    '              <tbody>\n'
+    '                <tr><td>원단·소품 직접 배치</td><td>무료</td><td>원단·소품·가구를 직접 배치하실 수 있습니다.</td><td>세팅과 철거는 이용 시간 안에 직접 진행해 주시고, 사용하신 소품은 원래 자리로 돌려놓아 주세요.</td></tr>\n'
+    '                <tr><td>기본 세팅</td><td>24,000원</td><td>원단 1색만 걸어드립니다. 소품 배치는 포함되지 않습니다.</td><td>최소 1일 전까지 가능 여부를 확인해 주세요.</td></tr>\n'
+    '                <tr><td>템플릿 세팅</td><td>1개 48,000원<br>2개 이상은 템플릿당 40,000원<br>(2개 80,000원)</td><td>공개된 템플릿 10종 중에서 선택하실 수 있습니다. 천·소품·가구를 함께 배치해 드립니다.</td><td>1개 기준 세팅 30분·철거 15분입니다. 세팅하는 동안 반대쪽 공간에서 촬영하실 수 있으며, 2개를 선택하셔도 실질 촬영 시간은 줄어들지 않습니다.</td></tr>\n'
+    '                <tr><td>신규 커스텀 세팅</td><td>가격 상담 필요</td><td>템플릿에 없는 새로운 배경을 요청하실 수 있습니다.</td><td>최소 1주 전 예약과 상담이 필요하며, 가능 여부와 견적은 상담 후 안내드립니다.</td></tr>\n'
+    '              </tbody>\n'
+    '            </table>\n'
+    '          </div>\n'
+    '          <p class="setup-compare-note">모든 요금은 부가세 포함이며 대관료는 별도입니다. 유료 세팅 비용은 이용 당일 세팅 전 현장에서 아워플레이스 추가결제로 결제하며, 추가결제 완료 확인 후 세팅을 시작합니다.</p>\n'
+    '        </div>\n'
+    '      </section>\n'
+)
 
 def render_zones(zones):
     sections = []
@@ -336,7 +356,7 @@ def main():
     html = HEAD.replace("{{ANALYTICS}}", analytics_block())
     html = html.replace("{{JSONLD}}", build_jsonld(zones))
     html = html.replace("__COUNT__", str(total)).replace("__ZONES__", sections)
-    html = html.replace("__GUIDE__", GUIDE).replace("{{JUMPS}}", render_jumps(zones))
+    html = html.replace("__GUIDE__", COMPARE + GUIDE).replace("{{JUMPS}}", render_jumps(zones))
     with io.open(os.path.join(HERE, "background-setup.html"), "w", encoding="utf-8", newline="") as f:
         f.write(html)
     print("[build_setup] background-setup.html · zones %d · examples %d" % (len(zones), total))

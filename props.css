@@ -154,6 +154,17 @@ ul.items .tag.paid{color:var(--accent)}
   .setup-guide{padding:48px 0}
 }
 
+.setup-compare{padding:48px 0 0}
+.setup-compare h2{margin:0 0 20px;font-size:clamp(24px,3vw,32px);line-height:1.25;letter-spacing:-.02em;color:var(--ink)}
+.setup-options-table-wrap{overflow-x:auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.setup-options-table{width:100%;min-width:760px;border-collapse:collapse;text-align:left;font-size:14px;line-height:1.65;color:var(--ink)}
+.setup-options-table th,.setup-options-table td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.setup-options-table thead th{color:var(--dim);font-size:12.5px;font-weight:600;letter-spacing:.04em;white-space:nowrap}
+.setup-options-table tbody tr:last-child td{border-bottom:0}
+.setup-options-table td:first-child{font-weight:600;white-space:nowrap}
+.setup-options-table td:nth-child(2){white-space:nowrap}
+.setup-compare-note{margin:16px 0 0;color:var(--dim);font-size:13.5px;line-height:1.75}
+@media(max-width:640px){.setup-compare{padding-top:32px}.setup-options-table{min-width:700px}}
 .fgroup{margin-top:24px}
 .fgroup h3{display:flex;align-items:baseline;gap:8px;margin:0 0 14px;font-size:15px;font-weight:600;color:var(--ink);padding-bottom:9px;border-bottom:1px solid var(--line)}
 .fgroup h3 b{font-family:var(--label-font);font-size:12px;letter-spacing:.1em;color:var(--dim)}
